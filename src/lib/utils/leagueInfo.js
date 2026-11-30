@@ -5,6 +5,11 @@ export const dues = 100;
 export const dynasty = false;
 export const enableBlog = false;
 
+/*   HOMEPAGE HERO   */
+// Optional licensed background video for the landing page: a file in /static, e.g. "/hero-pov.mp4".
+// Left null, the animated first-person helmet scene plays instead.
+export const heroVideo = null;
+
 /*   STEP 2   */
 export const homepageText = `
   <p>Welcome to the official home of <strong>The League 2.0</strong> — a 12-team Redraft Half PPR fantasy football league on Sleeper.</p>

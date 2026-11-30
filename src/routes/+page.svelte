@@ -67,10 +67,10 @@
 		height: 100%;
 		background: linear-gradient(
 			180deg,
-			rgba(10,10,15,0.3) 0%,
-			rgba(10,10,15,0.1) 40%,
-			rgba(10,10,15,0.5) 70%,
-			rgba(10,10,15,0.95) 100%
+			rgba(15,17,19,0.3) 0%,
+			rgba(15,17,19,0.1) 40%,
+			rgba(15,17,19,0.5) 70%,
+			rgba(15,17,19,0.95) 100%
 		);
 		pointer-events: none;
 		z-index: 1;
