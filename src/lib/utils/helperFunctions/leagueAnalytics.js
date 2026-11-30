@@ -285,9 +285,12 @@ const computeManagerAnalytics = (allMatchups, allSeasons, managerSeasonMap) => {
 		let totalPotential = 0;
 		let totalActual = 0;
 		for(const year in managerSeasonMap) {
-			if(managerSeasonMap[year][managerID]) {
-				totalPotential += managerSeasonMap[year][managerID].potentialPoints || 0;
-				totalActual += managerSeasonMap[year][managerID].fpts || 0;
+			const season = managerSeasonMap[year][managerID];
+			// Yahoo seasons have no potential points; a season counts toward
+			// efficiency only when both sides of the ratio are known.
+			if(season && season.potentialPoints > 0) {
+				totalPotential += season.potentialPoints;
+				totalActual += season.fpts || 0;
 			}
 		}
 
