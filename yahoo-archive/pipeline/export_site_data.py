@@ -68,6 +68,8 @@ def main():
         league_settings = {"num_teams": s["num_teams"], "playoff_week_start": s["playoff_start_week"],
                            "playoff_teams": s["playoff_teams"], "regular_season_weeks": s["regular_season_weeks"],
                            "platform": "yahoo"}
+        if api_settings.get("trade_end_date"):
+            league_settings["trade_deadline_date"] = api_settings["trade_end_date"]
         if api_settings.get("uses_faab") is not None:
             league_settings["waiver_type"] = 2 if str(api_settings.get("uses_faab")) == "1" else 1
         out_seasons.append({

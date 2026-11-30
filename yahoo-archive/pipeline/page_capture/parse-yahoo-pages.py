@@ -205,19 +205,24 @@ def parse_matchups(year, standings):
             pages[f] = rows
     if not pages:
         return []
+    # A schedule page does not name its own team. For each week, every other page whose row
+    # mirrors this page's score names a candidate for "us". The true name is the one that
+    # every week agrees on; a page with no single agreed name is left unidentified (and its
+    # games dropped) rather than guessed. (rel. 1.01 fix: the earlier test compared the
+    # opponent with itself, so a coincidental score pair could mislabel a page.)
     identity = {}
     for f, rows in pages.items():
-        wk, opp, mine, theirs = rows[0]
-        for g, other in pages.items():
-            if g == f:
-                continue
-            for w2, opp2, m2, t2 in other:
-                if w2 == wk and abs(m2 - theirs) < 0.001 and abs(t2 - mine) < 0.001 and norm(opp) == norm(next((r[1] for r in rows if r[0] == wk), "")):
-                    # `other` is the opponent's page; its row names us
-                    identity[f] = opp2
-                    break
-            if f in identity:
-                break
+        agreed = None
+        for wk, opp, mine, theirs in rows:
+            names = {norm(opp2) for g, other in pages.items() if g != f
+                     for w2, opp2, m2, t2 in other
+                     if w2 == wk and abs(m2 - theirs) < 0.001 and abs(t2 - mine) < 0.001}
+            agreed = names if agreed is None else agreed & names
+        if agreed and len(agreed) == 1:
+            name = agreed.pop()
+            identity[f] = next(o2 for g, other in pages.items() if g != f for _, o2, _, _ in other if norm(o2) == name)
+        else:
+            print(f"{year}: could not identify schedule page {os.path.basename(f)} ({len(agreed or [])} candidates); skipped")
     games = {}
     for f, rows in pages.items():
         me = identity.get(f)

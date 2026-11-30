@@ -167,7 +167,7 @@ export const getLeagueAnalytics = async (refresh = false) => {
 						ties: standing.ties || 0,
 						fpts: standing.fpts || 0,
 						fptsAgainst: standing.fptsAgainst || 0,
-						potentialPoints: standing.potentialPoints || 0,
+						potentialPoints: standing.potentialPoints ?? null,
 					};
 				}
 			}
@@ -286,8 +286,13 @@ const computeManagerAnalytics = (allMatchups, allSeasons, managerSeasonMap) => {
 		let totalActual = 0;
 		for(const year in managerSeasonMap) {
 			if(managerSeasonMap[year][managerID]) {
-				totalPotential += managerSeasonMap[year][managerID].potentialPoints || 0;
-				totalActual += managerSeasonMap[year][managerID].fpts || 0;
+				// Yahoo seasons have no potential points; count a season only when it has them,
+				// so efficiency compares like with like.
+				const ppts = managerSeasonMap[year][managerID].potentialPoints;
+				if (ppts > 0) {
+					totalPotential += ppts;
+					totalActual += managerSeasonMap[year][managerID].fpts || 0;
+				}
 			}
 		}
 

@@ -478,7 +478,7 @@
                                 </div>
                                 <div class="settingChip">
                                     <div class="chipLabel">Trade Deadline</div>
-                                    <div class="chipValue">{season.leagueSettings?.trade_deadline ? `Week ${season.leagueSettings.trade_deadline}` : unverified(season) ? 'Not yet verified' : 'None'}</div>
+                                    <div class="chipValue">{season.leagueSettings?.trade_deadline ? `Week ${season.leagueSettings.trade_deadline}` : season.leagueSettings?.trade_deadline_date ? season.leagueSettings.trade_deadline_date : season.platform === 'yahoo' ? (unverified(season) ? 'Not yet verified' : 'Not captured') : 'None'}</div>
                                 </div>
                             </div>
 

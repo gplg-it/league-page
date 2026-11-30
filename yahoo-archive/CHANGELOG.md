@@ -8,3 +8,6 @@
 - SQLite database, Cloudflare D1 seed, generated schema, agent manifest.
 - Site now reads Yahoo seasons, membership, standings and games from the archive; unsupported Yahoo settings withheld.
 - Audits: API vs pages coverage; published site vs archive (11 manual findings, 5 automatic).
+- Review follow-up (Codex, PR #8): lineup efficiency now counts only seasons with potential points (F-012);
+  page parser identifies schedule pages only when every week agrees (F-013, new test); captured trade
+  deadline date exported, and an unknown Yahoo deadline reads "Not captured" rather than "None" (F-014).
