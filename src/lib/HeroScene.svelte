@@ -4,7 +4,9 @@
 
 	let canvas = $state();
 	let fade = $state();
-	let reducedMotion = $state(false);
+	// Read before the first render so a video never starts autoplaying for reduced-motion visitors.
+	// This component is only imported client-side (see routes/+page.svelte), but guard for SSR anyway.
+	let reducedMotion = $state(typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 	let animId, renderer, observer;
 	let visible = true;
 	let cleanupResize = () => {};
@@ -15,7 +17,6 @@
 	const EYE = 1.85;
 
 	onMount(async () => {
-		reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		if (heroVideo) return;
 
 		const THREE = await import('three');
@@ -27,7 +28,12 @@
 
 		const camera = new THREE.PerspectiveCamera(76, canvas.clientWidth / canvas.clientHeight, 0.1, 600);
 
-		renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+		try {
+			renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+		} catch (e) {
+			// No WebGL (old device, disabled GPU): leave the dark background and helmet overlay in place.
+			return;
+		}
 		renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
 		renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 		renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -401,7 +407,8 @@
 
 <div class="scene" aria-hidden="true">
 	{#if heroVideo}
-		<video class="bgVideo" src={heroVideo} autoplay={!reducedMotion} muted loop playsinline preload="metadata"></video>
+		<!-- Reduced motion: no autoplay, and the #t fragment makes iOS paint a still frame instead of black. -->
+		<video class="bgVideo" src={reducedMotion ? `${heroVideo}#t=0.1` : heroVideo} autoplay={!reducedMotion} muted loop playsinline preload="metadata"></video>
 	{:else}
 		<canvas bind:this={canvas}></canvas>
 		<div class="breath"></div>
