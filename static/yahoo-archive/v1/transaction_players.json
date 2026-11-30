@@ -1,0 +1,1 @@
+{"table":"transaction_players","release":"rel. 1.01","columns":["season","transaction_key","player_key","player_name","action","source_type","source_manager_key","destination_type","destination_manager_key","source_tier","supplemental","source_ref","captured_at","verification"],"rows":[]}

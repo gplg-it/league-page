@@ -1,6 +1,7 @@
-import { yahooSeasonStandings } from './yahooHistoricalData';
+import { yahooSeasonStandings, YAHOO_FIRST_SEASON } from './yahooHistoricalData';
 
-export const FIRST_SEASON = 2011;
+// First season of The League (the first Yahoo season in the archive).
+export const FIRST_SEASON = YAHOO_FIRST_SEASON;
 
 const CDN = 'https://sleepercdn.com';
 const NON_STARTING = new Set(['BN', 'IR', 'TAXI']);

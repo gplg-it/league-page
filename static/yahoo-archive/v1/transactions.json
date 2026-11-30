@@ -1,0 +1,1 @@
+{"table":"transactions","release":"rel. 1.01","columns":["season","transaction_key","transaction_id","type","status","timestamp","trader_manager_key","tradee_manager_key","faab_bid","trade_note","source_tier","supplemental","source_ref","captured_at","verification"],"rows":[]}

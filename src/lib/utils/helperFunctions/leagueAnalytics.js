@@ -141,7 +141,7 @@ export const getLeagueAnalytics = async (refresh = false) => {
 		week = 99;
 	}
 
-	// Merge Yahoo historical data (2011-2023)
+	// Merge Yahoo historical data (the Yahoo years; see yahoo-archive/AGENT.md)
 	if (yahooHistoricalSeasons && yahooHistoricalSeasons.length > 0) {
 		for (const yahooSeason of yahooHistoricalSeasons) {
 			allSeasons.push({
@@ -152,6 +152,7 @@ export const getLeagueAnalytics = async (refresh = false) => {
 				leagueSettings: yahooSeason.leagueSettings,
 				scoringSettings: yahooSeason.scoringSettings,
 				rosterPositions: yahooSeason.rosterPositions,
+				settingsVerified: yahooSeason.settingsVerified,
 				leagueName: yahooSeason.leagueName,
 				status: yahooSeason.status,
 			});

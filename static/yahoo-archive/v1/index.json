@@ -1,0 +1,67 @@
+{
+ "release": "rel. 1.01",
+ "generated": "2026-11-30",
+ "manifest": "/yahoo-archive/v1/manifest.json",
+ "tables": {
+  "final_seasons": {
+   "rows": 12,
+   "url": "/yahoo-archive/v1/final_seasons.json"
+  },
+  "managers": {
+   "rows": 14,
+   "url": "/yahoo-archive/v1/managers.json"
+  },
+  "final_teams": {
+   "rows": 144,
+   "url": "/yahoo-archive/v1/final_teams.json"
+  },
+  "final_standings": {
+   "rows": 144,
+   "url": "/yahoo-archive/v1/final_standings.json"
+  },
+  "final_matchups": {
+   "rows": 1026,
+   "url": "/yahoo-archive/v1/final_matchups.json"
+  },
+  "final_draft_picks": {
+   "rows": 2160,
+   "url": "/yahoo-archive/v1/final_draft_picks.json"
+  },
+  "record_book": {
+   "rows": 322,
+   "url": "/yahoo-archive/v1/record_book.json"
+  },
+  "league_settings": {
+   "rows": 0,
+   "url": "/yahoo-archive/v1/league_settings.json"
+  },
+  "scoring_rules": {
+   "rows": 0,
+   "url": "/yahoo-archive/v1/scoring_rules.json"
+  },
+  "roster_positions": {
+   "rows": 0,
+   "url": "/yahoo-archive/v1/roster_positions.json"
+  },
+  "transactions": {
+   "rows": 0,
+   "url": "/yahoo-archive/v1/transactions.json"
+  },
+  "transaction_players": {
+   "rows": 0,
+   "url": "/yahoo-archive/v1/transaction_players.json"
+  },
+  "weekly_lineups": {
+   "rows": 0,
+   "url": "/yahoo-archive/v1/weekly_lineups.json"
+  },
+  "coverage": {
+   "rows": 20,
+   "url": "/yahoo-archive/v1/coverage.json"
+  },
+  "sources": {
+   "rows": 3,
+   "url": "/yahoo-archive/v1/sources.json"
+  }
+ }
+}

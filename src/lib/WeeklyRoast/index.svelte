@@ -59,7 +59,7 @@
 				: `${y}: no season on record for this manager`;
 		}
 		const base = `${y} (${cell.platform === 'yahoo' ? 'Yahoo' : 'Sleeper'}): ${cell.wins}-${cell.losses}${cell.ties ? `-${cell.ties}` : ''}, ${fmt(cell.fpts)} pts`;
-		const finish = cell.rank ? `, ${ordinal(cell.rank)} by record` : '';
+		const finish = cell.rank ? (cell.platform === 'yahoo' ? `, finished ${ordinal(cell.rank)}` : `, ${ordinal(cell.rank)} by record`) : '';
 		return `${base}${finish}${cell.champion ? ', champion' : ''}${cell.inProgress ? ' (in progress)' : ''}`;
 	};
 
@@ -243,7 +243,7 @@
 				<span><i class="key liveKey"></i>Season in progress</span>
 				<span><i class="key champKey"></i>★ Champion</span>
 				{#if !history.yahooImported}
-					<span><i class="key missingKey"></i>Yahoo season (2011–{history.sleeperRange[0] - 1}): results not imported yet, nothing estimated</span>
+					<span><i class="key missingKey"></i>Yahoo season ({history.years[0]}–{history.sleeperRange[0] - 1}): results not imported yet, nothing estimated</span>
 				{/if}
 			</footer>
 		{/if}

@@ -49,7 +49,13 @@
             .join(' / ');
     };
 
+    // Yahoo seasons publish scoring and roster slots only once the Yahoo API has captured them
+    // (see yahoo-archive/AGENT.md); until then they are "not yet verified", never assumed.
+    const unverified = (season) => season?.settingsVerified === false;
+    const missingLabel = (season) => unverified(season) ? 'Not yet verified' : 'N/A';
+
     const formatWaiverType = (type) => {
+        if(type === undefined || type === null) return null;
         if(type === 2) return 'FAAB';
         if(type === 1) return 'Rolling';
         return type === 0 ? 'Standard' : String(type);
@@ -69,16 +75,28 @@
                     changes.push({
                         key,
                         label: settingLabels[key],
-                        from: from ?? 'N/A',
-                        to: to ?? 'N/A',
+                        from: from ?? missingLabel(prev),
+                        to: to ?? missingLabel(curr),
                         type: 'setting',
                     });
                 }
             }
 
+            if(prev.platform !== curr.platform) {
+                changes.push({
+                    key: 'platform',
+                    label: 'Platform',
+                    from: prev.platform === 'yahoo' ? 'Yahoo' : 'Sleeper',
+                    to: curr.platform === 'yahoo' ? 'Yahoo' : 'Sleeper',
+                    type: 'setting',
+                });
+            }
+
+            const comparable = !unverified(prev) && !unverified(curr) && prev.platform === curr.platform;
+
             const prevPos = (prev.rosterPositions || []).slice().sort().join(',');
             const currPos = (curr.rosterPositions || []).slice().sort().join(',');
-            if(prevPos !== currPos) {
+            if(comparable && prevPos !== currPos) {
                 changes.push({
                     key: 'roster_positions',
                     label: 'Roster Slots',
@@ -88,10 +106,10 @@
                 });
             }
 
-            const allScoringKeys = new Set([
+            const allScoringKeys = comparable ? new Set([
                 ...Object.keys(prev.scoringSettings || {}),
                 ...Object.keys(curr.scoringSettings || {}),
-            ]);
+            ]) : new Set();
             for(const key of allScoringKeys) {
                 const from = prev.scoringSettings?.[key] ?? 0;
                 const to = curr.scoringSettings?.[key] ?? 0;
@@ -452,15 +470,15 @@
                                 </div>
                                 <div class="settingChip">
                                     <div class="chipLabel">Waiver</div>
-                                    <div class="chipValue">{formatWaiverType(season.leagueSettings?.waiver_type)}</div>
+                                    <div class="chipValue">{formatWaiverType(season.leagueSettings?.waiver_type) ?? missingLabel(season)}</div>
                                 </div>
                                 <div class="settingChip">
                                     <div class="chipLabel">Roster</div>
-                                    <div class="chipValue">{(season.rosterPositions || []).filter(p => p !== 'BN').length} starters</div>
+                                    <div class="chipValue">{unverified(season) ? 'Not yet verified' : `${(season.rosterPositions || []).filter(p => p !== 'BN').length} starters`}</div>
                                 </div>
                                 <div class="settingChip">
                                     <div class="chipLabel">Trade Deadline</div>
-                                    <div class="chipValue">Week {season.leagueSettings?.trade_deadline || 'None'}</div>
+                                    <div class="chipValue">{season.leagueSettings?.trade_deadline ? `Week ${season.leagueSettings.trade_deadline}` : unverified(season) ? 'Not yet verified' : 'None'}</div>
                                 </div>
                             </div>
 
@@ -482,6 +500,9 @@
 
                             <div class="scoringSnapshot">
                                 <div class="scoringSnapshotTitle">Scoring Snapshot</div>
+                                {#if unverified(season)}
+                                    <div class="scoringChips"><span class="scoringChip">Yahoo scoring not yet verified: it is published once the Yahoo API capture runs.</span></div>
+                                {/if}
                                 <div class="scoringChips">
                                     {#each keyScoringKeys as key}
                                         {#if season.scoringSettings?.[key] !== undefined}

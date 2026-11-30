@@ -1,0 +1,4 @@
+source_id,tier,description,location,snapshot
+pagescrape,page,"Yahoo league pages (home, standings, teams, draft results, record book, 12 team schedules per season) saved with the commissioner's signed-in session and parsed by pipeline/page_capture/parse-yahoo-pages.py",yahoo-archive/data/source/yahooHistory.page-scrape.json (from gplg-it/the-league@7f4ab11 src/lib/data/yahooHistory.json),sha256:68a8188661b41f69 scraped 2026-09-14
+sleeper_ids,page,"Sleeper usernames for current managers, as configured on the site",src/lib/utils/leagueInfo.js (managers),branch base 636f7fb
+yahoo_api,api,"Yahoo Fantasy Sports API v2, captured by pipeline/yahoo_api_extract.py (raw responses in data/raw/api, git-ignored)",https://fantasysports.yahooapis.com/fantasy/v2/,not yet captured
