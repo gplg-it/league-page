@@ -83,7 +83,7 @@
         display: block;
         margin: 0 auto 1.5em;
         padding: 8px 24px;
-        background: #920505;
+        background: var(--accent);
         color: #fff;
         border: none;
         border-radius: 6px;
@@ -150,7 +150,7 @@
     }
 
     .btnSave {
-        background: #920505;
+        background: var(--accent);
         color: #fff;
         border: none;
     }

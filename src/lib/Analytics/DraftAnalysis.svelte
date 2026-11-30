@@ -143,7 +143,7 @@
     }
 
     .sortable:hover {
-        color: #920505;
+        color: var(--accent);
     }
 
     h3 {

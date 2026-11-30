@@ -157,7 +157,7 @@
     .summaryCard .value {
         font-size: 1.8em;
         font-weight: 700;
-        color: #920505;
+        color: var(--accent);
     }
 
     .summaryCard .label {
@@ -201,18 +201,18 @@
     }
 
     .timelineNode.hasChanges {
-        border-color: #920505;
+        border-color: var(--accent);
         background: rgba(146, 5, 5, 0.1);
     }
 
     .timelineNode.inaugural {
-        border-color: #920505;
-        background: #920505;
+        border-color: var(--accent);
+        background: var(--accent);
     }
 
     .timelineNode.expanded {
-        border-color: #920505;
-        background: #920505;
+        border-color: var(--accent);
+        background: var(--accent);
         box-shadow: 0 0 0 4px rgba(146, 5, 5, 0.2);
     }
 
@@ -225,7 +225,7 @@
     }
 
     .timelineHeader:hover .yearLabel {
-        color: #920505;
+        color: var(--accent);
     }
 
     .yearLabel {
@@ -245,7 +245,7 @@
         padding: 2px 8px;
         border-radius: 10px;
         background: rgba(146, 5, 5, 0.1);
-        color: #920505;
+        color: var(--accent);
         font-weight: 600;
     }
 
@@ -254,7 +254,7 @@
         font-size: 0.7em;
         padding: 2px 8px;
         border-radius: 10px;
-        background: #920505;
+        background: var(--accent);
         color: #fff;
         font-weight: 600;
     }
@@ -298,7 +298,7 @@
     .changesTitle {
         font-size: 0.8em;
         font-weight: 700;
-        color: #920505;
+        color: var(--accent);
         text-transform: uppercase;
         letter-spacing: 0.05em;
         margin-bottom: 8px;
@@ -319,7 +319,7 @@
         flex-shrink: 0;
     }
 
-    .changeDot.setting { background: #920505; }
+    .changeDot.setting { background: var(--accent); }
     .changeDot.scoring { background: #4a90d9; }
 
     .changeLabel {
@@ -333,7 +333,7 @@
     }
 
     .changeArrow {
-        color: #920505;
+        color: var(--accent);
     }
 
     .changeTo {
@@ -370,7 +370,7 @@
     }
 
     .scoringChip .scoringVal {
-        color: #920505;
+        color: var(--accent);
         font-weight: 700;
     }
 

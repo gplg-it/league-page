@@ -146,7 +146,7 @@
     .accentLine {
         width: 60px;
         height: 3px;
-        background: linear-gradient(90deg, #920505, #d44);
+        background: linear-gradient(90deg, var(--accent), #d44);
         margin: 0 auto 1em;
         border-radius: 2px;
     }
@@ -191,15 +191,15 @@
     }
 
     .tabBtn.active {
-        background: #920505;
+        background: var(--accent);
         color: #fff;
-        border-color: #920505;
+        border-color: var(--accent);
         box-shadow: 0 2px 8px rgba(146, 5, 5, 0.25);
     }
 
     .tabBtn:hover:not(.active) {
-        border-color: #920505;
-        color: #920505;
+        border-color: var(--accent);
+        color: var(--accent);
         background: rgba(146, 5, 5, 0.04);
     }
 
@@ -249,7 +249,7 @@
     }
 
     .toggleSwitch input:checked + .slider {
-        background-color: #920505;
+        background-color: var(--accent);
     }
 
     .toggleSwitch input:checked + .slider:before {

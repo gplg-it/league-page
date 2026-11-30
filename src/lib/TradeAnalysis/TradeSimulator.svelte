@@ -182,7 +182,7 @@
 	.player-item.selected { background: rgba(146, 5, 5, 0.06); }
 
 	.player-item input[type="checkbox"] {
-		accent-color: #920505;
+		accent-color: var(--accent);
 		flex-shrink: 0;
 	}
 
@@ -216,7 +216,7 @@
 
 	.eval-btn {
 		padding: 10px 24px;
-		background: #920505;
+		background: var(--accent);
 		color: #fff;
 		border: none;
 		border-radius: 8px;
@@ -339,7 +339,7 @@
 
 	.bar-fill-b {
 		height: 100%;
-		background: #920505;
+		background: var(--accent);
 		transition: width 0.4s;
 	}
 
@@ -354,7 +354,7 @@
 
 	.error-msg {
 		text-align: center;
-		color: #920505;
+		color: var(--accent);
 		padding: 12px;
 		font-size: 0.85em;
 	}
@@ -470,7 +470,7 @@
 					<div class="result-side-header">
 						<img src={getTeamAvatar(result.sideA.rosterID)} alt="" />
 						<span class="r-name">{getTeamName(result.sideA.rosterID)} receives</span>
-						<span class="r-total" style="color:{result.favoredSide === 'A' ? '#2e7d32' : result.favoredSide === 'B' ? '#920505' : 'var(--g333)'}">
+						<span class="r-total" style="color:{result.favoredSide === 'A' ? '#2e7d32' : result.favoredSide === 'B' ? 'var(--accent)' : 'var(--g333)'}">
 							{result.sideA.totalValue} pts
 						</span>
 					</div>
@@ -495,7 +495,7 @@
 					<div class="result-side-header">
 						<img src={getTeamAvatar(result.sideB.rosterID)} alt="" />
 						<span class="r-name">{getTeamName(result.sideB.rosterID)} receives</span>
-						<span class="r-total" style="color:{result.favoredSide === 'B' ? '#2e7d32' : result.favoredSide === 'A' ? '#920505' : 'var(--g333)'}">
+						<span class="r-total" style="color:{result.favoredSide === 'B' ? '#2e7d32' : result.favoredSide === 'A' ? 'var(--accent)' : 'var(--g333)'}">
 							{result.sideB.totalValue} pts
 						</span>
 					</div>

@@ -194,7 +194,7 @@
 	}
 
 	.verdict-label .winner { font-weight: 600; color: var(--g333); }
-	.verdict-label .diff { color: #920505; font-weight: 500; }
+	.verdict-label .diff { color: var(--accent); font-weight: 500; }
 
 	.meta-line {
 		font-size: 0.72em;
@@ -291,7 +291,7 @@
 		color: var(--g999);
 	}
 
-	.error-state { color: #920505; }
+	.error-state { color: var(--accent); }
 
 	.expand-arrow {
 		font-size: 0.7em;
@@ -380,7 +380,7 @@
 									<div class="side-header">
 										<img src={getTeamAvatar(side.rosterID, ev.trade.season)} alt="" />
 										<span class="team-name">{getTeamName(side.rosterID, ev.trade.season)}</span>
-										<span class="side-total" style="color:{ev.winnerIdx === idx ? '#2e7d32' : ev.winnerIdx >= 0 ? '#920505' : 'var(--g333)'}">
+										<span class="side-total" style="color:{ev.winnerIdx === idx ? '#2e7d32' : ev.winnerIdx >= 0 ? 'var(--accent)' : 'var(--g333)'}">
 											{side.totalPoints} pts
 										</span>
 									</div>
@@ -450,11 +450,11 @@
 								</div>
 								<div style="display:flex;gap:16px;justify-content:center;font-size:0.72em;color:var(--g999);margin-top:6px;">
 									<span>
-										<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:{ev.winnerIdx === 0 ? '#2e7d32' : ev.winnerIdx === 1 ? '#920505' : '#888'};vertical-align:middle;margin-right:4px;"></span>
+										<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:{ev.winnerIdx === 0 ? '#2e7d32' : ev.winnerIdx === 1 ? 'var(--accent)' : '#888'};vertical-align:middle;margin-right:4px;"></span>
 										{getTeamName(ev.trade.rosters[0], ev.trade.season)}
 									</span>
 									<span>
-										<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:{ev.winnerIdx === 1 ? '#2e7d32' : ev.winnerIdx === 0 ? '#920505' : '#888'};vertical-align:middle;margin-right:4px;"></span>
+										<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:{ev.winnerIdx === 1 ? '#2e7d32' : ev.winnerIdx === 0 ? 'var(--accent)' : '#888'};vertical-align:middle;margin-right:4px;"></span>
 										{getTeamName(ev.trade.rosters[1], ev.trade.season)}
 									</span>
 								</div>

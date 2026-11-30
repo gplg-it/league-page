@@ -367,7 +367,7 @@
     .allPlayFill {
         height: 100%;
         border-radius: 6px;
-        background: linear-gradient(90deg, #920505, #c44);
+        background: linear-gradient(90deg, var(--accent), #c44);
         transition: width 0.5s ease;
     }
 
