@@ -1,0 +1,219 @@
+/*
+ * Playoff and title odds by Monte Carlo season simulation.
+ *
+ * Pure functions, no network and no framework imports, so the same code runs on the site and in
+ * the backtest (scripts/backtest-playoff-odds.mjs).
+ *
+ * Method (see /mnt/project-files/playoff-odds/01-methodology-outline.md, approved 2026-12-01):
+ *   1. Each team's weekly score = true level + noise (SD sigma).
+ *   2. True level is estimated by empirical-Bayes shrinkage toward the league mean
+ *      (Efron & Morris, 70 J. Am. Stat. Ass'n 311 (1975)); optional exponential down-weighting of
+ *      older weeks (discount `lambda`) lets strength drift (Glickman & Stern, 93 J. Am. Stat. Ass'n 25 (1998)).
+ *   3. Every remaining game and playoff round is played by drawing both teams' scores, so
+ *      wins and points-for (the tiebreaker) both come out of the simulation.
+ *   4. Seeding: winning percentage, then points-for (confirmed by the commissioner on 2026-12-01 and
+ *      matching every archived Yahoo seed 2012-2023).
+ *   5. Bracket: only the format observed in all 12 archived seasons is modelled: 6 teams, seeds 1-2
+ *      bye, quarterfinals 3v6 and 4v5, semifinals 1 v (4/5 winner) and 2 v (3/6 winner), final, no
+ *      reseeding. For any other playoff size, title and bye odds are returned as null.
+ */
+
+// Small, fast, seedable PRNG so a run is reproducible.
+export const mulberry32 = (seed) => {
+	let a = seed >>> 0;
+	return () => {
+		a = (a + 0x6d2b79f5) >>> 0;
+		let t = a;
+		t = Math.imul(t ^ (t >>> 15), t | 1);
+		t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+		return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+	};
+};
+
+const makeNormal = (rand) => {
+	let spare = null;
+	return () => {
+		if (spare !== null) {
+			const s = spare;
+			spare = null;
+			return s;
+		}
+		let u = 0;
+		while (u === 0) u = rand();
+		const v = rand();
+		const r = Math.sqrt(-2 * Math.log(u));
+		spare = r * Math.sin(2 * Math.PI * v);
+		return r * Math.cos(2 * Math.PI * v);
+	};
+};
+
+/**
+ * Variance components from completed games: sigma2 = pooled within-team weekly variance,
+ * tau2 = variance of true team levels (between-team variance of means minus sampling noise).
+ * games: [{ season, a, b, pa, pb }]
+ */
+export const estimateVarianceComponents = (games) => {
+	const byTeam = new Map();
+	for (const g of games) {
+		for (const [t, p] of [[g.a, g.pa], [g.b, g.pb]]) {
+			const k = `${g.season ?? ''}|${t}`;
+			if (!byTeam.has(k)) byTeam.set(k, []);
+			byTeam.get(k).push(p);
+		}
+	}
+	let ssWithin = 0, dfWithin = 0;
+	const means = [], ns = [];
+	const seasonOf = [];
+	for (const [k, arr] of byTeam) {
+		const m = arr.reduce((s, x) => s + x, 0) / arr.length;
+		ssWithin += arr.reduce((s, x) => s + (x - m) ** 2, 0);
+		dfWithin += arr.length - 1;
+		means.push(m);
+		ns.push(arr.length);
+		seasonOf.push(k.split('|')[0]);
+	}
+	const sigma2 = ssWithin / Math.max(1, dfWithin);
+	// Between-team variance is measured around each season's own mean (scoring rules change by year).
+	const seasonMean = new Map();
+	seasonOf.forEach((s, i) => {
+		const e = seasonMean.get(s) || [0, 0];
+		seasonMean.set(s, [e[0] + means[i], e[1] + 1]);
+	});
+	let ssB = 0, dfB = 0, noise = 0;
+	means.forEach((m, i) => {
+		const [sum, cnt] = seasonMean.get(seasonOf[i]);
+		ssB += (m - sum / cnt) ** 2;
+		noise += sigma2 / ns[i];
+	});
+	dfB = means.length - seasonMean.size;
+	const between = ssB / Math.max(1, dfB);
+	const tau2 = Math.max(0, between - noise / means.length);
+	return { sigma2, tau2, sigma: Math.sqrt(sigma2), tau: Math.sqrt(tau2) };
+};
+
+/**
+ * Shrinkage estimate of each team's level from this season's games.
+ * Returns Map team -> { level, postVar, n, rawMean }.
+ */
+export const estimateLevels = (teams, played, { sigma2, tau2, lambda = 1 }) => {
+	const maxWeek = played.reduce((m, g) => Math.max(m, g.week), 0);
+	const all = [];
+	const per = new Map(teams.map((t) => [t, { wsum: 0, wx: 0, w2: 0, n: 0, raw: 0 }]));
+	for (const g of played) {
+		const w = Math.pow(lambda, maxWeek - g.week);
+		for (const [t, p] of [[g.a, g.pa], [g.b, g.pb]]) {
+			const e = per.get(t);
+			if (!e) continue;
+			e.wsum += w; e.wx += w * p; e.w2 += w * w; e.n += 1; e.raw += p;
+			all.push(p);
+		}
+	}
+	const leagueMean = all.length ? all.reduce((s, x) => s + x, 0) / all.length : 0;
+	const out = new Map();
+	for (const t of teams) {
+		const e = per.get(t);
+		if (!e.n) {
+			out.set(t, { level: leagueMean, postVar: tau2, n: 0, rawMean: null });
+			continue;
+		}
+		const wMean = e.wx / e.wsum;
+		// Effective sample size of a weighted mean (Kish): (sum w)^2 / sum w^2.
+		const nEff = (e.wsum * e.wsum) / e.w2;
+		const k = tau2 > 0 ? (nEff * tau2) / (nEff * tau2 + sigma2) : 0;
+		const level = leagueMean + k * (wMean - leagueMean);
+		const postVar = tau2 > 0 ? (tau2 * sigma2) / (nEff * tau2 + sigma2) : 0;
+		out.set(t, { level, postVar, n: e.n, rawMean: e.raw / e.n });
+	}
+	return { levels: out, leagueMean };
+};
+
+const seedOrder = (teams, rec) =>
+	[...teams].sort((x, y) => {
+		const a = rec.get(x), b = rec.get(y);
+		const pa = (a.w + 0.5 * a.t) / Math.max(1, a.g), pb = (b.w + 0.5 * b.t) / Math.max(1, b.g);
+		if (pb !== pa) return pb - pa;
+		return b.pf - a.pf;
+	});
+
+/**
+ * Simulate the rest of the season and the playoffs.
+ * opts: {
+ *   teams: [id], played: [{week,a,b,pa,pb}], remaining: [{week,a,b}],
+ *   playoffTeams, sigma2, tau2, lambda, sims, seed
+ * }
+ * Returns Map team -> { pPlayoffs, pBye, pTitle, level, avgSeed }.
+ */
+export const simulatePlayoffOdds = (opts) => {
+	const { teams, played, remaining, playoffTeams = 6, sigma2, tau2, lambda = 1, sims = 10000, seed = 12345 } = opts;
+	const { levels } = estimateLevels(teams, played, { sigma2, tau2, lambda });
+	const rand = mulberry32(seed);
+	const normal = makeNormal(rand);
+	const sigma = Math.sqrt(sigma2);
+	const bracketKnown = playoffTeams === 6;
+
+	const base = new Map(teams.map((t) => [t, { w: 0, l: 0, t: 0, g: 0, pf: 0 }]));
+	for (const g of played) {
+		const A = base.get(g.a), B = base.get(g.b);
+		if (!A || !B) continue;
+		A.g++; B.g++; A.pf += g.pa; B.pf += g.pb;
+		if (g.pa > g.pb) { A.w++; B.l++; } else if (g.pb > g.pa) { B.w++; A.l++; } else { A.t++; B.t++; }
+	}
+
+	const cnt = new Map(teams.map((t) => [t, { po: 0, bye: 0, title: 0, seedSum: 0 }]));
+	const lv = new Map();
+	for (let s = 0; s < sims; s++) {
+		// Parameter uncertainty: draw each team's true level from its posterior.
+		for (const t of teams) {
+			const e = levels.get(t);
+			lv.set(t, e.level + Math.sqrt(e.postVar) * normal());
+		}
+		const draw = (t) => lv.get(t) + sigma * normal();
+		const rec = new Map();
+		for (const [t, r] of base) rec.set(t, { ...r });
+		for (const g of remaining) {
+			const A = rec.get(g.a), B = rec.get(g.b);
+			if (!A || !B) continue;
+			const pa = draw(g.a), pb = draw(g.b);
+			A.g++; B.g++; A.pf += pa; B.pf += pb;
+			if (pa > pb) A.w++; else B.w++;
+		}
+		const order = seedOrder(teams, rec);
+		const field = order.slice(0, playoffTeams);
+		field.forEach((t, i) => {
+			const c = cnt.get(t);
+			c.po++;
+			c.seedSum += i + 1;
+		});
+		if (!bracketKnown) continue;
+		const [s1, s2, s3, s4, s5, s6] = field;
+		cnt.get(s1).bye++; cnt.get(s2).bye++;
+		const play = (x, y) => (draw(x) > draw(y) ? x : y);
+		const q45 = play(s4, s5), q36 = play(s3, s6);
+		const f1 = play(s1, q45), f2 = play(s2, q36);
+		cnt.get(play(f1, f2)).title++;
+	}
+	const res = new Map();
+	for (const t of teams) {
+		const c = cnt.get(t);
+		res.set(t, {
+			pPlayoffs: c.po / sims,
+			pBye: bracketKnown ? c.bye / sims : null,
+			pTitle: bracketKnown ? c.title / sims : null,
+			avgSeed: c.po ? c.seedSum / c.po : null,
+			level: levels.get(t).level,
+			rawMean: levels.get(t).rawMean,
+		});
+	}
+	return res;
+};
+
+/**
+ * Probability that x beats y in one week, under the same model (for display / sanity checks).
+ */
+export const winProbability = (levelX, levelY, sigma) => {
+	const z = (levelX - levelY) / (sigma * Math.SQRT2);
+	// Normal CDF via erf approximation (Abramowitz & Stegun 7.1.26).
+	const t = 1 / (1 + 0.3275911 * Math.abs(z / Math.SQRT2));
+	const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-(z * z) / 2);
+	return z >= 0 ? 0.5 * (1 + y) : 0.5 * (1 - y);
+};
