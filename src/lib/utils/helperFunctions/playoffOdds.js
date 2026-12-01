@@ -139,12 +139,24 @@ const seedOrder = (teams, rec) =>
  * Simulate the rest of the season and the playoffs.
  * opts: {
  *   teams: [id], played: [{week,a,b,pa,pb}], remaining: [{week,a,b}],
- *   playoffTeams, sigma2, tau2, lambda, sims, seed
+ *   playoffTeams, sigma2, tau2, lambda, sims, seed,
+ *   projections:      optional Map team -> { [week]: projected points } (e.g. Sleeper projections of the
+ *                     team's optimal lineup, scored with the league's scoring settings),
+ *   projectionWeight: 0..1 weight on the projection when one exists for that team and week
+ *                     (0 = team model only; the weight must come from a backtest),
+ *   playoffWeeks:     optional [quarterfinalWeek, semifinalWeek, finalWeek] so playoff rounds can use projections
  * }
  * Returns Map team -> { pPlayoffs, pBye, pTitle, level, avgSeed }.
  */
 export const simulatePlayoffOdds = (opts) => {
-	const { teams, played, remaining, playoffTeams = 6, sigma2, tau2, lambda = 1, sims = 10000, seed = 12345 } = opts;
+	const { teams, played, remaining, playoffTeams = 6, sigma2, tau2, lambda = 1, sims = 10000, seed = 12345,
+		projections = null, projectionWeight = 0, playoffWeeks = [] } = opts;
+	const pw = Math.min(1, Math.max(0, projectionWeight || 0));
+	const projFor = (t, week) => {
+		if (!projections || !pw || week == null) return null;
+		const v = projections.get(t)?.[week];
+		return Number.isFinite(v) && v > 0 ? v : null;
+	};
 	const { levels } = estimateLevels(teams, played, { sigma2, tau2, lambda });
 	const rand = mulberry32(seed);
 	const normal = makeNormal(rand);
@@ -167,13 +179,17 @@ export const simulatePlayoffOdds = (opts) => {
 			const e = levels.get(t);
 			lv.set(t, e.level + Math.sqrt(e.postVar) * normal());
 		}
-		const draw = (t) => lv.get(t) + sigma * normal();
+		const draw = (t, week) => {
+			const p = projFor(t, week);
+			const mean = p === null ? lv.get(t) : pw * p + (1 - pw) * lv.get(t);
+			return mean + sigma * normal();
+		};
 		const rec = new Map();
 		for (const [t, r] of base) rec.set(t, { ...r });
 		for (const g of remaining) {
 			const A = rec.get(g.a), B = rec.get(g.b);
 			if (!A || !B) continue;
-			const pa = draw(g.a), pb = draw(g.b);
+			const pa = draw(g.a, g.week), pb = draw(g.b, g.week);
 			A.g++; B.g++; A.pf += pa; B.pf += pb;
 			if (pa > pb) A.w++; else B.w++;
 		}
@@ -187,10 +203,11 @@ export const simulatePlayoffOdds = (opts) => {
 		if (!bracketKnown) continue;
 		const [s1, s2, s3, s4, s5, s6] = field;
 		cnt.get(s1).bye++; cnt.get(s2).bye++;
-		const play = (x, y) => (draw(x) > draw(y) ? x : y);
-		const q45 = play(s4, s5), q36 = play(s3, s6);
-		const f1 = play(s1, q45), f2 = play(s2, q36);
-		cnt.get(play(f1, f2)).title++;
+		const [wQ, wS, wF] = playoffWeeks;
+		const play = (x, y, wk) => (draw(x, wk) > draw(y, wk) ? x : y);
+		const q45 = play(s4, s5, wQ), q36 = play(s3, s6, wQ);
+		const f1 = play(s1, q45, wS), f2 = play(s2, q36, wS);
+		cnt.get(play(f1, f2, wF)).title++;
 	}
 	const res = new Map();
 	for (const t of teams) {

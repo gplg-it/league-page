@@ -1,0 +1,114 @@
+/*
+ * Builds the inputs for simulatePlayoffOdds from live Sleeper data already loaded by the site.
+ * Nothing here is hard-coded about the league: playoff start, playoff size and round type all come
+ * from leagueData.settings. Where the model does not cover a setting, the value is reported as null.
+ */
+import archive from '$lib/data/yahooArchive.json';
+import { simulatePlayoffOdds, estimateVarianceComponents } from './playoffOdds';
+import { predictScores } from './predictOptimalScore';
+
+// Weight on Sleeper's projected optimal lineup for a team-week. Kept at 0 (team model only, the
+// version backtested on 2012-2023) until the 2024-2025 Sleeper backtest sets it.
+export const PROJECTION_WEIGHT = 0;
+export const SIMS = 10000;
+
+// Ratio of true-talent spread to weekly noise, from the Yahoo archive (scale-free, so it carries over
+// to Sleeper's scoring). The noise itself is measured on the current season.
+let talentRatio2 = null;
+const getTalentRatio2 = () => {
+	if (talentRatio2 !== null) return talentRatio2;
+	const cols = archive.gameColumns;
+	const ix = (k) => cols.indexOf(k);
+	const games = archive.games
+		.filter((g) => g[ix('type')] === 'regular')
+		.map((g) => ({ season: g[ix('season')], week: g[ix('week')], a: g[ix('managerA')], b: g[ix('managerB')], pa: g[ix('pointsA')], pb: g[ix('pointsB')] }));
+	const { sigma2, tau2 } = estimateVarianceComponents(games);
+	talentRatio2 = sigma2 > 0 ? tau2 / sigma2 : 0;
+	return talentRatio2;
+};
+
+const sum = (arr) => (arr || []).reduce((s, x) => s + (Number(x) || 0), 0);
+
+/**
+ * matchupsData: result of getLeagueMatchups(); leagueData: Sleeper league object;
+ * nflState: Sleeper state; rosters: rostersData.rosters; players: playersInfo.players (optional).
+ */
+export const computeLivePlayoffOdds = ({ matchupsData, leagueData, nflState, rosters, players }) => {
+	const settings = leagueData.settings || {};
+	const playoffStart = Number(settings.playoff_week_start);
+	const playoffTeams = Number(settings.playoff_teams);
+	const roundType = Number(settings.playoff_round_type || 0);
+	const regularWeeks = playoffStart - 1;
+
+	// Weeks before the current NFL week are complete; the current week is simulated in full.
+	let currentWeek = Number(nflState.week) || 1;
+	if (nflState.season_type === 'post' || leagueData.status === 'complete') currentWeek = regularWeeks + 1;
+
+	const teams = new Set();
+	const played = [];
+	const remaining = [];
+	for (const { week, matchups } of matchupsData.matchupWeeks) {
+		if (week > regularWeeks) continue;
+		for (const pair of Object.values(matchups)) {
+			if (pair.length !== 2) continue;
+			const [A, B] = pair;
+			const a = String(A.roster_id), b = String(B.roster_id);
+			teams.add(a); teams.add(b);
+			if (week < currentWeek) played.push({ week, a, b, pa: sum(A.points), pb: sum(B.points) });
+			else remaining.push({ week, a, b });
+		}
+	}
+	const teamList = [...teams];
+	// Every regular-season week still to come must have its schedule, or the odds would be wrong.
+	const scheduled = new Set([...played, ...remaining].map((g) => g.week));
+	for (let w = 1; w <= regularWeeks; w++) {
+		if (!scheduled.has(w)) return { ready: false, reason: `The week ${w} schedule is not available from Sleeper.` };
+	}
+	const playedWeeks = new Set(played.map((g) => g.week)).size;
+	if (playedWeeks < 2 || !playoffStart || !playoffTeams) {
+		return { ready: false, reason: 'Odds appear once two weeks of results are in.' };
+	}
+
+	// Weekly noise from this season; talent spread from the archive ratio.
+	const { sigma2 } = estimateVarianceComponents(played.map((g) => ({ ...g, season: 'current' })));
+	const tau2 = getTalentRatio2() * sigma2;
+
+	// Projected optimal lineup per team and week, from Sleeper projections (only used if weight > 0).
+	let projections = null;
+	if (PROJECTION_WEIGHT > 0 && players && rosters) {
+		projections = new Map();
+		for (const t of teamList) {
+			const roster = rosters[t];
+			if (!roster?.players) continue;
+			const rp = roster.players.filter((id) => players[id]).map((id) => ({ pos: players[id].pos, wi: players[id].wi }));
+			const byWeek = {};
+			for (let w = currentWeek; w <= playoffStart + 3; w++) byWeek[w] = predictScores(rp, w, leagueData);
+			projections.set(t, byWeek);
+		}
+	}
+
+	// Only single-week rounds are modelled (round type 0). Other formats: playoff odds only.
+	const modelledPlayoffs = playoffTeams === 6 && roundType === 0;
+	const res = simulatePlayoffOdds({
+		teams: teamList, played, remaining,
+		playoffTeams: modelledPlayoffs ? 6 : playoffTeams,
+		sigma2, tau2, sims: SIMS, seed: 20261201 + currentWeek,
+		projections, projectionWeight: PROJECTION_WEIGHT,
+		playoffWeeks: [playoffStart, playoffStart + 1, playoffStart + 2],
+	});
+
+	const rows = teamList.map((t) => ({ rosterID: t, ...res.get(t) }));
+	rows.sort((x, y) => (y.pTitle ?? 0) - (x.pTitle ?? 0) || y.pPlayoffs - x.pPlayoffs);
+	return {
+		ready: true,
+		rows,
+		currentWeek,
+		regularWeeks,
+		playoffStart,
+		championshipWeek: modelledPlayoffs ? playoffStart + 2 : null,
+		playoffTeams,
+		titleModelled: modelledPlayoffs,
+		projectionWeight: PROJECTION_WEIGHT,
+		gamesPlayed: played.length,
+	};
+};

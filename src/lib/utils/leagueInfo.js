@@ -10,6 +10,15 @@ export const enableBlog = false;
 // Left null, the animated first-person helmet scene plays instead.
 export const heroVideo = null;
 
+/*   PLAYOFF COUNTDOWN   */
+// Exact moments the homepage countdowns point to, as ISO 8601 strings with the Pacific offset,
+// e.g. "2026-12-20T10:00:00-08:00". Leave null until the commissioner confirms the date and time;
+// the countdown then shows the playoff week from Sleeper settings and "time to be confirmed".
+export const playoffCountdown = {
+	playoffsStart: null,
+	championship: null,
+};
+
 /*   STEP 2   */
 export const homepageText = `
   <p>Welcome to the official home of <strong>The League 2.0</strong> — a 12-team Redraft Half PPR fantasy football league on Sleeper.</p>
