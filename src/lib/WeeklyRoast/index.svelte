@@ -252,14 +252,14 @@
 
 <style>
 	.roast {
-		--ink: #f4f1ea;
-		--ink-2: rgba(244, 241, 234, 0.72);
-		--ink-3: rgba(244, 241, 234, 0.48);
+		--ink: #eef0ef;
+		--ink-2: rgba(238, 240, 239, 0.74);
+		--ink-3: rgba(238, 240, 239, 0.5);
 		--line: rgba(255, 255, 255, 0.08);
 		--panel: rgba(255, 255, 255, 0.035);
 		--panel-2: rgba(255, 255, 255, 0.06);
 		--red: #e0473b;
-		--gold: #c9a84c;
+		--gold: #d0a64a;
 		--green: #4caf7a;
 		--amber: #d9912b;
 		max-width: 920px;
@@ -318,7 +318,7 @@
 		padding: 0 12px;
 		border-radius: 8px;
 		border: 1px solid var(--line);
-		background: #15151d;
+		background: #171a1d;
 		color: var(--ink);
 		font-size: 0.95em;
 		font-weight: 700;
@@ -361,7 +361,7 @@
 
 	.card.terrible { border-left-color: var(--red); }
 	.card.bad { border-left-color: var(--amber); }
-	.card.meh { border-left-color: rgba(244, 241, 234, 0.35); }
+	.card.meh { border-left-color: rgba(238, 240, 239, 0.35); }
 	.card.good { border-left-color: var(--green); }
 	.card.elite { border-left-color: var(--gold); }
 
@@ -386,7 +386,7 @@
 		object-fit: cover;
 		border-radius: 50%;
 		border: 3px solid var(--line);
-		background: #1b1b24;
+		background: #1d2124;
 		display: block;
 	}
 
@@ -412,7 +412,7 @@
 		justify-content: center;
 		font-weight: 900;
 		font-size: 1em;
-		background: #0d0d13;
+		background: #0f1113;
 		border: 2px solid var(--ink-3);
 		color: var(--ink);
 	}
@@ -643,7 +643,7 @@
 	.yr.missing .yrVal { color: var(--ink-3); font-weight: 400; }
 	.yr.sleeper, .yr.yahoo { background: var(--panel-2); }
 	.yr.live { border-style: dashed; border-color: var(--ink-3); }
-	.yr.champ { border-color: var(--gold); background: rgba(201, 168, 76, 0.14); }
+	.yr.champ { border-color: var(--gold); background: rgba(208, 166, 74, 0.14); }
 	.yr.champ .yrRank { color: var(--gold); font-size: 0.75em; }
 
 	.legend {
@@ -671,7 +671,7 @@
 
 	.sleeperKey { background: var(--panel-2); }
 	.liveKey { border-style: dashed; border-color: var(--ink-3); }
-	.champKey { border-color: var(--gold); background: rgba(201, 168, 76, 0.14); }
+	.champKey { border-color: var(--gold); background: rgba(208, 166, 74, 0.14); }
 	.missingKey { background: repeating-linear-gradient(135deg, transparent 0 3px, rgba(255, 255, 255, 0.12) 3px 6px); }
 
 	@media (max-width: 640px) {

@@ -37,7 +37,7 @@
 <style>
 	.homePage {
 		width: 100%;
-		background: #0a0a0f;
+		background: #0f1113;
 	}
 
 	/* ── Cinematic Hero ── */
@@ -48,7 +48,7 @@
 		min-height: 600px;
 		max-height: 900px;
 		overflow: hidden;
-		background: #0a0a0f;
+		background: #0f1113;
 	}
 
 	.heroCanvas {
@@ -67,10 +67,10 @@
 		height: 100%;
 		background: linear-gradient(
 			180deg,
-			rgba(10,10,15,0.3) 0%,
-			rgba(10,10,15,0.1) 40%,
-			rgba(10,10,15,0.5) 70%,
-			rgba(10,10,15,0.95) 100%
+			rgba(15,17,19,0.3) 0%,
+			rgba(15,17,19,0.1) 40%,
+			rgba(15,17,19,0.5) 70%,
+			rgba(15,17,19,0.95) 100%
 		);
 		pointer-events: none;
 		z-index: 1;
@@ -128,7 +128,7 @@
 
 	.heroTitleAccent {
 		display: block;
-		background: linear-gradient(135deg, #c9a84c, #f0d060, #c9a84c);
+		background: linear-gradient(135deg, #d0a64a, #f0d060, #d0a64a);
 		-webkit-background-clip: text;
 		-webkit-text-fill-color: transparent;
 		background-clip: text;
@@ -176,7 +176,7 @@
 
 	/* ── Dark Sections ── */
 	.darkSection {
-		background: #0a0a0f;
+		background: #0f1113;
 		padding: 4em 1.5em;
 		position: relative;
 	}
@@ -234,13 +234,13 @@
 		width: 80px;
 		height: 80px;
 		border-radius: 50%;
-		border: 3px solid #c9a84c;
+		border: 3px solid #d0a64a;
 		position: absolute;
 		left: 50%;
 		top: 42%;
 		transform: translate(-50%, -50%);
 		z-index: 1;
-		box-shadow: 0 0 30px rgba(201,168,76,0.3);
+		box-shadow: 0 0 30px rgba(208,166,74,0.3);
 	}
 
 	.champLaurel {
@@ -249,7 +249,7 @@
 		left: 50%;
 		top: 50%;
 		transform: translate(-50%, -50%);
-		filter: drop-shadow(0 0 10px rgba(201,168,76,0.3));
+		filter: drop-shadow(0 0 10px rgba(208,166,74,0.3));
 	}
 
 	.champInfo {
@@ -261,7 +261,7 @@
 		font-weight: 700;
 		letter-spacing: 2px;
 		text-transform: uppercase;
-		color: #c9a84c;
+		color: #d0a64a;
 		margin: 0 0 0.5em;
 	}
 
@@ -275,7 +275,7 @@
 	}
 
 	.champName:hover {
-		color: #c9a84c;
+		color: #d0a64a;
 	}
 
 	.champYear {
@@ -358,9 +358,9 @@
 	}
 
 	.managerBubble:hover {
-		border-color: #c9a84c;
+		border-color: #d0a64a;
 		transform: scale(1.2);
-		box-shadow: 0 0 20px rgba(201,168,76,0.3);
+		box-shadow: 0 0 20px rgba(208,166,74,0.3);
 		filter: grayscale(0%);
 	}
 
@@ -429,7 +429,7 @@
 
 	/* ── Roast Section ── */
 	.roastSection {
-		background: linear-gradient(180deg, #0a0a0f 0%, #0f0f18 100%);
+		background: linear-gradient(180deg, #0f1113 0%, #171a1d 100%);
 		padding: 4em 1.5em;
 	}
 
@@ -689,10 +689,10 @@
 							</svg>
 						{:else if card.icon === 'trophy'}
 							<svg class="featureIcon" viewBox="0 0 36 36" fill="none">
-								<path d="M8 6h20v4a10 10 0 01-20 0V6z" fill="#c9a84c" opacity="0.9"/>
-								<path d="M5 6h3v5a4 4 0 01-3-4V6zm23 0h3v1a4 4 0 01-3 4V6z" fill="#c9a84c" opacity="0.5"/>
-								<rect x="15" y="18" width="6" height="6" rx="1" fill="#c9a84c" opacity="0.7"/>
-								<rect x="10" y="24" width="16" height="3" rx="1.5" fill="#c9a84c" opacity="0.9"/>
+								<path d="M8 6h20v4a10 10 0 01-20 0V6z" fill="#d0a64a" opacity="0.9"/>
+								<path d="M5 6h3v5a4 4 0 01-3-4V6zm23 0h3v1a4 4 0 01-3 4V6z" fill="#d0a64a" opacity="0.5"/>
+								<rect x="15" y="18" width="6" height="6" rx="1" fill="#d0a64a" opacity="0.7"/>
+								<rect x="10" y="24" width="16" height="3" rx="1.5" fill="#d0a64a" opacity="0.9"/>
 							</svg>
 						{:else if card.icon === 'standings'}
 							<svg class="featureIcon" viewBox="0 0 36 36" fill="none">

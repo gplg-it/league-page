@@ -294,7 +294,7 @@
     .vsLabel {
         font-size: 0.75em;
         font-weight: 700;
-        color: #920505;
+        color: var(--accent);
         flex-shrink: 0;
     }
 
@@ -433,8 +433,8 @@
     }
 
     .tableToggle button:hover {
-        border-color: #920505;
-        color: #920505;
+        border-color: var(--accent);
+        color: var(--accent);
     }
 
     table {

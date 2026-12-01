@@ -146,7 +146,7 @@
         left: 0;
         right: 0;
         height: 3px;
-        background: linear-gradient(90deg, #920505, #d44);
+        background: linear-gradient(90deg, var(--accent), #d44);
     }
 
     .highlightCard .cardIcon {
@@ -158,7 +158,7 @@
     .highlightCard .cardValue {
         font-size: 1.5em;
         font-weight: 700;
-        color: #920505;
+        color: var(--accent);
     }
 
     .highlightCard .cardLabel {
@@ -200,9 +200,9 @@
     }
 
     .podiumBtn.active {
-        background: #920505;
+        background: var(--accent);
         color: #fff;
-        border-color: #920505;
+        border-color: var(--accent);
     }
 
     .podiumDisplay {

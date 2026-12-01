@@ -77,7 +77,7 @@
     };
 
     const getDominanceBar = (val) => {
-        return `width: ${Math.min(val, 100)}%; background: linear-gradient(90deg, #920505, #c0392b); height: 8px; border-radius: 4px;`;
+        return `width: ${Math.min(val, 100)}%; background: linear-gradient(90deg, var(--accent), #c0392b); height: 8px; border-radius: 4px;`;
     };
 
     const getCloseRecord = (managerID) => {
@@ -121,14 +121,14 @@
     }
 
     .viewBtn.active {
-        background: #920505;
+        background: var(--accent);
         color: #fff;
-        border-color: #920505;
+        border-color: var(--accent);
     }
 
     .viewBtn:hover:not(.active) {
-        border-color: #920505;
-        color: #920505;
+        border-color: var(--accent);
+        color: var(--accent);
     }
 
     .compareSection {
@@ -200,7 +200,7 @@
 
     .compareStat .valA {
         text-align: right;
-        color: #920505;
+        color: var(--accent);
     }
 
     .compareStat .valB {
@@ -349,7 +349,7 @@
 
             <div class="compareLegend">
                 <div class="legendItem">
-                    <div class="legendDot" style="background: #920505;"></div>
+                    <div class="legendDot" style="background: var(--accent);"></div>
                     <span>{getManagerName(compareA)}</span>
                 </div>
                 {#if compareA !== compareB}

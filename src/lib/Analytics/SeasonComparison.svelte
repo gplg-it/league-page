@@ -210,7 +210,7 @@
     }
 
     .compareToggle input {
-        accent-color: #920505;
+        accent-color: var(--accent);
     }
 
     .chartContainer {
@@ -332,7 +332,7 @@
     .summaryCard .cardValue {
         font-size: 1.5em;
         font-weight: 700;
-        color: #920505;
+        color: var(--accent);
     }
 
     .summaryCard .cardLabel {

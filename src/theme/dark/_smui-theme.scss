@@ -4,10 +4,10 @@
 
 // Svelte Colors!
 @use '@material/theme/index' as theme with (
-  $primary: #0082c3,
-  $secondary: #00316b,
-  $surface: #000000,
-  $background: #000000,
+  $primary: #e0473b,
+  $secondary: #d0a64a,
+  $surface: #171a1d,
+  $background: #0f1113,
   $error: color-palette.$red-900,
 );
 
@@ -33,60 +33,62 @@
 @use '@material/typography/index' as typography;
 
 :root {
-  --fff: #000000;
-  --fffTransparent: rgba(0,0,0,0);
-  --f8f8f8: #070707;
-  --f3f3f3: #0d0d0d;
-  --eee: #1b1b1b;
-  --ebebeb: #333;
-  --ddd: #282828;
-  --d7d7d7: #171717;
-  --ccc: #444;
-  --bbb: #444;
-  --aaa: #555;
-  --g999: #666;
-  --g444: #bbb;
-  --g555: #aaa;
-  --g333: #ccc;
-  --g111: #eee;
-  --g000: #fff;
-  --boxShadowOne: #070707;
-  --boxShadowTwo: #272727;
-  --boxShadowThree: #0d0d0d;
-  --ir: #222;
-  --champShadow: #111;
-  --transactHeader: #202424;
-  --draftSwapped: #202025;
-  --waiverAdd: #3e4741;
-  --waiverDrop: #423a3a;
-  --bracketMatch: #010102;
-  --matchupSelected: #2f2f35;
-  --fadeOne: rgba(0, 0, 0, 0) 0%;
-  --fadeTwo: rgba(0, 0, 0, 0.7) 50%;
-  --fadeThree: rgba(0, 0, 0, 0.9) 90%;
-  --fadeFour: rgba(0, 0, 0, 1) 100%;
-  --blueOne: #0082c3;
-  --blueTwo: #003c86;
-  --r1: #1c1c1d;
-  --r2: #1f1d1d;
-  --r3: #181a18;
-  --headerPrimary: #2a2e31;
-  --borderOverride: rgba(255,255,255,.3);
-  --rivalryBack: #333;
+  --fff: #171a1d;
+  --fffTransparent: rgba(23,26,29,0);
+  --f8f8f8: #131619;
+  --f3f3f3: #1b1f22;
+  --eee: #22272a;
+  --ebebeb: #2a2f33;
+  --ddd: #2a2f33;
+  --d7d7d7: #1d2124;
+  --ccc: #3a4044;
+  --bbb: #444b50;
+  --aaa: #586066;
+  --g999: #7f878b;
+  --g444: #c3c9cc;
+  --g555: #b4bbbe;
+  --g333: #d6dbdc;
+  --g111: #eef0ef;
+  --g000: #ffffff;
+  --boxShadowOne: #0a0c0d;
+  --boxShadowTwo: #23282c;
+  --boxShadowThree: #121518;
+  --ir: #23282c;
+  --champShadow: #0a0c0d;
+  --transactHeader: #241f1e;
+  --draftSwapped: #221f19;
+  --waiverAdd: #1d3025;
+  --waiverDrop: #382220;
+  --bracketMatch: #13161a;
+  --matchupSelected: #2a2f33;
+  --fadeOne: rgba(23, 26, 29, 0) 0%;
+  --fadeTwo: rgba(23, 26, 29, 0.7) 50%;
+  --fadeThree: rgba(23, 26, 29, 0.9) 90%;
+  --fadeFour: rgba(23, 26, 29, 1) 100%;
+  --blueOne: #e0473b;
+  --blueTwo: #d0a64a;
+  --r1: #1a1d20;
+  --r2: #211c1c;
+  --r3: #1a1e1b;
+  --headerPrimary: #2b2224;
+  --borderOverride: rgba(255,255,255,.14);
+  --accent: #e0473b;
+  --gold: #d0a64a;
+  --rivalryBack: #22272a;
 
   // Chart bar colors
-  --barChartOne: #446a88;
-  --barChartTwo: #32788f;
-  --barChartThree: #1d808d;
-  --barChartFour: #198886;
-  --barChartFive: #2b8673;
-  --barChartSix: #448864;
+  --barChartOne: #8f2f27;
+  --barChartTwo: #9f412b;
+  --barChartThree: #ab562e;
+  --barChartFour: #b06d33;
+  --barChartFive: #a7853a;
+  --barChartSix: #958e44;
 
   // Comparisson bar colors
-  --compBarOne: #446a88;
-  --compBarTwo: #448864;
-  --compBarOneText: #7fc4f5;
-  --compBarTwoText: #79edad;
+  --compBarOne: #9b352c;
+  --compBarTwo: #9b7a2f;
+  --compBarOneText: #f3a39a;
+  --compBarTwoText: #e8c77a;
   
   // Positions
   --QBfade: #ff8fb2;
@@ -123,9 +125,9 @@ body {
   background-color: theme.$surface;
   color: theme.$on-surface;
   min-height: 100vh;
-  background: #222;
-  background: linear-gradient(to bottom right, #111,#222 );
-  background: -webkit-linear-gradient(to bottom right, #111,#222 );
+  background: #0f1113;
+  background: linear-gradient(to bottom right, #0f1113, #171a1d);
+  background: -webkit-linear-gradient(to bottom right, #0f1113, #171a1d);
 }
  
 //
@@ -184,12 +186,12 @@ strong {
 }
 
 a {
-  color: #40b3ff;
+  color: #e0473b;
 }
 a:visited {
-  color: color.scale(#40b3ff, $lightness: -35%);
+  color: color.scale(#e0473b, $lightness: -35%);
 }
 
 .mdc-button--outlined:not(:disabled) {
-  background-color: #070707 !important;
+  background-color: #131619 !important;
 }

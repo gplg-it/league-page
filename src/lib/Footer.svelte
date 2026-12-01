@@ -60,7 +60,7 @@
         position: absolute;
         bottom: 0;
 		z-index: 1;
-		border-top: 1px solid #920505;
+		border-top: 1px solid var(--accent);
 		padding: 30px 0 60px;
 		text-align: center;
 		color: #777;
@@ -91,7 +91,7 @@
 	}
 
 	.navLink:hover {
-		color: #920505;
+		color: var(--accent);
 	}
 
 	.updateNotice {
@@ -102,7 +102,7 @@
 	}
 
 	:global(.kingLink) {
-		color: #920505;
+		color: var(--accent);
 		font-weight: 700;
 		text-decoration: none;
 		letter-spacing: 0.5px;

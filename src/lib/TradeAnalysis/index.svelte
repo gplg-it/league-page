@@ -46,8 +46,8 @@
 	.tab-btn:hover { color: var(--g333); }
 
 	.tab-btn.active {
-		color: #920505;
-		border-bottom-color: #920505;
+		color: var(--accent);
+		border-bottom-color: var(--accent);
 		font-weight: 600;
 	}
 

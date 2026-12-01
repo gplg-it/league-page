@@ -98,7 +98,7 @@
     .summaryCard .statValue {
         font-size: 1.8em;
         font-weight: 800;
-        color: #920505;
+        color: var(--accent);
         line-height: 1.1;
     }
 
@@ -135,14 +135,14 @@
     }
 
     .viewToggle button.active {
-        background: #920505;
+        background: var(--accent);
         color: #fff;
-        border-color: #920505;
+        border-color: var(--accent);
     }
 
     .viewToggle button:hover:not(.active) {
-        border-color: #920505;
-        color: #920505;
+        border-color: var(--accent);
+        color: var(--accent);
     }
 
     /* Achievement cards for streaks */
@@ -246,7 +246,7 @@
     .progressFill {
         height: 100%;
         border-radius: 3px;
-        background: linear-gradient(90deg, #920505, #d94a4a);
+        background: linear-gradient(90deg, var(--accent), #d94a4a);
         transition: width 0.5s ease;
     }
 
@@ -785,7 +785,7 @@
                         <div class="vsLabel">vs</div>
                         <div class="marginBadge" style="background: rgba(244, 67, 54, 0.12); color: #f44336;">{game.margin.toFixed(1)}</div>
                         <div class="marginMeter">
-                            <div class="marginMeterFill" style="width: {meterPct}%; background: linear-gradient(90deg, #ef5350, #920505);"></div>
+                            <div class="marginMeterFill" style="width: {meterPct}%; background: linear-gradient(90deg, #ef5350, var(--accent));"></div>
                         </div>
                         <div class="matchupMeta">{game.year} Wk {game.week}</div>
                     </div>
