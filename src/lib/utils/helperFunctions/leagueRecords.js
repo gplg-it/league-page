@@ -9,6 +9,7 @@ import { getManagers, round, sortHighAndLow } from './universalFunctions';
 import { Records } from '$lib/utils/dataClasses';
 import { getBrackets } from './leagueBrackets';
 import { getCached, setCached } from './cache';
+import { yahooSeasonStandings, yahooMatchups, yahooPlayoffGames, yahooHistoricalSeasons, getYahooRosterID, YAHOO_FIRST_SEASON } from './yahooHistoricalData';
 
 /**
  * getLeagueRecords obtains all the record for a league since it was first created
@@ -92,6 +93,15 @@ export const getLeagueRecords = async (refresh = false) => {
 		}
 
 		curSeason = season;
+	}
+
+	// Yahoo years (2012-2023) from the Yahoo archive; see yahoo-archive/AGENT.md.
+	const sleeperYears = new Set(regularSeason.seasonWeekRecords.map(r => r.year));
+	const yahooYears = processYahooRegularSeason({regularSeason, skipYears: sleeperYears});
+	processYahooPlayoffs({playoffRecords, years: yahooYears});
+	if(yahooYears.length) {
+		lastYear = Math.min(lastYear ?? Infinity, YAHOO_FIRST_SEASON, ...yahooYears);
+		currentYear = currentYear ?? Math.max(...yahooYears);
 	}
 
 	playoffRecords.currentYear = regularSeason.currentYear;
@@ -496,3 +506,155 @@ const getStartWeek = (i, playoffRounds, consolation, playoffsStart) => {
 			return "Qualifiers";
 	}
 }
+
+// --- Yahoo years -------------------------------------------------------------------------------
+// The Yahoo archive holds final standings and every game score (2018 and 2022 week 10 were not
+// captured). It holds no optimal lineups, so potentialPoints stays 0 and Lineup IQ skips these years.
+
+const YAHOO_ROUND_LABELS = {
+	'Quarterfinal': 'Quarter-Finals',
+	'Semifinal': 'Semi-Finals',
+	'Final': 'Finals',
+};
+
+const toDifferential = (year, week, a, b) => {
+	const [home, away] = a.fpts >= b.fpts ? [a, b] : [b, a];
+	return {
+		year,
+		week,
+		home: { rosterID: home.rosterID, fpts: home.fpts },
+		away: { rosterID: away.rosterID, fpts: away.fpts },
+		differential: home.fpts - away.fpts,
+	};
+};
+
+export const processYahooRegularSeason = ({regularSeason, skipYears}) => {
+	const years = [];
+	const gamesByYear = {};
+	for(const m of yahooMatchups) {
+		(gamesByYear[m.year] ||= []).push(m);
+	}
+	for(const season of yahooHistoricalSeasons) {
+		const year = season.year;
+		if(skipYears.has(year)) continue;
+		const standings = yahooSeasonStandings[year] || [];
+		for(const st of standings) {
+			const rosterID = getYahooRosterID(year, st.managerID);
+			if(rosterID == null) continue;
+			const played = (st.wins || 0) + (st.losses || 0) + (st.ties || 0);
+			if(played === 0) continue;
+			const fptsFor = st.fpts || 0;
+			const fptsPerGame = round(fptsFor / played);
+			regularSeason.updateManagerRecord([st.managerID], {
+				wins: st.wins || 0,
+				losses: st.losses || 0,
+				ties: st.ties || 0,
+				fptsFor,
+				fptsAgainst: st.fptsAgainst || 0,
+				fptsPerGame,
+				potentialPoints: 0,
+				rosterID,
+				year,
+			});
+			regularSeason.addSeasonLongPoints({ rosterID, fpts: fptsFor, fptsPerGame, year });
+		}
+
+		// pair the two rows of each game
+		const games = {};
+		const seasonPointsRecord = [];
+		for(const m of gamesByYear[year] || []) {
+			if(m.roster_id == null) continue;
+			const entry = { rosterID: m.roster_id, fpts: m.points, week: m.week, year };
+			regularSeason.addLeagueWeekRecord(entry);
+			seasonPointsRecord.push(entry);
+			(games[`${m.week}-${m.matchup_id}`] ||= []).push(entry);
+		}
+		const matchupDifferentials = [];
+		for(const pair of Object.values(games)) {
+			if(pair.length !== 2) continue;
+			matchupDifferentials.push(toDifferential(year, pair[0].week, pair[0], pair[1]));
+		}
+		regularSeason.addAllTimeMatchupDifferentials(matchupDifferentials);
+
+		if(seasonPointsRecord.length) {
+			const [biggestBlowouts, closestMatchups] = sortHighAndLow(matchupDifferentials, 'differential');
+			const [seasonPointsHighs, seasonPointsLows] = sortHighAndLow(seasonPointsRecord, 'fpts');
+			regularSeason.addSeasonWeekRecord({ year, biggestBlowouts, closestMatchups, seasonPointsLows, seasonPointsHighs });
+			years.push(year);
+		}
+	}
+	return years;
+};
+
+export const processYahooPlayoffs = ({playoffRecords, years}) => {
+	const yearSet = new Set(years);
+	const byYear = {};
+	for(const g of yahooPlayoffGames) {
+		if(!yearSet.has(g.year)) continue;
+		(byYear[g.year] ||= []).push(g);
+	}
+	for(const season of yahooHistoricalSeasons) {
+		const year = season.year;
+		const games = byYear[year];
+		if(!games?.length) continue;
+
+		const seasonPointsRecord = [];
+		const matchupDifferentials = [];
+		const postSeason = {};
+		const ensure = (managerID, rosterID) => (postSeason[managerID] ||= {
+			rosterID, wins: 0, losses: 0, ties: 0, fptsFor: 0, fptsAgainst: 0, games: 0,
+		});
+
+		for(const g of games) {
+			if(g.rosterA == null || g.rosterB == null) continue;
+			const label = YAHOO_ROUND_LABELS[g.round] || g.round || `Week ${g.week}`;
+			const a = { rosterID: g.rosterA, fpts: g.pointsA, week: label, year };
+			const b = { rosterID: g.rosterB, fpts: g.pointsB, week: label, year };
+			for(const e of [a, b]) {
+				playoffRecords.addLeagueWeekRecord(e);
+				seasonPointsRecord.push(e);
+			}
+			matchupDifferentials.push(toDifferential(year, label, a, b));
+
+			const pa = ensure(g.managerA, g.rosterA);
+			const pb = ensure(g.managerB, g.rosterB);
+			pa.games++; pb.games++;
+			pa.fptsFor += g.pointsA; pa.fptsAgainst += g.pointsB;
+			pb.fptsFor += g.pointsB; pb.fptsAgainst += g.pointsA;
+			if(g.pointsA > g.pointsB) { pa.wins++; pb.losses++; }
+			else if(g.pointsA < g.pointsB) { pb.wins++; pa.losses++; }
+			else { pa.ties++; pb.ties++; }
+		}
+
+		// A playoff team with no game in the first playoff week had a bye (seeds 1 and 2).
+		const firstWeekPlayers = new Set(games.filter(g => g.week === season.playoffStart).flatMap(g => [g.managerA, g.managerB]));
+		for(const st of yahooSeasonStandings[year] || []) {
+			if(!st.madePlayoffs || !postSeason[st.managerID]) continue;
+			postSeason[st.managerID].byes = firstWeekPlayers.has(st.managerID) ? 0 : 1;
+		}
+
+		for(const [managerID, p] of Object.entries(postSeason)) {
+			const byes = p.byes || 0;
+			const fptsPerGame = round(p.fptsFor / p.games);
+			playoffRecords.addSeasonLongPoints({ rosterID: p.rosterID, fpts: p.fptsFor, fptsPerGame, year });
+			playoffRecords.updateManagerRecord([managerID], {
+				rosterID: p.rosterID,
+				year,
+				wins: p.wins,
+				losses: p.losses,
+				ties: p.ties,
+				fptsFor: p.fptsFor,
+				fptsAgainst: p.fptsAgainst,
+				fptsPerGame,
+				potentialPoints: 0,
+				pOGames: p.games + byes,
+				byes,
+			});
+		}
+
+		playoffRecords.addAllTimeMatchupDifferentials(matchupDifferentials);
+		const [biggestBlowouts, closestMatchups] = sortHighAndLow(matchupDifferentials, 'differential');
+		const [seasonPointsHighs, seasonPointsLows] = sortHighAndLow(seasonPointsRecord, 'fpts');
+		playoffRecords.addSeasonWeekRecord({ year, biggestBlowouts, closestMatchups, seasonPointsLows, seasonPointsHighs });
+	}
+};

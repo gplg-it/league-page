@@ -1,6 +1,7 @@
 import { browser } from '$app/environment';
 
-const CACHE_PREFIX = 'lp_cache_';
+// Bump the suffix when the shape or scope of cached data changes (v2: Yahoo years on every page).
+const CACHE_PREFIX = 'lp_cache_v2_';
 const DEFAULT_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
 
 export const getCached = (key) => {

@@ -78,16 +78,15 @@
                 })
 
                 // add lineup IQ rankings
-                let lineupIQ = {
-                    rosterID,
-                    fpts: round(season.fpts),
-                }
+                // Lineup IQ only where optimal-lineup data exists (Sleeper seasons; none for Yahoo)
                 if(season.potentialPoints) {
-                    lineupIQ.iq = round(season.fpts / season.potentialPoints * 100);
-                    lineupIQ.potentialPoints = round(season.potentialPoints);
+                    yearsObj[season.year].lineupIQs.push({
+                        rosterID,
+                        fpts: round(season.fpts),
+                        iq: round(season.fpts / season.potentialPoints * 100),
+                        potentialPoints: round(season.potentialPoints),
+                    });
                 }
-
-                yearsObj[season.year].lineupIQs.push(lineupIQ)
 
                 // add fantasy points histories
                 yearsObj[season.year].fptsHistories.push({

@@ -263,12 +263,15 @@ def coverage_counts(merged):
 
 SITE_CONSUMERS = {
     "final_seasons": ["src/lib/data/yahooArchive.json#seasons", "yahooHistoricalData.js: yahooHistoricalSeasons, getYahooLeagueSettings, getYahooScoringSettings",
-                      "leagueAnalytics.js: allSeasons -> Analytics tabs incl. Rules Evolution"],
+                      "leagueAnalytics.js: allSeasons -> Analytics tabs incl. Rules Evolution",
+                      "yahooHistoricalData.js: yahooPodiums -> leagueAwards.js (Awards page, manager trophy cases)"],
     "managers": ["src/lib/data/yahooArchive.json#managers", "yahooHistoricalData.js: yahooManagersByYear -> leagueTeamManagers.js teamManagersMap"],
     "final_standings": ["src/lib/data/yahooArchive.json#standings", "yahooHistoricalData.js: yahooSeasonStandings",
-                        "leagueAnalytics.js: managerSeasonMap", "weeklyRoastEngine.js: buildHistory (Roast Report history grid)"],
+                        "leagueAnalytics.js: managerSeasonMap", "weeklyRoastEngine.js: buildHistory (Roast Report history grid)",
+                        "leagueRecords.js: processYahooRegularSeason (Records page, Rivalry career bars, manager record awards)"],
     "final_matchups": ["src/lib/data/yahooArchive.json#games", "yahooHistoricalData.js: yahooMatchups (regular season) -> luck, head-to-head, streaks, close games",
-                       "yahooHistoricalData.js: yahooPlayoffGames (not rendered yet)"],
+                       "yahooHistoricalData.js: yahooPlayoffGames -> leagueRecords.js processYahooPlayoffs (Records page, playoffs)",
+                       "rivalryMatchups.js: addYahooRivalryGames (Rivalry page, regular season)"],
 }
 NOT_ON_SITE_YET = ["final_draft_picks", "record_book", "transactions", "transaction_players", "weekly_lineups",
                    "league_settings", "scoring_rules", "roster_positions", "final_teams"]

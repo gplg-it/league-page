@@ -5,6 +5,7 @@ import { waitForAll } from './multiPromise';
 import { getRosterIDFromManagerIDAndYear } from '$lib/utils/helperFunctions/universalFunctions';
 import { getLeagueTeamManagers } from "./leagueTeamManagers";
 import { getCached, setCached } from './cache';
+import { yahooMatchups } from './yahooHistoricalData';
 
 export const getRivalryMatchups = async (userOneID, userTwoID) => {
     if(!userOneID || !userTwoID) {
@@ -102,6 +103,8 @@ export const getRivalryMatchups = async (userOneID, userTwoID) => {
         week = 18;
     }
 
+    addYahooRivalryGames(rivalry, userOneID, userTwoID);
+
     rivalry.matchups.sort((a, b) => {
         var yearOrder = b.year - a.year;
         var weekOrder = b.week - a.week;
@@ -143,4 +146,39 @@ const processRivalryMatchups = (inputMatchups, week, rosterIDOne, rosterIDTwo) =
         matchup.push(two);
     }
 	return {matchup, week};
+}
+
+// Yahoo years (2012-2023): regular-season games from the Yahoo archive, matching the Sleeper part
+// above (regular season only). Lineups were not captured, so a Yahoo game carries its score only.
+export const addYahooRivalryGames = (rivalry, userOneID, userTwoID) => {
+    const games = {};
+    for(const m of yahooMatchups) {
+        if(m.managerID != userOneID && m.managerID != userTwoID) continue;
+        (games[`${m.year}-${m.week}-${m.matchup_id}`] ||= []).push(m);
+    }
+    for(const pair of Object.values(games)) {
+        if(pair.length !== 2) continue;
+        const one = pair.find(m => m.managerID == userOneID);
+        const two = pair.find(m => m.managerID == userTwoID);
+        if(!one || !two) continue;
+        rivalry.points.one += one.points;
+        rivalry.points.two += two.points;
+        if(one.points > two.points) {
+            rivalry.wins.one++;
+        } else if(one.points < two.points) {
+            rivalry.wins.two++;
+        } else {
+            rivalry.ties++;
+        }
+        rivalry.matchups.push({
+            week: one.week,
+            year: one.year,
+            platform: 'yahoo',
+            matchup: null,
+            score: {
+                one: { rosterID: one.roster_id, points: one.points },
+                two: { rosterID: two.roster_id, points: two.points },
+            },
+        });
+    }
 }

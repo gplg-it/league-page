@@ -56,6 +56,15 @@ export const getLeagueTeamManagers = async () => {
     }
 
     // Merge Yahoo-era manager data (from the Yahoo archive)
+    // Yahoo logos were not captured, so a Yahoo season shows the manager's current Sleeper avatar
+    // (or the default question mark). Yahoo team names stay unpublished (finding F-008), so the
+    // team is labelled with the manager's name.
+    const currentAvatarOf = (managerID) => {
+        for (const entry of Object.values(teamManagersMap[currentSeason] || {})) {
+            if (entry.managers?.includes(managerID)) return entry.team?.avatar || null;
+        }
+        return null;
+    };
     for (const [yearStr, roster] of Object.entries(yahooManagersByYear)) {
         const year = parseInt(yearStr);
         if (teamManagersMap[year]) continue;
@@ -64,7 +73,7 @@ export const getLeagueTeamManagers = async () => {
             teamManagersMap[year][member.rosterID] = {
                 team: {
                     name: member.name,
-                    avatar: null,
+                    avatar: currentAvatarOf(member.managerID) || 'managers/question.jpg',
                 },
                 managers: [member.managerID],
             };

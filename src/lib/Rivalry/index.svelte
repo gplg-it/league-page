@@ -2,7 +2,7 @@
 	import Matchup from "$lib/Matchups/Matchup.svelte";
 	import TradeTransaction from "$lib/Transactions/TradeTransaction.svelte";
 	import { getLeagueRecords, getLeagueTransactions, getRivalryMatchups, loadPlayers, round } from "$lib/utils/helper";
-	import { getRosterIDFromManagerIDAndYear } from "$lib/utils/helperFunctions/universalFunctions";
+	import { getRosterIDFromManagerIDAndYear, getAvatarFromTeamManagers, getTeamNameFromTeamManagers } from "$lib/utils/helperFunctions/universalFunctions";
 	import LinearProgress from '@smui/linear-progress';
 	import { onMount } from "svelte";
 	import ComparissonBar from "./ComparissonBar.svelte";
@@ -43,6 +43,7 @@
     $: matchup = rivalry?.matchups[selected]?.matchup;
     $: displayWeek = rivalry?.matchups[selected]?.week;
     $: year = rivalry?.matchups[selected]?.year;
+    $: yahooScore = rivalry?.matchups[selected]?.score;
     
     const setTradeHistory = (p1, p2) => {
         if(!p1 || !p2) {
@@ -111,6 +112,39 @@
         margin: 2em auto;
         padding: 2em 0;
         max-width: 1000px;
+    }
+    .yahooGame {
+        max-width: 520px;
+        margin: 0.5em auto 0;
+        padding: 0 1em;
+    }
+    .yahooSide {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0.6em 0.8em;
+        border-bottom: 1px solid var(--aaa);
+    }
+    .yahooWinner .yahooPoints {
+        font-weight: 700;
+    }
+    .yahooAvatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+    }
+    .yahooName {
+        flex: 1;
+        text-align: left;
+    }
+    .yahooPoints {
+        font-size: 1.3em;
+    }
+    .yahooNote {
+        font-size: 0.75em;
+        color: var(--g999);
+        text-align: center;
+        margin-top: 0.8em;
     }
     h2 {
         text-align: center;
@@ -184,7 +218,23 @@
             <ComparissonBar sideOne={parseFloat(round(rivalry.points.one))} sideTwo={parseFloat(round(rivalry.points.two))} label="Points" unit="pts" />
             <h3>Matchups</h3>
             <RivalryControls bind:selected={selected} {year} {displayWeek} length={rivalry.matchups.length} />
-            <Matchup key={`${playerOne}-${playerTwo}`} ix={selected} active={selected} {year} {matchup} players={playersInfo.players} {displayWeek} expandOverride={true} {leagueTeamManagers} />
+            {#if matchup}
+                <Matchup key={`${playerOne}-${playerTwo}`} ix={selected} active={selected} {year} {matchup} players={playersInfo.players} {displayWeek} expandOverride={true} {leagueTeamManagers} />
+            {:else if yahooScore}
+                <div class="yahooGame">
+                    <div class="yahooSide" class:yahooWinner={yahooScore.one.points > yahooScore.two.points}>
+                        <img class="yahooAvatar" src={getAvatarFromTeamManagers(leagueTeamManagers, yahooScore.one.rosterID, year)} alt="" />
+                        <span class="yahooName">{getTeamNameFromTeamManagers(leagueTeamManagers, yahooScore.one.rosterID, year)}</span>
+                        <span class="yahooPoints">{round(yahooScore.one.points)}</span>
+                    </div>
+                    <div class="yahooSide" class:yahooWinner={yahooScore.two.points > yahooScore.one.points}>
+                        <img class="yahooAvatar" src={getAvatarFromTeamManagers(leagueTeamManagers, yahooScore.two.rosterID, year)} alt="" />
+                        <span class="yahooName">{getTeamNameFromTeamManagers(leagueTeamManagers, yahooScore.two.rosterID, year)}</span>
+                        <span class="yahooPoints">{round(yahooScore.two.points)}</span>
+                    </div>
+                    <p class="yahooNote">Yahoo season: final score only. Lineups from the Yahoo years were not captured.</p>
+                </div>
+            {/if}
         </div>
     {/if}
     <div class="scoreBoard">
@@ -240,16 +290,19 @@
                     unit={stat.unit}
                 />
             {/each}
-            <ComparissonBar
-                sideOne={parseFloat(round(
-                    playerOneRecords.fptsFor/playerOneRecords.potentialPoints * 100
-                    ))}
-                sideTwo={parseFloat(round(
-                    playerTwoRecords.fptsFor/playerTwoRecords.potentialPoints * 100
-                    ))}
-                label="Lineup IQ"
-                unit="%"
-            />
+            {#if playerOneRecords.potentialPoints > 0 && playerTwoRecords.potentialPoints > 0}
+                <!-- Lineup IQ: Sleeper seasons only (no optimal-lineup data for the Yahoo years) -->
+                <ComparissonBar
+                    sideOne={parseFloat(round(
+                        (playerOneRecords.fptsForWithPotential ?? playerOneRecords.fptsFor)/playerOneRecords.potentialPoints * 100
+                        ))}
+                    sideTwo={parseFloat(round(
+                        (playerTwoRecords.fptsForWithPotential ?? playerTwoRecords.fptsFor)/playerTwoRecords.potentialPoints * 100
+                        ))}
+                    label="Lineup IQ (Sleeper seasons)"
+                    unit="%"
+                />
+            {/if}
         </div>
     {/if}
 {/if}

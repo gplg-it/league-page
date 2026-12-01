@@ -4,6 +4,7 @@ import { waitForAll } from './multiPromise';
 import { get } from 'svelte/store';
 import { awards } from '$lib/stores';
 import { getCached, setCached } from './cache';
+import { yahooPodiums } from './yahooHistoricalData';
 
 export const getAwards = async () => {
 	if(get(awards).length) {
@@ -18,7 +19,10 @@ export const getAwards = async () => {
 
 	let previousSeasonID = leagueData.status == "complete" ? leagueData.league_id : leagueData.previous_league_id;
 
-	const podiums = await getPodiums(previousSeasonID);
+	const sleeperPodiums = await getPodiums(previousSeasonID);
+	// Yahoo years (2012-2023) come from the Yahoo archive: champion, runner-up and third only.
+	const sleeperYears = new Set(sleeperPodiums.map(p => parseInt(p.year)));
+	const podiums = [...sleeperPodiums, ...yahooPodiums.filter(p => !sleeperYears.has(p.year))];
 
 	awards.update(() => podiums);
 	setCached('awards', podiums);

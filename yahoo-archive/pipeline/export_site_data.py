@@ -96,7 +96,7 @@ def main():
         })
 
     games = [[g["season"], g["week"], g["game_type"], site_id.get(g["team_a_manager_key"]), g["team_a_points"],
-              site_id.get(g["team_b_manager_key"]), g["team_b_points"]]
+              site_id.get(g["team_b_manager_key"]), g["team_b_points"], g["round"] or None]
              for g in rows(db, "SELECT * FROM final_matchups ORDER BY season, week, team_a_manager_key")]
 
     app = {
@@ -109,7 +109,7 @@ def main():
                                         "last": m["last_season"]} for m in managers},
         "seasons": out_seasons,
         "standings": standings,
-        "gameColumns": ["season", "week", "type", "managerA", "pointsA", "managerB", "pointsB"],
+        "gameColumns": ["season", "week", "type", "managerA", "pointsA", "managerB", "pointsB", "round"],
         "games": games,
     }
     os.makedirs(os.path.dirname(SITE_JSON), exist_ok=True)

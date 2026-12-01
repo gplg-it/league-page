@@ -88,7 +88,9 @@
         }
         const winRecords = [...leagueManagerRecords].sort((a, b) => b.wins - a.wins);
         const pointsRecords = [...leagueManagerRecords].sort((a, b) => b.fptsFor - a.fptsFor);
-        const iqRecords = [...leagueManagerRecords].sort((a, b) => (b.fptsFor/b.potentialPoints) - (a.fptsFor/a.potentialPoints));
+        // Lineup IQ only counts seasons with optimal-lineup data (Sleeper); managers without any are left out
+        const iqPoints = (r) => r.fptsForWithPotential ?? r.fptsFor;
+        const iqRecords = leagueManagerRecords.filter(r => r.potentialPoints > 0).sort((a, b) => (iqPoints(b)/b.potentialPoints) - (iqPoints(a)/a.potentialPoints));
 
         for(let i = 0; i < records.regularSeasonData.leagueWeekHighs.length; i++) {
             const leagueWeekRecord = records.regularSeasonData.leagueWeekHighs[i];
@@ -121,7 +123,7 @@
                     award: i + 1,
                     icon: '/awards/record-' + (i+1) + '.png',
                     type: 'All-Time Lineup IQ Record',
-                    extraInfo: round(iqRecord.fptsFor * 100 / iqRecord.potentialPoints),
+                    extraInfo: round(iqPoints(iqRecord) * 100 / iqRecord.potentialPoints),
                     iq: true
                 })
             }

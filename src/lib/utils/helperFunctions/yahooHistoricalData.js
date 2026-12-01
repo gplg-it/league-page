@@ -87,7 +87,11 @@ for (const g of archive.games) {
 	const season = g[col.season], week = g[col.week], type = g[col.type];
 	const a = g[col.managerA], b = g[col.managerB];
 	if (type !== 'regular') {
-		yahooPlayoffGames.push({ year: season, week, type, managerA: a, pointsA: g[col.pointsA], managerB: b, pointsB: g[col.pointsB] });
+		yahooPlayoffGames.push({
+			year: season, week, type, round: col.round != null ? g[col.round] : null,
+			managerA: a, pointsA: g[col.pointsA], managerB: b, pointsB: g[col.pointsB],
+			rosterA: rosterIDOf[season]?.[a], rosterB: rosterIDOf[season]?.[b],
+		});
 		continue;
 	}
 	const k = `${season}-${week}`;
@@ -105,6 +109,28 @@ for (const g of archive.games) {
 }
 
 // --- Helpers ---
+
+export const isYahooYear = (year) => {
+	const y = parseInt(year);
+	return y >= YAHOO_FIRST_SEASON && y <= YAHOO_LAST_SEASON;
+};
+
+// rosterID of a manager in a Yahoo season (the per-season index above), or undefined.
+export const getYahooRosterID = (year, managerID) => rosterIDOf[String(year)]?.[managerID];
+
+// Podiums in the shape of leagueAwards.js (rosterIDs), newest first. The archive holds champion,
+// runner-up and third only: no toilet bowl and no divisions, so those stay empty.
+export const yahooPodiums = archive.seasons
+	.filter(s => s.champion)
+	.map(s => ({
+		year: s.year,
+		champion: getYahooRosterID(s.year, s.champion) ?? null,
+		second: getYahooRosterID(s.year, s.runnerUp) ?? null,
+		third: getYahooRosterID(s.year, s.third) ?? null,
+		divisions: [],
+		toilet: null,
+	}))
+	.sort((a, b) => b.year - a.year);
 
 export const isYahooManager = (managerID) => managerID in FORMER_LABELS;
 

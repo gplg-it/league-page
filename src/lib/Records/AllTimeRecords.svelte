@@ -43,17 +43,17 @@
                 losses: leagueManagerRecord.losses,
             })
 
-            let lineupIQ = {
-                managerID: key,
-                fpts: round(leagueManagerRecord.fptsFor),
-            }
-
+            // Lineup IQ needs optimal-lineup data, which only Sleeper seasons have (none for Yahoo
+            // 2012-2023), so it compares only the points scored in those seasons.
             if(leagueManagerRecord.potentialPoints) {
-                lineupIQ.iq = round(leagueManagerRecord.fptsFor / leagueManagerRecord.potentialPoints * 100);
-                lineupIQ.potentialPoints = round(leagueManagerRecord.potentialPoints);
+                const iqPoints = leagueManagerRecord.fptsForWithPotential ?? leagueManagerRecord.fptsFor;
+                lineupIQs.push({
+                    managerID: key,
+                    fpts: round(iqPoints),
+                    iq: round(iqPoints / leagueManagerRecord.potentialPoints * 100),
+                    potentialPoints: round(leagueManagerRecord.potentialPoints),
+                });
             }
-
-            lineupIQs.push(lineupIQ)
         
             fptsHistories.push({
                 managerID: key,
