@@ -108,7 +108,7 @@
 		<p class="note">
 			Odds from 10,000 simulations of the rest of the season and the playoff bracket, using results through week {odds.currentWeek - 1}.
 			{#if odds.projectionWeight > 0}
-				Each team's expected score comes from Sleeper's projections for its best possible lineup, scored with this league's settings, so the odds move as projections update.
+				Each team's expected score is {Math.round(odds.projectionWeight * 100)}% Sleeper's projection for its best possible lineup (scored with this league's settings) and {100 - Math.round(odds.projectionWeight * 100)}% its season scoring level, so the odds move as projections update.
 				On the 2024–2025 seasons this beat a scoring-average model for both game outcomes and playoff odds.
 			{:else}
 				Each team's scoring level is its average shrunk toward the league average.

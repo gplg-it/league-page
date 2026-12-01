@@ -7,10 +7,12 @@ import archive from '$lib/data/yahooArchive.json';
 import { simulatePlayoffOdds, estimateVarianceComponents } from './playoffOdds';
 import { predictScores } from './predictOptimalScore';
 
-// Weight on Sleeper's projected optimal lineup for a team-week (1 = projections only).
-// Set from the 2024-2025 Sleeper backtest (/mnt/project-files/playoff-odds/03-projection-blend-report.md):
-// w = 1 minimised Brier score and log loss for game outcomes and playoff odds in both seasons.
-export const PROJECTION_WEIGHT = 1;
+// Weight on Sleeper's projected optimal lineup for a team-week; the rest goes to the team's
+// shrunk scoring average. The 2024-2025 Sleeper backtest (/mnt/project-files/playoff-odds/
+// 03-projection-blend-report.md) scored w = 1 best (game Brier 0.2197) and w = 0.75 close behind
+// (0.2221); the commissioner chose 0.75 on 2026-12-01 as a hedge, because Sleeper does not document
+// whether its stored past-week projections are the original pre-game numbers.
+export const PROJECTION_WEIGHT = 0.75;
 export const SIMS = 10000;
 
 // Ratio of true-talent spread to weekly noise, from the Yahoo archive (scale-free, so it carries over
