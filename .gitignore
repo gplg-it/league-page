@@ -11,3 +11,4 @@ static/smui.css
 build
 .vercel_build_output
 scripts/league-data/
+backtest-output/
