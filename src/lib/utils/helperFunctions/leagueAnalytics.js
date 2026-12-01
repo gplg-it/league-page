@@ -141,7 +141,7 @@ export const getLeagueAnalytics = async (refresh = false) => {
 		week = 99;
 	}
 
-	// Merge Yahoo historical data (2011-2023)
+	// Merge Yahoo historical data (the Yahoo years; see yahoo-archive/AGENT.md)
 	if (yahooHistoricalSeasons && yahooHistoricalSeasons.length > 0) {
 		for (const yahooSeason of yahooHistoricalSeasons) {
 			allSeasons.push({
@@ -152,6 +152,7 @@ export const getLeagueAnalytics = async (refresh = false) => {
 				leagueSettings: yahooSeason.leagueSettings,
 				scoringSettings: yahooSeason.scoringSettings,
 				rosterPositions: yahooSeason.rosterPositions,
+				settingsVerified: yahooSeason.settingsVerified,
 				leagueName: yahooSeason.leagueName,
 				status: yahooSeason.status,
 			});
@@ -166,7 +167,7 @@ export const getLeagueAnalytics = async (refresh = false) => {
 						ties: standing.ties || 0,
 						fpts: standing.fpts || 0,
 						fptsAgainst: standing.fptsAgainst || 0,
-						potentialPoints: standing.potentialPoints || 0,
+						potentialPoints: standing.potentialPoints ?? null,
 					};
 				}
 			}
@@ -285,8 +286,13 @@ const computeManagerAnalytics = (allMatchups, allSeasons, managerSeasonMap) => {
 		let totalActual = 0;
 		for(const year in managerSeasonMap) {
 			if(managerSeasonMap[year][managerID]) {
-				totalPotential += managerSeasonMap[year][managerID].potentialPoints || 0;
-				totalActual += managerSeasonMap[year][managerID].fpts || 0;
+				// Yahoo seasons have no potential points; count a season only when it has them,
+				// so efficiency compares like with like.
+				const ppts = managerSeasonMap[year][managerID].potentialPoints;
+				if (ppts > 0) {
+					totalPotential += ppts;
+					totalActual += managerSeasonMap[year][managerID].fpts || 0;
+				}
 			}
 		}
 

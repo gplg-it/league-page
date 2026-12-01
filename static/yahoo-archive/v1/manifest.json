@@ -1,0 +1,923 @@
+{
+ "name": "The League - Yahoo archive",
+ "release": "rel. 1.01",
+ "what_this_is": "The preserved history of The League's Yahoo Fantasy Football years (2012-2023), before the move to Sleeper ('The League 2.0', 2024-). Facts are stored once, with their source, and flow to the site from here.",
+ "agent_instructions": "yahoo-archive/AGENT.md",
+ "audit_command": ".claude/commands/yahoo-archive-audit.md",
+ "database": "yahoo-archive/data/yahoo_archive.sqlite",
+ "d1_seed": "yahoo-archive/data/d1/seed.sql",
+ "schema": "yahoo-archive/schema/schema.sql",
+ "pipeline_order": [
+  "pipeline/page_capture/*.py (browser capture, optional; produces data/source/yahooHistory.page-scrape.json)",
+  "pipeline/import_page_scrape.py",
+  "pipeline/yahoo_api_extract.py auth|discover|fetch|parse",
+  "pipeline/seed_curated.py (first time only)",
+  "pipeline/build_db.py",
+  "pipeline/export_site_data.py"
+ ],
+ "source_tiers": {
+  "api": "Yahoo Fantasy Sports API v2; authoritative once captured",
+  "page": "Yahoo league pages captured with a signed-in browser",
+  "derived": "computed by the pipeline; formula in source_ref",
+  "attested": "statement by a league member, not yet tied to a document"
+ },
+ "supplemental": "1 = the data class is page-only (the API cannot supply it); 0 = the API can supply it, so a page row is provisional",
+ "merge_rule": "final_<table>: per field, first non-empty value in tier order api > page > derived > attested",
+ "verification_values": [
+  "unverified",
+  "reconciled",
+  "api_confirmed",
+  "conflict",
+  "rejected"
+ ],
+ "identity": {
+  "manager_key": "stable per person across Yahoo seasons (m01..m15; email-matched, emails never stored)",
+  "site_manager_id": "the id the site uses: Sleeper user id, or yahoo_* for former managers"
+ },
+ "site_outputs": {
+  "app_json": "src/lib/data/yahooArchive.json",
+  "module": "src/lib/utils/helperFunctions/yahooHistoricalData.js",
+  "static_api": "static/yahoo-archive/v1/ (served at /yahoo-archive/v1/)"
+ },
+ "not_on_site_yet": [
+  "final_draft_picks",
+  "record_book",
+  "transactions",
+  "transaction_players",
+  "weekly_lineups",
+  "league_settings",
+  "scoring_rules",
+  "roster_positions",
+  "final_teams"
+ ],
+ "tables": {
+  "sources": {
+   "doc": "Registry of every source the archive draws on.",
+   "csv": "yahoo-archive/data/csv/sources.csv",
+   "primary_key": [
+    "source_id"
+   ],
+   "columns": {
+    "source_id": {
+     "type": "TEXT",
+     "doc": "short id used in source_ref prefixes"
+    },
+    "tier": {
+     "type": "TEXT",
+     "doc": "api | page | derived | attested"
+    },
+    "description": {
+     "type": "TEXT",
+     "doc": "what the source is"
+    },
+    "location": {
+     "type": "TEXT",
+     "doc": "repo path, URL pattern or conversation"
+    },
+    "snapshot": {
+     "type": "TEXT",
+     "doc": "commit, file hash or date of the snapshot used"
+    }
+   },
+   "provenance_columns": false,
+   "merged_table": null,
+   "public_api": "/yahoo-archive/v1/sources.json",
+   "site_consumers": []
+  },
+  "seasons": {
+   "doc": "One row per Yahoo season of The League.",
+   "csv": "yahoo-archive/data/csv/seasons.csv",
+   "primary_key": [
+    "season",
+    "source_tier"
+   ],
+   "columns": {
+    "season": {
+     "type": "INTEGER",
+     "doc": "NFL season year"
+    },
+    "yahoo_league_id": {
+     "type": "TEXT",
+     "doc": "Yahoo league id for that season"
+    },
+    "league_url": {
+     "type": "TEXT",
+     "doc": "Yahoo league URL"
+    },
+    "game_key": {
+     "type": "TEXT",
+     "doc": "Yahoo NFL game key for the season (API)"
+    },
+    "league_key": {
+     "type": "TEXT",
+     "doc": "Yahoo league key game_key.l.league_id (API)"
+    },
+    "league_name": {
+     "type": "TEXT",
+     "doc": "league name as Yahoo reports it"
+    },
+    "num_teams": {
+     "type": "INTEGER",
+     "doc": "teams in the league"
+    },
+    "regular_season_weeks": {
+     "type": "INTEGER",
+     "doc": "regular-season weeks played"
+    },
+    "playoff_start_week": {
+     "type": "INTEGER",
+     "doc": "first playoff week"
+    },
+    "playoff_teams": {
+     "type": "INTEGER",
+     "doc": "teams that qualified for the playoffs"
+    },
+    "champion_manager_key": {
+     "type": "TEXT",
+     "doc": "manager_key of the champion"
+    },
+    "runner_up_manager_key": {
+     "type": "TEXT",
+     "doc": "manager_key of the runner-up"
+    },
+    "third_place_manager_key": {
+     "type": "TEXT",
+     "doc": "manager_key of third place"
+    },
+    "commissioner_manager_key": {
+     "type": "TEXT",
+     "doc": "manager_key of the commissioner (API/page)"
+    }
+   },
+   "provenance_columns": true,
+   "merged_table": "final_seasons",
+   "public_api": "/yahoo-archive/v1/final_seasons.json",
+   "site_consumers": [
+    "src/lib/data/yahooArchive.json#seasons",
+    "yahooHistoricalData.js: yahooHistoricalSeasons, getYahooLeagueSettings, getYahooScoringSettings",
+    "leagueAnalytics.js: allSeasons -> Analytics tabs incl. Rules Evolution"
+   ]
+  },
+  "managers": {
+   "doc": "One row per person who managed a team in the Yahoo era. manager_key is stable across seasons.",
+   "csv": "yahoo-archive/data/csv/managers.csv",
+   "primary_key": [
+    "manager_key",
+    "source_tier"
+   ],
+   "columns": {
+    "manager_key": {
+     "type": "TEXT",
+     "doc": "stable key m01..m15 assigned by the page parser (email-matched, emails never stored)"
+    },
+    "display_name": {
+     "type": "TEXT",
+     "doc": "latest Yahoo nickname"
+    },
+    "yahoo_nicknames": {
+     "type": "TEXT",
+     "doc": "every Yahoo nickname seen, pipe-separated"
+    },
+    "sleeper_user_id": {
+     "type": "TEXT",
+     "doc": "Sleeper user id when the person also plays on Sleeper"
+    },
+    "sleeper_username": {
+     "type": "TEXT",
+     "doc": "Sleeper username (from src/lib/utils/leagueInfo.js)"
+    },
+    "site_manager_id": {
+     "type": "TEXT",
+     "doc": "managerID the site uses: Sleeper id, or yahoo_* for former managers"
+    },
+    "first_season": {
+     "type": "INTEGER",
+     "doc": "first Yahoo season"
+    },
+    "last_season": {
+     "type": "INTEGER",
+     "doc": "last Yahoo season"
+    },
+    "seasons_played": {
+     "type": "INTEGER",
+     "doc": "number of Yahoo seasons"
+    }
+   },
+   "provenance_columns": true,
+   "merged_table": null,
+   "public_api": "/yahoo-archive/v1/managers.json",
+   "site_consumers": [
+    "src/lib/data/yahooArchive.json#managers",
+    "yahooHistoricalData.js: yahooManagersByYear -> leagueTeamManagers.js teamManagersMap"
+   ]
+  },
+  "teams": {
+   "doc": "One row per manager per season: the team name and season activity counts.",
+   "csv": "yahoo-archive/data/csv/teams.csv",
+   "primary_key": [
+    "season",
+    "manager_key",
+    "source_tier"
+   ],
+   "columns": {
+    "season": {
+     "type": "INTEGER",
+     "doc": ""
+    },
+    "manager_key": {
+     "type": "TEXT",
+     "doc": ""
+    },
+    "yahoo_team_id": {
+     "type": "INTEGER",
+     "doc": "team number within the Yahoo league (API)"
+    },
+    "team_key": {
+     "type": "TEXT",
+     "doc": "Yahoo team key (API)"
+    },
+    "team_name": {
+     "type": "TEXT",
+     "doc": "team name that season"
+    },
+    "yahoo_nickname": {
+     "type": "TEXT",
+     "doc": "manager nickname shown that season"
+    },
+    "moves": {
+     "type": "INTEGER",
+     "doc": "season add/drop moves"
+    },
+    "trades": {
+     "type": "INTEGER",
+     "doc": "season trades"
+    },
+    "waiver_priority": {
+     "type": "INTEGER",
+     "doc": "final waiver priority (API)"
+    },
+    "faab_balance": {
+     "type": "REAL",
+     "doc": "remaining FAAB, if the league used it (API)"
+    },
+    "logo_url": {
+     "type": "TEXT",
+     "doc": "team logo URL (API)"
+    }
+   },
+   "provenance_columns": true,
+   "merged_table": "final_teams",
+   "public_api": "/yahoo-archive/v1/final_teams.json",
+   "site_consumers": []
+  },
+  "standings": {
+   "doc": "Final season standings. final_rank is Yahoo's final rank (playoff results applied).",
+   "csv": "yahoo-archive/data/csv/standings.csv",
+   "primary_key": [
+    "season",
+    "manager_key",
+    "source_tier"
+   ],
+   "columns": {
+    "season": {
+     "type": "INTEGER",
+     "doc": ""
+    },
+    "manager_key": {
+     "type": "TEXT",
+     "doc": ""
+    },
+    "team_name": {
+     "type": "TEXT",
+     "doc": ""
+    },
+    "final_rank": {
+     "type": "INTEGER",
+     "doc": "Yahoo final rank"
+    },
+    "playoff_seed": {
+     "type": "INTEGER",
+     "doc": "playoff seed (bracket or API)"
+    },
+    "wins": {
+     "type": "INTEGER",
+     "doc": "regular-season wins"
+    },
+    "losses": {
+     "type": "INTEGER",
+     "doc": ""
+    },
+    "ties": {
+     "type": "INTEGER",
+     "doc": ""
+    },
+    "points_for": {
+     "type": "REAL",
+     "doc": "regular-season points for"
+    },
+    "points_against": {
+     "type": "REAL",
+     "doc": "regular-season points against"
+    },
+    "streak": {
+     "type": "TEXT",
+     "doc": "streak at season end, e.g. W-3"
+    },
+    "made_playoffs": {
+     "type": "INTEGER",
+     "doc": "1 if in the playoff bracket"
+    }
+   },
+   "provenance_columns": true,
+   "merged_table": "final_standings",
+   "public_api": "/yahoo-archive/v1/final_standings.json",
+   "site_consumers": [
+    "src/lib/data/yahooArchive.json#standings",
+    "yahooHistoricalData.js: yahooSeasonStandings",
+    "leagueAnalytics.js: managerSeasonMap",
+    "weeklyRoastEngine.js: buildHistory (Roast Report history grid)"
+   ]
+  },
+  "matchups": {
+   "doc": "Every head-to-head game: regular season (from team schedules) and playoffs (from the bracket).",
+   "csv": "yahoo-archive/data/csv/matchups.csv",
+   "primary_key": [
+    "season",
+    "week",
+    "team_a_manager_key",
+    "team_b_manager_key",
+    "source_tier"
+   ],
+   "columns": {
+    "season": {
+     "type": "INTEGER",
+     "doc": ""
+    },
+    "week": {
+     "type": "INTEGER",
+     "doc": ""
+    },
+    "game_type": {
+     "type": "TEXT",
+     "doc": "regular | playoff | placement"
+    },
+    "round": {
+     "type": "TEXT",
+     "doc": "Quarterfinal, Semifinal, Final, 3rd Place Game, 5th Place Game; blank for regular season"
+    },
+    "team_a_manager_key": {
+     "type": "TEXT",
+     "doc": ""
+    },
+    "team_a_name": {
+     "type": "TEXT",
+     "doc": ""
+    },
+    "team_a_seed": {
+     "type": "INTEGER",
+     "doc": "playoff seed (playoff games only)"
+    },
+    "team_a_points": {
+     "type": "REAL",
+     "doc": ""
+    },
+    "team_a_projected": {
+     "type": "REAL",
+     "doc": "projected points (API)"
+    },
+    "team_b_manager_key": {
+     "type": "TEXT",
+     "doc": ""
+    },
+    "team_b_name": {
+     "type": "TEXT",
+     "doc": ""
+    },
+    "team_b_seed": {
+     "type": "INTEGER",
+     "doc": ""
+    },
+    "team_b_points": {
+     "type": "REAL",
+     "doc": ""
+    },
+    "team_b_projected": {
+     "type": "REAL",
+     "doc": "projected points (API)"
+    },
+    "winner_manager_key": {
+     "type": "TEXT",
+     "doc": "blank on a tie"
+    }
+   },
+   "provenance_columns": true,
+   "merged_table": "final_matchups",
+   "public_api": "/yahoo-archive/v1/final_matchups.json",
+   "site_consumers": [
+    "src/lib/data/yahooArchive.json#games",
+    "yahooHistoricalData.js: yahooMatchups (regular season) -> luck, head-to-head, streaks, close games",
+    "yahooHistoricalData.js: yahooPlayoffGames (not rendered yet)"
+   ]
+  },
+  "draft_picks": {
+   "doc": "Every draft pick.",
+   "csv": "yahoo-archive/data/csv/draft_picks.csv",
+   "primary_key": [
+    "season",
+    "overall_pick",
+    "source_tier"
+   ],
+   "columns": {
+    "season": {
+     "type": "INTEGER",
+     "doc": ""
+    },
+    "round": {
+     "type": "INTEGER",
+     "doc": ""
+    },
+    "pick_in_round": {
+     "type": "INTEGER",
+     "doc": ""
+    },
+    "overall_pick": {
+     "type": "INTEGER",
+     "doc": "derived: (round-1)*num_teams + pick_in_round"
+    },
+    "manager_key": {
+     "type": "TEXT",
+     "doc": ""
+    },
+    "team_name": {
+     "type": "TEXT",
+     "doc": ""
+    },
+    "player_name": {
+     "type": "TEXT",
+     "doc": ""
+    },
+    "player_key": {
+     "type": "TEXT",
+     "doc": "Yahoo player key (API)"
+    },
+    "cost": {
+     "type": "REAL",
+     "doc": "auction cost, if any (API)"
+    }
+   },
+   "provenance_columns": true,
+   "merged_table": "final_draft_picks",
+   "public_api": "/yahoo-archive/v1/final_draft_picks.json",
+   "site_consumers": []
+  },
+  "record_book": {
+   "doc": "Yahoo's per-season record book page. Page-only (supplemental).",
+   "csv": "yahoo-archive/data/csv/record_book.csv",
+   "primary_key": [
+    "season",
+    "row_no",
+    "source_tier"
+   ],
+   "columns": {
+    "season": {
+     "type": "INTEGER",
+     "doc": ""
+    },
+    "row_no": {
+     "type": "INTEGER",
+     "doc": "order on the page"
+    },
+    "category": {
+     "type": "TEXT",
+     "doc": "section heading as parsed"
+    },
+    "record": {
+     "type": "TEXT",
+     "doc": "record name"
+    },
+    "holder": {
+     "type": "TEXT",
+     "doc": "holder text as shown (team or matchup)"
+    },
+    "holder_manager_key": {
+     "type": "TEXT",
+     "doc": "resolved manager_key when the holder is one team"
+    },
+    "value": {
+     "type": "TEXT",
+     "doc": "value as shown"
+    },
+    "parse_flag": {
+     "type": "TEXT",
+     "doc": "blank, or why the row is suspect"
+    }
+   },
+   "provenance_columns": true,
+   "merged_table": null,
+   "public_api": "/yahoo-archive/v1/record_book.json",
+   "site_consumers": []
+  },
+  "league_settings": {
+   "doc": "Every league setting, as key/value pairs (API league settings).",
+   "csv": "yahoo-archive/data/csv/league_settings.csv",
+   "primary_key": [
+    "season",
+    "setting_key",
+    "source_tier"
+   ],
+   "columns": {
+    "season": {
+     "type": "INTEGER",
+     "doc": ""
+    },
+    "setting_key": {
+     "type": "TEXT",
+     "doc": "Yahoo setting name, e.g. trade_end_date, waiver_type, uses_faab"
+    },
+    "setting_value": {
+     "type": "TEXT",
+     "doc": ""
+    }
+   },
+   "provenance_columns": true,
+   "merged_table": null,
+   "public_api": "/yahoo-archive/v1/league_settings.json",
+   "site_consumers": []
+  },
+  "scoring_rules": {
+   "doc": "Scoring: points per stat category (API league settings stat_modifiers).",
+   "csv": "yahoo-archive/data/csv/scoring_rules.csv",
+   "primary_key": [
+    "season",
+    "stat_id",
+    "source_tier"
+   ],
+   "columns": {
+    "season": {
+     "type": "INTEGER",
+     "doc": ""
+    },
+    "stat_id": {
+     "type": "INTEGER",
+     "doc": "Yahoo stat id"
+    },
+    "stat_name": {
+     "type": "TEXT",
+     "doc": ""
+    },
+    "display_name": {
+     "type": "TEXT",
+     "doc": ""
+    },
+    "points": {
+     "type": "REAL",
+     "doc": "points per unit"
+    },
+    "bonuses": {
+     "type": "TEXT",
+     "doc": "JSON list of bonus thresholds, if any"
+    }
+   },
+   "provenance_columns": true,
+   "merged_table": null,
+   "public_api": "/yahoo-archive/v1/scoring_rules.json",
+   "site_consumers": []
+  },
+  "roster_positions": {
+   "doc": "Lineup slots (API league settings roster_positions).",
+   "csv": "yahoo-archive/data/csv/roster_positions.csv",
+   "primary_key": [
+    "season",
+    "position",
+    "source_tier"
+   ],
+   "columns": {
+    "season": {
+     "type": "INTEGER",
+     "doc": ""
+    },
+    "position": {
+     "type": "TEXT",
+     "doc": "QB, RB, WR, TE, W/R/T, K, DEF, BN, IR ..."
+    },
+    "count": {
+     "type": "INTEGER",
+     "doc": ""
+    },
+    "is_starting": {
+     "type": "INTEGER",
+     "doc": "1 for a starting slot"
+    }
+   },
+   "provenance_columns": true,
+   "merged_table": null,
+   "public_api": "/yahoo-archive/v1/roster_positions.json",
+   "site_consumers": []
+  },
+  "weekly_lineups": {
+   "doc": "Every rostered player per team per week, with the slot used and the points scored (API).",
+   "csv": "yahoo-archive/data/csv/weekly_lineups.csv",
+   "primary_key": [
+    "season",
+    "week",
+    "manager_key",
+    "player_key",
+    "source_tier"
+   ],
+   "columns": {
+    "season": {
+     "type": "INTEGER",
+     "doc": ""
+    },
+    "week": {
+     "type": "INTEGER",
+     "doc": ""
+    },
+    "manager_key": {
+     "type": "TEXT",
+     "doc": ""
+    },
+    "player_key": {
+     "type": "TEXT",
+     "doc": ""
+    },
+    "player_name": {
+     "type": "TEXT",
+     "doc": ""
+    },
+    "nfl_team": {
+     "type": "TEXT",
+     "doc": ""
+    },
+    "eligible_positions": {
+     "type": "TEXT",
+     "doc": "pipe-separated"
+    },
+    "selected_position": {
+     "type": "TEXT",
+     "doc": "slot used that week (BN = bench)"
+    },
+    "is_starter": {
+     "type": "INTEGER",
+     "doc": ""
+    },
+    "points": {
+     "type": "REAL",
+     "doc": "fantasy points that week under league scoring"
+    }
+   },
+   "provenance_columns": true,
+   "merged_table": null,
+   "public_api": "/yahoo-archive/v1/weekly_lineups.json",
+   "site_consumers": []
+  },
+  "transactions": {
+   "doc": "Completed transactions: add, drop, add/drop, trade, commissioner moves (API).",
+   "csv": "yahoo-archive/data/csv/transactions.csv",
+   "primary_key": [
+    "season",
+    "transaction_key",
+    "source_tier"
+   ],
+   "columns": {
+    "season": {
+     "type": "INTEGER",
+     "doc": ""
+    },
+    "transaction_key": {
+     "type": "TEXT",
+     "doc": ""
+    },
+    "transaction_id": {
+     "type": "INTEGER",
+     "doc": ""
+    },
+    "type": {
+     "type": "TEXT",
+     "doc": "add | drop | add/drop | trade | commish"
+    },
+    "status": {
+     "type": "TEXT",
+     "doc": "successful, vetoed, ... as Yahoo reports"
+    },
+    "timestamp": {
+     "type": "INTEGER",
+     "doc": "unix seconds"
+    },
+    "trader_manager_key": {
+     "type": "TEXT",
+     "doc": "trades only"
+    },
+    "tradee_manager_key": {
+     "type": "TEXT",
+     "doc": "trades only"
+    },
+    "faab_bid": {
+     "type": "REAL",
+     "doc": ""
+    },
+    "trade_note": {
+     "type": "TEXT",
+     "doc": "note attached to the trade, if returned"
+    }
+   },
+   "provenance_columns": true,
+   "merged_table": null,
+   "public_api": "/yahoo-archive/v1/transactions.json",
+   "site_consumers": []
+  },
+  "transaction_players": {
+   "doc": "Each player movement inside a transaction (API).",
+   "csv": "yahoo-archive/data/csv/transaction_players.csv",
+   "primary_key": [
+    "season",
+    "transaction_key",
+    "player_key",
+    "action",
+    "source_tier"
+   ],
+   "columns": {
+    "season": {
+     "type": "INTEGER",
+     "doc": ""
+    },
+    "transaction_key": {
+     "type": "TEXT",
+     "doc": ""
+    },
+    "player_key": {
+     "type": "TEXT",
+     "doc": ""
+    },
+    "player_name": {
+     "type": "TEXT",
+     "doc": ""
+    },
+    "action": {
+     "type": "TEXT",
+     "doc": "add | drop | trade"
+    },
+    "source_type": {
+     "type": "TEXT",
+     "doc": "freeagents | waivers | team"
+    },
+    "source_manager_key": {
+     "type": "TEXT",
+     "doc": ""
+    },
+    "destination_type": {
+     "type": "TEXT",
+     "doc": "team | waivers"
+    },
+    "destination_manager_key": {
+     "type": "TEXT",
+     "doc": ""
+    }
+   },
+   "provenance_columns": true,
+   "merged_table": null,
+   "public_api": "/yahoo-archive/v1/transaction_players.json",
+   "site_consumers": []
+  },
+  "attested_facts": {
+   "doc": "Statements by league members that no captured document yet confirms.",
+   "csv": "yahoo-archive/data/csv/attested_facts.csv",
+   "primary_key": [
+    "fact_id",
+    "source_tier"
+   ],
+   "columns": {
+    "fact_id": {
+     "type": "TEXT",
+     "doc": ""
+    },
+    "subject": {
+     "type": "TEXT",
+     "doc": ""
+    },
+    "statement": {
+     "type": "TEXT",
+     "doc": "the statement, verbatim where possible"
+    },
+    "stated_by": {
+     "type": "TEXT",
+     "doc": ""
+    },
+    "stated_on": {
+     "type": "TEXT",
+     "doc": "ISO date"
+    },
+    "corroboration": {
+     "type": "TEXT",
+     "doc": "supported | contradicted | partly supported | open"
+    },
+    "corroborating_ref": {
+     "type": "TEXT",
+     "doc": "rows or documents that bear on it"
+    }
+   },
+   "provenance_columns": true,
+   "merged_table": null,
+   "public_api": null,
+   "site_consumers": []
+  },
+  "coverage": {
+   "doc": "Audit matrix: for each data class, what the API offers, what only the pages offer, and what is captured.",
+   "csv": "yahoo-archive/data/csv/coverage.csv",
+   "primary_key": [
+    "data_class"
+   ],
+   "columns": {
+    "data_class": {
+     "type": "TEXT",
+     "doc": ""
+    },
+    "api_resource": {
+     "type": "TEXT",
+     "doc": "Yahoo API v2 URI pattern"
+    },
+    "api_availability": {
+     "type": "TEXT",
+     "doc": "documented | expected | not available"
+    },
+    "page_location": {
+     "type": "TEXT",
+     "doc": "Yahoo page path"
+    },
+    "page_availability": {
+     "type": "TEXT",
+     "doc": "captured | seen in prior scrape | to verify"
+    },
+    "supplemental": {
+     "type": "INTEGER",
+     "doc": "1 = page-only"
+    },
+    "captured_rows": {
+     "type": "INTEGER",
+     "doc": "rows in the archive now"
+    },
+    "captured_tier": {
+     "type": "TEXT",
+     "doc": ""
+    },
+    "gap": {
+     "type": "TEXT",
+     "doc": "what is still missing"
+    }
+   },
+   "provenance_columns": false,
+   "merged_table": null,
+   "public_api": "/yahoo-archive/v1/coverage.json",
+   "site_consumers": []
+  },
+  "audit_findings": {
+   "doc": "Findings from the audit of the archive and of the published site. Agents append here.",
+   "csv": "yahoo-archive/data/csv/audit_findings.csv",
+   "primary_key": [
+    "finding_id"
+   ],
+   "columns": {
+    "finding_id": {
+     "type": "TEXT",
+     "doc": "F-### (manual) or A-### (automatic checks)"
+    },
+    "severity": {
+     "type": "TEXT",
+     "doc": "high | medium | low | info"
+    },
+    "area": {
+     "type": "TEXT",
+     "doc": "data | site | pipeline | content"
+    },
+    "subject": {
+     "type": "TEXT",
+     "doc": ""
+    },
+    "observed": {
+     "type": "TEXT",
+     "doc": ""
+    },
+    "evidence": {
+     "type": "TEXT",
+     "doc": "rows, files or commits"
+    },
+    "recommended_action": {
+     "type": "TEXT",
+     "doc": ""
+    },
+    "status": {
+     "type": "TEXT",
+     "doc": "open | fixed | needs_commissioner | wont_fix"
+    },
+    "resolution": {
+     "type": "TEXT",
+     "doc": ""
+    }
+   },
+   "provenance_columns": false,
+   "merged_table": null,
+   "public_api": null,
+   "site_consumers": []
+  }
+ }
+}

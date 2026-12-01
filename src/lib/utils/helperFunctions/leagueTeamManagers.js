@@ -55,7 +55,7 @@ export const getLeagueTeamManagers = async () => {
         }
     }
 
-    // Merge Yahoo-era manager data (2011-2023)
+    // Merge Yahoo-era manager data (from the Yahoo archive)
     for (const [yearStr, roster] of Object.entries(yahooManagersByYear)) {
         const year = parseInt(yearStr);
         if (teamManagersMap[year]) continue;

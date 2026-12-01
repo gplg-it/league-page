@@ -1,0 +1,1027 @@
+season,week,game_type,round,team_a_manager_key,team_a_name,team_a_seed,team_a_points,team_a_projected,team_b_manager_key,team_b_name,team_b_seed,team_b_points,team_b_projected,winner_manager_key,source_tier,supplemental,source_ref,captured_at,verification
+2012,1,regular,,m02,Big Dog Wheels,,90.2,,m07,Uber McFly's,,125.75,,m07,page,0,pagescrape:seasons[0].matchups[0] (team schedule pages),2026-09-14,reconciled
+2012,1,regular,,m06,CRAIG,,138.65,,m10,The Commish,,135.35,,m06,page,0,pagescrape:seasons[0].matchups[1] (team schedule pages),2026-09-14,reconciled
+2012,1,regular,,m11,Dream Team GrEENs,,121.75,,m13,Big Dog Hersh,,144.5,,m13,page,0,pagescrape:seasons[0].matchups[2] (team schedule pages),2026-09-14,reconciled
+2012,1,regular,,m08,Slaughterhouse,,144.85,,m15,CAN'T C ME,,140.45,,m08,page,0,pagescrape:seasons[0].matchups[3] (team schedule pages),2026-09-14,reconciled
+2012,1,regular,,m03,The Phoenix,,107.2,,m04,I_WISH_A_N*$^@_WOULD,,108.4,,m04,page,0,pagescrape:seasons[0].matchups[4] (team schedule pages),2026-09-14,reconciled
+2012,1,regular,,m09,The Skinny Twin,,163.5,,m12,Your Boy,,65.0,,m09,page,0,pagescrape:seasons[0].matchups[5] (team schedule pages),2026-09-14,reconciled
+2012,2,regular,,m13,Big Dog Hersh,,156.15,,m10,The Commish,,101.6,,m13,page,0,pagescrape:seasons[0].matchups[6] (team schedule pages),2026-09-14,reconciled
+2012,2,regular,,m02,Big Dog Wheels,,77.35,,m12,Your Boy,,123.55,,m12,page,0,pagescrape:seasons[0].matchups[7] (team schedule pages),2026-09-14,reconciled
+2012,2,regular,,m11,Dream Team GrEENs,,56.55,,m07,Uber McFly's,,97.0,,m07,page,0,pagescrape:seasons[0].matchups[8] (team schedule pages),2026-09-14,reconciled
+2012,2,regular,,m08,Slaughterhouse,,97.95,,m04,I_WISH_A_N*$^@_WOULD,,149.55,,m04,page,0,pagescrape:seasons[0].matchups[9] (team schedule pages),2026-09-14,reconciled
+2012,2,regular,,m03,The Phoenix,,135.7,,m06,CRAIG,,122.55,,m03,page,0,pagescrape:seasons[0].matchups[10] (team schedule pages),2026-09-14,reconciled
+2012,2,regular,,m09,The Skinny Twin,,134.3,,m15,CAN'T C ME,,85.95,,m09,page,0,pagescrape:seasons[0].matchups[11] (team schedule pages),2026-09-14,reconciled
+2012,3,regular,,m13,Big Dog Hersh,,99.6,,m06,CRAIG,,81.6,,m13,page,0,pagescrape:seasons[0].matchups[12] (team schedule pages),2026-09-14,reconciled
+2012,3,regular,,m02,Big Dog Wheels,,161.4,,m15,CAN'T C ME,,106.7,,m02,page,0,pagescrape:seasons[0].matchups[13] (team schedule pages),2026-09-14,reconciled
+2012,3,regular,,m11,Dream Team GrEENs,,147.85,,m12,Your Boy,,129.5,,m11,page,0,pagescrape:seasons[0].matchups[14] (team schedule pages),2026-09-14,reconciled
+2012,3,regular,,m08,Slaughterhouse,,77.9,,m03,The Phoenix,,56.2,,m08,page,0,pagescrape:seasons[0].matchups[15] (team schedule pages),2026-09-14,reconciled
+2012,3,regular,,m09,The Skinny Twin,,90.6,,m04,I_WISH_A_N*$^@_WOULD,,109.45,,m04,page,0,pagescrape:seasons[0].matchups[16] (team schedule pages),2026-09-14,reconciled
+2012,3,regular,,m07,Uber McFly's,,94.1,,m10,The Commish,,110.95,,m10,page,0,pagescrape:seasons[0].matchups[17] (team schedule pages),2026-09-14,reconciled
+2012,4,regular,,m02,Big Dog Wheels,,147.7,,m04,I_WISH_A_N*$^@_WOULD,,106.4,,m02,page,0,pagescrape:seasons[0].matchups[18] (team schedule pages),2026-09-14,reconciled
+2012,4,regular,,m11,Dream Team GrEENs,,131.65,,m15,CAN'T C ME,,130.8,,m11,page,0,pagescrape:seasons[0].matchups[19] (team schedule pages),2026-09-14,reconciled
+2012,4,regular,,m03,The Phoenix,,98.2,,m13,Big Dog Hersh,,140.0,,m13,page,0,pagescrape:seasons[0].matchups[20] (team schedule pages),2026-09-14,reconciled
+2012,4,regular,,m09,The Skinny Twin,,134.45,,m08,Slaughterhouse,,133.55,,m09,page,0,pagescrape:seasons[0].matchups[21] (team schedule pages),2026-09-14,reconciled
+2012,4,regular,,m07,Uber McFly's,,112.85,,m06,CRAIG,,125.8,,m06,page,0,pagescrape:seasons[0].matchups[22] (team schedule pages),2026-09-14,reconciled
+2012,4,regular,,m12,Your Boy,,98.4,,m10,The Commish,,114.95,,m10,page,0,pagescrape:seasons[0].matchups[23] (team schedule pages),2026-09-14,reconciled
+2012,5,regular,,m15,CAN'T C ME,,125.75,,m10,The Commish,,145.9,,m10,page,0,pagescrape:seasons[0].matchups[24] (team schedule pages),2026-09-14,reconciled
+2012,5,regular,,m11,Dream Team GrEENs,,136.95,,m04,I_WISH_A_N*$^@_WOULD,,108.95,,m11,page,0,pagescrape:seasons[0].matchups[25] (team schedule pages),2026-09-14,reconciled
+2012,5,regular,,m08,Slaughterhouse,,127.95,,m02,Big Dog Wheels,,136.15,,m02,page,0,pagescrape:seasons[0].matchups[26] (team schedule pages),2026-09-14,reconciled
+2012,5,regular,,m09,The Skinny Twin,,80.25,,m03,The Phoenix,,106.3,,m03,page,0,pagescrape:seasons[0].matchups[27] (team schedule pages),2026-09-14,reconciled
+2012,5,regular,,m07,Uber McFly's,,113.2,,m13,Big Dog Hersh,,120.8,,m13,page,0,pagescrape:seasons[0].matchups[28] (team schedule pages),2026-09-14,reconciled
+2012,5,regular,,m12,Your Boy,,108.6,,m06,CRAIG,,107.1,,m12,page,0,pagescrape:seasons[0].matchups[29] (team schedule pages),2026-09-14,reconciled
+2012,6,regular,,m15,CAN'T C ME,,138.15,,m06,CRAIG,,137.1,,m15,page,0,pagescrape:seasons[0].matchups[30] (team schedule pages),2026-09-14,reconciled
+2012,6,regular,,m04,I_WISH_A_N*$^@_WOULD,,94.8,,m10,The Commish,,89.45,,m04,page,0,pagescrape:seasons[0].matchups[31] (team schedule pages),2026-09-14,reconciled
+2012,6,regular,,m08,Slaughterhouse,,114.2,,m11,Dream Team GrEENs,,161.25,,m11,page,0,pagescrape:seasons[0].matchups[32] (team schedule pages),2026-09-14,reconciled
+2012,6,regular,,m03,The Phoenix,,128.45,,m07,Uber McFly's,,74.4,,m03,page,0,pagescrape:seasons[0].matchups[33] (team schedule pages),2026-09-14,reconciled
+2012,6,regular,,m09,The Skinny Twin,,107.05,,m02,Big Dog Wheels,,129.0,,m02,page,0,pagescrape:seasons[0].matchups[34] (team schedule pages),2026-09-14,reconciled
+2012,6,regular,,m12,Your Boy,,94.5,,m13,Big Dog Hersh,,143.25,,m13,page,0,pagescrape:seasons[0].matchups[35] (team schedule pages),2026-09-14,reconciled
+2012,7,regular,,m02,Big Dog Wheels,,131.55,,m03,The Phoenix,,61.7,,m02,page,0,pagescrape:seasons[0].matchups[36] (team schedule pages),2026-09-14,reconciled
+2012,7,regular,,m15,CAN'T C ME,,118.6,,m13,Big Dog Hersh,,117.85,,m15,page,0,pagescrape:seasons[0].matchups[37] (team schedule pages),2026-09-14,reconciled
+2012,7,regular,,m04,I_WISH_A_N*$^@_WOULD,,70.75,,m06,CRAIG,,138.55,,m06,page,0,pagescrape:seasons[0].matchups[38] (team schedule pages),2026-09-14,reconciled
+2012,7,regular,,m08,Slaughterhouse,,112.65,,m10,The Commish,,108.75,,m08,page,0,pagescrape:seasons[0].matchups[39] (team schedule pages),2026-09-14,reconciled
+2012,7,regular,,m09,The Skinny Twin,,131.8,,m11,Dream Team GrEENs,,128.8,,m09,page,0,pagescrape:seasons[0].matchups[40] (team schedule pages),2026-09-14,reconciled
+2012,7,regular,,m12,Your Boy,,80.5,,m07,Uber McFly's,,116.25,,m07,page,0,pagescrape:seasons[0].matchups[41] (team schedule pages),2026-09-14,reconciled
+2012,8,regular,,m02,Big Dog Wheels,,159.45,,m11,Dream Team GrEENs,,88.0,,m02,page,0,pagescrape:seasons[0].matchups[42] (team schedule pages),2026-09-14,reconciled
+2012,8,regular,,m04,I_WISH_A_N*$^@_WOULD,,54.55,,m13,Big Dog Hersh,,95.05,,m13,page,0,pagescrape:seasons[0].matchups[43] (team schedule pages),2026-09-14,reconciled
+2012,8,regular,,m08,Slaughterhouse,,111.2,,m06,CRAIG,,110.9,,m08,page,0,pagescrape:seasons[0].matchups[44] (team schedule pages),2026-09-14,reconciled
+2012,8,regular,,m03,The Phoenix,,100.85,,m12,Your Boy,,87.95,,m03,page,0,pagescrape:seasons[0].matchups[45] (team schedule pages),2026-09-14,reconciled
+2012,8,regular,,m09,The Skinny Twin,,118.7,,m10,The Commish,,101.65,,m09,page,0,pagescrape:seasons[0].matchups[46] (team schedule pages),2026-09-14,reconciled
+2012,8,regular,,m07,Uber McFly's,,89.75,,m15,CAN'T C ME,,130.0,,m15,page,0,pagescrape:seasons[0].matchups[47] (team schedule pages),2026-09-14,reconciled
+2012,9,regular,,m02,Big Dog Wheels,,104.25,,m10,The Commish,,119.05,,m10,page,0,pagescrape:seasons[0].matchups[48] (team schedule pages),2026-09-14,reconciled
+2012,9,regular,,m11,Dream Team GrEENs,,88.2,,m03,The Phoenix,,111.3,,m03,page,0,pagescrape:seasons[0].matchups[49] (team schedule pages),2026-09-14,reconciled
+2012,9,regular,,m08,Slaughterhouse,,116.1,,m13,Big Dog Hersh,,104.05,,m08,page,0,pagescrape:seasons[0].matchups[50] (team schedule pages),2026-09-14,reconciled
+2012,9,regular,,m09,The Skinny Twin,,93.3,,m06,CRAIG,,131.35,,m06,page,0,pagescrape:seasons[0].matchups[51] (team schedule pages),2026-09-14,reconciled
+2012,9,regular,,m07,Uber McFly's,,122.25,,m04,I_WISH_A_N*$^@_WOULD,,73.2,,m07,page,0,pagescrape:seasons[0].matchups[52] (team schedule pages),2026-09-14,reconciled
+2012,9,regular,,m12,Your Boy,,119.35,,m15,CAN'T C ME,,157.05,,m15,page,0,pagescrape:seasons[0].matchups[53] (team schedule pages),2026-09-14,reconciled
+2012,10,regular,,m02,Big Dog Wheels,,100.85,,m06,CRAIG,,157.2,,m06,page,0,pagescrape:seasons[0].matchups[54] (team schedule pages),2026-09-14,reconciled
+2012,10,regular,,m11,Dream Team GrEENs,,154.3,,m10,The Commish,,112.35,,m11,page,0,pagescrape:seasons[0].matchups[55] (team schedule pages),2026-09-14,reconciled
+2012,10,regular,,m08,Slaughterhouse,,98.9,,m07,Uber McFly's,,140.5,,m07,page,0,pagescrape:seasons[0].matchups[56] (team schedule pages),2026-09-14,reconciled
+2012,10,regular,,m03,The Phoenix,,81.25,,m15,CAN'T C ME,,135.7,,m15,page,0,pagescrape:seasons[0].matchups[57] (team schedule pages),2026-09-14,reconciled
+2012,10,regular,,m09,The Skinny Twin,,143.85,,m13,Big Dog Hersh,,112.75,,m09,page,0,pagescrape:seasons[0].matchups[58] (team schedule pages),2026-09-14,reconciled
+2012,10,regular,,m12,Your Boy,,119.25,,m04,I_WISH_A_N*$^@_WOULD,,96.05,,m12,page,0,pagescrape:seasons[0].matchups[59] (team schedule pages),2026-09-14,reconciled
+2012,11,regular,,m02,Big Dog Wheels,,196.7,,m13,Big Dog Hersh,,131.5,,m02,page,0,pagescrape:seasons[0].matchups[60] (team schedule pages),2026-09-14,reconciled
+2012,11,regular,,m15,CAN'T C ME,,126.8,,m04,I_WISH_A_N*$^@_WOULD,,111.2,,m15,page,0,pagescrape:seasons[0].matchups[61] (team schedule pages),2026-09-14,reconciled
+2012,11,regular,,m11,Dream Team GrEENs,,75.6,,m06,CRAIG,,86.45,,m06,page,0,pagescrape:seasons[0].matchups[62] (team schedule pages),2026-09-14,reconciled
+2012,11,regular,,m08,Slaughterhouse,,133.0,,m12,Your Boy,,95.15,,m08,page,0,pagescrape:seasons[0].matchups[63] (team schedule pages),2026-09-14,reconciled
+2012,11,regular,,m03,The Phoenix,,87.3,,m10,The Commish,,112.7,,m10,page,0,pagescrape:seasons[0].matchups[64] (team schedule pages),2026-09-14,reconciled
+2012,11,regular,,m09,The Skinny Twin,,87.35,,m07,Uber McFly's,,99.2,,m07,page,0,pagescrape:seasons[0].matchups[65] (team schedule pages),2026-09-14,reconciled
+2012,12,regular,,m02,Big Dog Wheels,,166.05,,m07,Uber McFly's,,69.25,,m02,page,0,pagescrape:seasons[0].matchups[66] (team schedule pages),2026-09-14,reconciled
+2012,12,regular,,m06,CRAIG,,150.1,,m10,The Commish,,154.9,,m10,page,0,pagescrape:seasons[0].matchups[67] (team schedule pages),2026-09-14,reconciled
+2012,12,regular,,m11,Dream Team GrEENs,,95.4,,m13,Big Dog Hersh,,153.3,,m13,page,0,pagescrape:seasons[0].matchups[68] (team schedule pages),2026-09-14,reconciled
+2012,12,regular,,m08,Slaughterhouse,,120.5,,m15,CAN'T C ME,,108.75,,m08,page,0,pagescrape:seasons[0].matchups[69] (team schedule pages),2026-09-14,reconciled
+2012,12,regular,,m03,The Phoenix,,106.3,,m04,I_WISH_A_N*$^@_WOULD,,89.95,,m03,page,0,pagescrape:seasons[0].matchups[70] (team schedule pages),2026-09-14,reconciled
+2012,12,regular,,m09,The Skinny Twin,,116.1,,m12,Your Boy,,120.85,,m12,page,0,pagescrape:seasons[0].matchups[71] (team schedule pages),2026-09-14,reconciled
+2012,13,regular,,m13,Big Dog Hersh,,112.15,,m10,The Commish,,125.2,,m10,page,0,pagescrape:seasons[0].matchups[72] (team schedule pages),2026-09-14,reconciled
+2012,13,regular,,m02,Big Dog Wheels,,133.5,,m12,Your Boy,,136.4,,m12,page,0,pagescrape:seasons[0].matchups[73] (team schedule pages),2026-09-14,reconciled
+2012,13,regular,,m11,Dream Team GrEENs,,126.0,,m07,Uber McFly's,,72.35,,m11,page,0,pagescrape:seasons[0].matchups[74] (team schedule pages),2026-09-14,reconciled
+2012,13,regular,,m08,Slaughterhouse,,148.6,,m04,I_WISH_A_N*$^@_WOULD,,76.9,,m08,page,0,pagescrape:seasons[0].matchups[75] (team schedule pages),2026-09-14,reconciled
+2012,13,regular,,m03,The Phoenix,,90.3,,m06,CRAIG,,93.55,,m06,page,0,pagescrape:seasons[0].matchups[76] (team schedule pages),2026-09-14,reconciled
+2012,13,regular,,m09,The Skinny Twin,,114.6,,m15,CAN'T C ME,,136.1,,m15,page,0,pagescrape:seasons[0].matchups[77] (team schedule pages),2026-09-14,reconciled
+2012,14,playoff,Quarterfinal,m15,CAN'T C ME,4,111.5,,m06,CRAIG,5,154.5,,m06,page,0,pagescrape:seasons[0].bracket[0],2026-09-14,unverified
+2012,14,playoff,Quarterfinal,m08,Slaughterhouse,3,85.85,,m10,The Commish,6,123.45,,m10,page,0,pagescrape:seasons[0].bracket[1],2026-09-14,unverified
+2012,15,playoff,Semifinal,m02,Big Dog Wheels,1,91.55,,m06,CRAIG,5,93.9,,m06,page,0,pagescrape:seasons[0].bracket[2],2026-09-14,unverified
+2012,15,playoff,Semifinal,m10,The Commish,6,143.5,,m13,Big Dog Hersh,2,78.25,,m10,page,0,pagescrape:seasons[0].bracket[3],2026-09-14,unverified
+2012,15,placement,5th Place Game,m15,CAN'T C ME,4,106.4,,m08,Slaughterhouse,3,111.5,,m08,page,0,pagescrape:seasons[0].bracket[4],2026-09-14,unverified
+2012,16,playoff,Final,m06,CRAIG,5,131.3,,m10,The Commish,6,155.1,,m10,page,0,pagescrape:seasons[0].bracket[5],2026-09-14,unverified
+2012,16,placement,3rd Place Game,m02,Big Dog Wheels,1,110.25,,m13,Big Dog Hersh,2,138.45,,m13,page,0,pagescrape:seasons[0].bracket[6],2026-09-14,unverified
+2013,1,regular,,m09,Boss A$$ Bitch,,114.3,,m07,How'stheviewupthere?,,79.0,,m09,page,0,pagescrape:seasons[1].matchups[0] (team schedule pages),2026-09-14,reconciled
+2013,1,regular,,m06,CRAIG,,136.5,,m10,The Big Show,,120.6,,m06,page,0,pagescrape:seasons[1].matchups[1] (team schedule pages),2026-09-14,reconciled
+2013,1,regular,,m04,I_WISH_A_N*$^@_WOULD,,106.3,,m11,GREEN BAY ALL DAY,,152.9,,m11,page,0,pagescrape:seasons[1].matchups[2] (team schedule pages),2026-09-14,reconciled
+2013,1,regular,,m03,Now We Here,,85.2,,m12,Your Boy,,89.95,,m12,page,0,pagescrape:seasons[1].matchups[3] (team schedule pages),2026-09-14,reconciled
+2013,1,regular,,m08,Slaughterhouse,,130.3,,m02,Lamborghini Percy,,109.1,,m08,page,0,pagescrape:seasons[1].matchups[4] (team schedule pages),2026-09-14,reconciled
+2013,1,regular,,m01,WELKER IS A SCUMBAG,,170.45,,m13,Big Dog Hersh,,160.4,,m01,page,0,pagescrape:seasons[1].matchups[5] (team schedule pages),2026-09-14,reconciled
+2013,2,regular,,m09,Boss A$$ Bitch,,148.75,,m13,Big Dog Hersh,,134.65,,m09,page,0,pagescrape:seasons[1].matchups[6] (team schedule pages),2026-09-14,reconciled
+2013,2,regular,,m04,I_WISH_A_N*$^@_WOULD,,112.6,,m06,CRAIG,,99.35,,m04,page,0,pagescrape:seasons[1].matchups[7] (team schedule pages),2026-09-14,reconciled
+2013,2,regular,,m03,Now We Here,,119.8,,m02,Lamborghini Percy,,145.65,,m02,page,0,pagescrape:seasons[1].matchups[8] (team schedule pages),2026-09-14,reconciled
+2013,2,regular,,m08,Slaughterhouse,,149.1,,m07,How'stheviewupthere?,,130.95,,m08,page,0,pagescrape:seasons[1].matchups[9] (team schedule pages),2026-09-14,reconciled
+2013,2,regular,,m01,WELKER IS A SCUMBAG,,87.6,,m11,GREEN BAY ALL DAY,,113.25,,m11,page,0,pagescrape:seasons[1].matchups[10] (team schedule pages),2026-09-14,reconciled
+2013,2,regular,,m12,Your Boy,,113.3,,m10,The Big Show,,160.65,,m10,page,0,pagescrape:seasons[1].matchups[11] (team schedule pages),2026-09-14,reconciled
+2013,3,regular,,m09,Boss A$$ Bitch,,138.75,,m11,GREEN BAY ALL DAY,,121.55,,m09,page,0,pagescrape:seasons[1].matchups[12] (team schedule pages),2026-09-14,reconciled
+2013,3,regular,,m02,Lamborghini Percy,,127.35,,m10,The Big Show,,114.45,,m02,page,0,pagescrape:seasons[1].matchups[13] (team schedule pages),2026-09-14,reconciled
+2013,3,regular,,m03,Now We Here,,83.95,,m07,How'stheviewupthere?,,71.65,,m03,page,0,pagescrape:seasons[1].matchups[14] (team schedule pages),2026-09-14,reconciled
+2013,3,regular,,m08,Slaughterhouse,,67.85,,m13,Big Dog Hersh,,125.55,,m13,page,0,pagescrape:seasons[1].matchups[15] (team schedule pages),2026-09-14,reconciled
+2013,3,regular,,m01,WELKER IS A SCUMBAG,,127.75,,m04,I_WISH_A_N*$^@_WOULD,,104.25,,m01,page,0,pagescrape:seasons[1].matchups[16] (team schedule pages),2026-09-14,reconciled
+2013,3,regular,,m12,Your Boy,,100.05,,m06,CRAIG,,81.7,,m12,page,0,pagescrape:seasons[1].matchups[17] (team schedule pages),2026-09-14,reconciled
+2013,4,regular,,m09,Boss A$$ Bitch,,128.7,,m01,WELKER IS A SCUMBAG,,158.75,,m01,page,0,pagescrape:seasons[1].matchups[18] (team schedule pages),2026-09-14,reconciled
+2013,4,regular,,m07,How'stheviewupthere?,,96.95,,m10,The Big Show,,138.05,,m10,page,0,pagescrape:seasons[1].matchups[19] (team schedule pages),2026-09-14,reconciled
+2013,4,regular,,m04,I_WISH_A_N*$^@_WOULD,,112.95,,m12,Your Boy,,100.75,,m04,page,0,pagescrape:seasons[1].matchups[20] (team schedule pages),2026-09-14,reconciled
+2013,4,regular,,m02,Lamborghini Percy,,122.5,,m06,CRAIG,,101.8,,m02,page,0,pagescrape:seasons[1].matchups[21] (team schedule pages),2026-09-14,reconciled
+2013,4,regular,,m03,Now We Here,,173.8,,m13,Big Dog Hersh,,87.6,,m03,page,0,pagescrape:seasons[1].matchups[22] (team schedule pages),2026-09-14,reconciled
+2013,4,regular,,m08,Slaughterhouse,,120.55,,m11,GREEN BAY ALL DAY,,140.6,,m11,page,0,pagescrape:seasons[1].matchups[23] (team schedule pages),2026-09-14,reconciled
+2013,5,regular,,m13,Big Dog Hersh,,149.5,,m10,The Big Show,,110.1,,m13,page,0,pagescrape:seasons[1].matchups[24] (team schedule pages),2026-09-14,reconciled
+2013,5,regular,,m09,Boss A$$ Bitch,,148.0,,m04,I_WISH_A_N*$^@_WOULD,,139.7,,m09,page,0,pagescrape:seasons[1].matchups[25] (team schedule pages),2026-09-14,reconciled
+2013,5,regular,,m07,How'stheviewupthere?,,80.55,,m06,CRAIG,,147.3,,m06,page,0,pagescrape:seasons[1].matchups[26] (team schedule pages),2026-09-14,reconciled
+2013,5,regular,,m02,Lamborghini Percy,,91.45,,m12,Your Boy,,122.55,,m12,page,0,pagescrape:seasons[1].matchups[27] (team schedule pages),2026-09-14,reconciled
+2013,5,regular,,m03,Now We Here,,92.6,,m11,GREEN BAY ALL DAY,,156.95,,m11,page,0,pagescrape:seasons[1].matchups[28] (team schedule pages),2026-09-14,reconciled
+2013,5,regular,,m01,WELKER IS A SCUMBAG,,81.6,,m08,Slaughterhouse,,113.75,,m08,page,0,pagescrape:seasons[1].matchups[29] (team schedule pages),2026-09-14,reconciled
+2013,6,regular,,m13,Big Dog Hersh,,172.7,,m06,CRAIG,,89.75,,m13,page,0,pagescrape:seasons[1].matchups[30] (team schedule pages),2026-09-14,reconciled
+2013,6,regular,,m09,Boss A$$ Bitch,,95.5,,m08,Slaughterhouse,,120.95,,m08,page,0,pagescrape:seasons[1].matchups[31] (team schedule pages),2026-09-14,reconciled
+2013,6,regular,,m11,GREEN BAY ALL DAY,,136.6,,m10,The Big Show,,69.6,,m11,page,0,pagescrape:seasons[1].matchups[32] (team schedule pages),2026-09-14,reconciled
+2013,6,regular,,m07,How'stheviewupthere?,,52.05,,m12,Your Boy,,123.75,,m12,page,0,pagescrape:seasons[1].matchups[33] (team schedule pages),2026-09-14,reconciled
+2013,6,regular,,m04,I_WISH_A_N*$^@_WOULD,,79.15,,m02,Lamborghini Percy,,108.9,,m02,page,0,pagescrape:seasons[1].matchups[34] (team schedule pages),2026-09-14,reconciled
+2013,6,regular,,m01,WELKER IS A SCUMBAG,,101.05,,m03,Now We Here,,155.85,,m03,page,0,pagescrape:seasons[1].matchups[35] (team schedule pages),2026-09-14,reconciled
+2013,7,regular,,m13,Big Dog Hersh,,168.3,,m12,Your Boy,,75.05,,m13,page,0,pagescrape:seasons[1].matchups[36] (team schedule pages),2026-09-14,reconciled
+2013,7,regular,,m09,Boss A$$ Bitch,,105.15,,m03,Now We Here,,120.0,,m03,page,0,pagescrape:seasons[1].matchups[37] (team schedule pages),2026-09-14,reconciled
+2013,7,regular,,m11,GREEN BAY ALL DAY,,118.85,,m06,CRAIG,,107.4,,m11,page,0,pagescrape:seasons[1].matchups[38] (team schedule pages),2026-09-14,reconciled
+2013,7,regular,,m07,How'stheviewupthere?,,128.2,,m02,Lamborghini Percy,,111.9,,m07,page,0,pagescrape:seasons[1].matchups[39] (team schedule pages),2026-09-14,reconciled
+2013,7,regular,,m08,Slaughterhouse,,75.35,,m04,I_WISH_A_N*$^@_WOULD,,113.1,,m04,page,0,pagescrape:seasons[1].matchups[40] (team schedule pages),2026-09-14,reconciled
+2013,7,regular,,m01,WELKER IS A SCUMBAG,,108.65,,m10,The Big Show,,120.05,,m10,page,0,pagescrape:seasons[1].matchups[41] (team schedule pages),2026-09-14,reconciled
+2013,8,regular,,m09,Boss A$$ Bitch,,131.55,,m10,The Big Show,,88.75,,m09,page,0,pagescrape:seasons[1].matchups[42] (team schedule pages),2026-09-14,reconciled
+2013,8,regular,,m11,GREEN BAY ALL DAY,,108.7,,m12,Your Boy,,99.9,,m11,page,0,pagescrape:seasons[1].matchups[43] (team schedule pages),2026-09-14,reconciled
+2013,8,regular,,m04,I_WISH_A_N*$^@_WOULD,,114.05,,m07,How'stheviewupthere?,,101.85,,m04,page,0,pagescrape:seasons[1].matchups[44] (team schedule pages),2026-09-14,reconciled
+2013,8,regular,,m02,Lamborghini Percy,,111.7,,m13,Big Dog Hersh,,115.35,,m13,page,0,pagescrape:seasons[1].matchups[45] (team schedule pages),2026-09-14,reconciled
+2013,8,regular,,m08,Slaughterhouse,,94.75,,m03,Now We Here,,144.5,,m03,page,0,pagescrape:seasons[1].matchups[46] (team schedule pages),2026-09-14,reconciled
+2013,8,regular,,m01,WELKER IS A SCUMBAG,,98.95,,m06,CRAIG,,89.25,,m01,page,0,pagescrape:seasons[1].matchups[47] (team schedule pages),2026-09-14,reconciled
+2013,9,regular,,m09,Boss A$$ Bitch,,159.45,,m06,CRAIG,,167.85,,m06,page,0,pagescrape:seasons[1].matchups[48] (team schedule pages),2026-09-14,reconciled
+2013,9,regular,,m07,How'stheviewupthere?,,96.3,,m13,Big Dog Hersh,,116.8,,m13,page,0,pagescrape:seasons[1].matchups[49] (team schedule pages),2026-09-14,reconciled
+2013,9,regular,,m02,Lamborghini Percy,,119.45,,m11,GREEN BAY ALL DAY,,176.9,,m11,page,0,pagescrape:seasons[1].matchups[50] (team schedule pages),2026-09-14,reconciled
+2013,9,regular,,m03,Now We Here,,62.6,,m04,I_WISH_A_N*$^@_WOULD,,106.6,,m04,page,0,pagescrape:seasons[1].matchups[51] (team schedule pages),2026-09-14,reconciled
+2013,9,regular,,m08,Slaughterhouse,,148.9,,m10,The Big Show,,67.5,,m08,page,0,pagescrape:seasons[1].matchups[52] (team schedule pages),2026-09-14,reconciled
+2013,9,regular,,m01,WELKER IS A SCUMBAG,,135.15,,m12,Your Boy,,110.2,,m01,page,0,pagescrape:seasons[1].matchups[53] (team schedule pages),2026-09-14,reconciled
+2013,10,regular,,m09,Boss A$$ Bitch,,113.5,,m12,Your Boy,,97.0,,m09,page,0,pagescrape:seasons[1].matchups[54] (team schedule pages),2026-09-14,reconciled
+2013,10,regular,,m07,How'stheviewupthere?,,82.25,,m11,GREEN BAY ALL DAY,,131.05,,m11,page,0,pagescrape:seasons[1].matchups[55] (team schedule pages),2026-09-14,reconciled
+2013,10,regular,,m04,I_WISH_A_N*$^@_WOULD,,92.6,,m13,Big Dog Hersh,,90.25,,m04,page,0,pagescrape:seasons[1].matchups[56] (team schedule pages),2026-09-14,reconciled
+2013,10,regular,,m03,Now We Here,,101.35,,m10,The Big Show,,113.1,,m10,page,0,pagescrape:seasons[1].matchups[57] (team schedule pages),2026-09-14,reconciled
+2013,10,regular,,m08,Slaughterhouse,,96.9,,m06,CRAIG,,110.3,,m06,page,0,pagescrape:seasons[1].matchups[58] (team schedule pages),2026-09-14,reconciled
+2013,10,regular,,m01,WELKER IS A SCUMBAG,,97.25,,m02,Lamborghini Percy,,96.7,,m01,page,0,pagescrape:seasons[1].matchups[59] (team schedule pages),2026-09-14,reconciled
+2013,11,regular,,m13,Big Dog Hersh,,151.55,,m11,GREEN BAY ALL DAY,,134.15,,m13,page,0,pagescrape:seasons[1].matchups[60] (team schedule pages),2026-09-14,reconciled
+2013,11,regular,,m09,Boss A$$ Bitch,,86.35,,m02,Lamborghini Percy,,104.4,,m02,page,0,pagescrape:seasons[1].matchups[61] (team schedule pages),2026-09-14,reconciled
+2013,11,regular,,m04,I_WISH_A_N*$^@_WOULD,,103.75,,m10,The Big Show,,87.65,,m04,page,0,pagescrape:seasons[1].matchups[62] (team schedule pages),2026-09-14,reconciled
+2013,11,regular,,m03,Now We Here,,112.2,,m06,CRAIG,,123.4,,m06,page,0,pagescrape:seasons[1].matchups[63] (team schedule pages),2026-09-14,reconciled
+2013,11,regular,,m08,Slaughterhouse,,126.95,,m12,Your Boy,,96.65,,m08,page,0,pagescrape:seasons[1].matchups[64] (team schedule pages),2026-09-14,reconciled
+2013,11,regular,,m01,WELKER IS A SCUMBAG,,96.65,,m07,How'stheviewupthere?,,115.85,,m07,page,0,pagescrape:seasons[1].matchups[65] (team schedule pages),2026-09-14,reconciled
+2013,12,regular,,m09,Boss A$$ Bitch,,96.35,,m07,How'stheviewupthere?,,108.85,,m07,page,0,pagescrape:seasons[1].matchups[66] (team schedule pages),2026-09-14,reconciled
+2013,12,regular,,m06,CRAIG,,104.45,,m10,The Big Show,,107.6,,m10,page,0,pagescrape:seasons[1].matchups[67] (team schedule pages),2026-09-14,reconciled
+2013,12,regular,,m04,I_WISH_A_N*$^@_WOULD,,105.2,,m11,GREEN BAY ALL DAY,,105.5,,m11,page,0,pagescrape:seasons[1].matchups[68] (team schedule pages),2026-09-14,reconciled
+2013,12,regular,,m03,Now We Here,,102.95,,m12,Your Boy,,144.1,,m12,page,0,pagescrape:seasons[1].matchups[69] (team schedule pages),2026-09-14,reconciled
+2013,12,regular,,m08,Slaughterhouse,,84.8,,m02,Lamborghini Percy,,105.4,,m02,page,0,pagescrape:seasons[1].matchups[70] (team schedule pages),2026-09-14,reconciled
+2013,12,regular,,m01,WELKER IS A SCUMBAG,,110.2,,m13,Big Dog Hersh,,128.45,,m13,page,0,pagescrape:seasons[1].matchups[71] (team schedule pages),2026-09-14,reconciled
+2013,13,regular,,m09,Boss A$$ Bitch,,117.1,,m13,Big Dog Hersh,,133.9,,m13,page,0,pagescrape:seasons[1].matchups[72] (team schedule pages),2026-09-14,reconciled
+2013,13,regular,,m04,I_WISH_A_N*$^@_WOULD,,110.8,,m06,CRAIG,,135.95,,m06,page,0,pagescrape:seasons[1].matchups[73] (team schedule pages),2026-09-14,reconciled
+2013,13,regular,,m03,Now We Here,,90.4,,m02,Lamborghini Percy,,98.7,,m02,page,0,pagescrape:seasons[1].matchups[74] (team schedule pages),2026-09-14,reconciled
+2013,13,regular,,m08,Slaughterhouse,,181.65,,m07,How'stheviewupthere?,,107.85,,m08,page,0,pagescrape:seasons[1].matchups[75] (team schedule pages),2026-09-14,reconciled
+2013,13,regular,,m01,WELKER IS A SCUMBAG,,131.25,,m11,GREEN BAY ALL DAY,,166.45,,m11,page,0,pagescrape:seasons[1].matchups[76] (team schedule pages),2026-09-14,reconciled
+2013,13,regular,,m12,Your Boy,,130.25,,m10,The Big Show,,115.05,,m12,page,0,pagescrape:seasons[1].matchups[77] (team schedule pages),2026-09-14,reconciled
+2013,14,playoff,Quarterfinal,m02,Lamborghini Percy,4,112.1,,m04,I_WISH_A_N*$^@_WOULD,5,105.9,,m02,page,0,pagescrape:seasons[1].bracket[0],2026-09-14,unverified
+2013,14,playoff,Quarterfinal,m08,Slaughterhouse,3,86.5,,m09,Boss A$$ Bitch,6,141.85,,m09,page,0,pagescrape:seasons[1].bracket[1],2026-09-14,unverified
+2013,15,playoff,Semifinal,m11,GREEN BAY ALL DAY,1,133.75,,m02,Lamborghini Percy,4,103.55,,m11,page,0,pagescrape:seasons[1].bracket[2],2026-09-14,unverified
+2013,15,playoff,Semifinal,m09,Boss A$$ Bitch,6,149.45,,m13,Big Dog Hersh,2,147.75,,m09,page,0,pagescrape:seasons[1].bracket[3],2026-09-14,unverified
+2013,15,placement,5th Place Game,m04,I_WISH_A_N*$^@_WOULD,5,115.75,,m08,Slaughterhouse,3,109.2,,m04,page,0,pagescrape:seasons[1].bracket[4],2026-09-14,unverified
+2013,16,playoff,Final,m11,GREEN BAY ALL DAY,1,152.25,,m09,Boss A$$ Bitch,6,105.7,,m11,page,0,pagescrape:seasons[1].bracket[5],2026-09-14,unverified
+2013,16,placement,3rd Place Game,m02,Lamborghini Percy,4,82.35,,m13,Big Dog Hersh,2,81.45,,m02,page,0,pagescrape:seasons[1].bracket[6],2026-09-14,unverified
+2014,1,regular,,m09,Boss A$$ Bitch,,139.25,,m06,CRAIG,,109.3,,m09,page,0,pagescrape:seasons[2].matchups[0] (team schedule pages),2026-09-14,reconciled
+2014,1,regular,,m03,D-grading You Hoes,,108.25,,m07,UberMcfly's,,103.35,,m03,page,0,pagescrape:seasons[2].matchups[1] (team schedule pages),2026-09-14,reconciled
+2014,1,regular,,m11,GREEN BAY ALL DAY,,108.75,,m12,Your Boy,,135.95,,m12,page,0,pagescrape:seasons[2].matchups[2] (team schedule pages),2026-09-14,reconciled
+2014,1,regular,,m04,I_WISH_A_N*$^@_WOULD,,120.55,,m05,CHARLES In Charge,,107.2,,m04,page,0,pagescrape:seasons[2].matchups[3] (team schedule pages),2026-09-14,reconciled
+2014,1,regular,,m01,SAVE MY TEAM,,118.4,,m10,The Commish,,91.85,,m01,page,0,pagescrape:seasons[2].matchups[4] (team schedule pages),2026-09-14,reconciled
+2014,1,regular,,m08,Slaughterhouse,,126.4,,m02,👆Forte Yr Old Virgin,,93.4,,m08,page,0,pagescrape:seasons[2].matchups[5] (team schedule pages),2026-09-14,reconciled
+2014,2,regular,,m09,Boss A$$ Bitch,,109.0,,m02,👆Forte Yr Old Virgin,,117.8,,m02,page,0,pagescrape:seasons[2].matchups[6] (team schedule pages),2026-09-14,reconciled
+2014,2,regular,,m03,D-grading You Hoes,,124.4,,m06,CRAIG,,117.9,,m03,page,0,pagescrape:seasons[2].matchups[7] (team schedule pages),2026-09-14,reconciled
+2014,2,regular,,m11,GREEN BAY ALL DAY,,164.55,,m07,UberMcfly's,,113.15,,m11,page,0,pagescrape:seasons[2].matchups[8] (team schedule pages),2026-09-14,reconciled
+2014,2,regular,,m04,I_WISH_A_N*$^@_WOULD,,56.9,,m01,SAVE MY TEAM,,109.55,,m01,page,0,pagescrape:seasons[2].matchups[9] (team schedule pages),2026-09-14,reconciled
+2014,2,regular,,m08,Slaughterhouse,,90.15,,m05,CHARLES In Charge,,104.3,,m05,page,0,pagescrape:seasons[2].matchups[10] (team schedule pages),2026-09-14,reconciled
+2014,2,regular,,m12,Your Boy,,108.0,,m10,The Commish,,109.0,,m10,page,0,pagescrape:seasons[2].matchups[11] (team schedule pages),2026-09-14,reconciled
+2014,3,regular,,m09,Boss A$$ Bitch,,110.0,,m05,CHARLES In Charge,,95.65,,m09,page,0,pagescrape:seasons[2].matchups[12] (team schedule pages),2026-09-14,reconciled
+2014,3,regular,,m03,D-grading You Hoes,,120.25,,m02,👆Forte Yr Old Virgin,,125.5,,m02,page,0,pagescrape:seasons[2].matchups[13] (team schedule pages),2026-09-14,reconciled
+2014,3,regular,,m11,GREEN BAY ALL DAY,,97.25,,m06,CRAIG,,93.3,,m11,page,0,pagescrape:seasons[2].matchups[14] (team schedule pages),2026-09-14,reconciled
+2014,3,regular,,m08,Slaughterhouse,,100.3,,m04,I_WISH_A_N*$^@_WOULD,,73.95,,m08,page,0,pagescrape:seasons[2].matchups[15] (team schedule pages),2026-09-14,reconciled
+2014,3,regular,,m07,UberMcfly's,,135.85,,m10,The Commish,,83.25,,m07,page,0,pagescrape:seasons[2].matchups[16] (team schedule pages),2026-09-14,reconciled
+2014,3,regular,,m12,Your Boy,,127.5,,m01,SAVE MY TEAM,,123.9,,m12,page,0,pagescrape:seasons[2].matchups[17] (team schedule pages),2026-09-14,reconciled
+2014,4,regular,,m09,Boss A$$ Bitch,,98.4,,m08,Slaughterhouse,,97.15,,m09,page,0,pagescrape:seasons[2].matchups[18] (team schedule pages),2026-09-14,reconciled
+2014,4,regular,,m06,CRAIG,,126.75,,m10,The Commish,,121.0,,m06,page,0,pagescrape:seasons[2].matchups[19] (team schedule pages),2026-09-14,reconciled
+2014,4,regular,,m03,D-grading You Hoes,,133.6,,m05,CHARLES In Charge,,106.05,,m03,page,0,pagescrape:seasons[2].matchups[20] (team schedule pages),2026-09-14,reconciled
+2014,4,regular,,m11,GREEN BAY ALL DAY,,110.3,,m02,👆Forte Yr Old Virgin,,140.05,,m02,page,0,pagescrape:seasons[2].matchups[21] (team schedule pages),2026-09-14,reconciled
+2014,4,regular,,m04,I_WISH_A_N*$^@_WOULD,,115.9,,m12,Your Boy,,119.05,,m12,page,0,pagescrape:seasons[2].matchups[22] (team schedule pages),2026-09-14,reconciled
+2014,4,regular,,m07,UberMcfly's,,90.75,,m01,SAVE MY TEAM,,148.9,,m01,page,0,pagescrape:seasons[2].matchups[23] (team schedule pages),2026-09-14,reconciled
+2014,5,regular,,m09,Boss A$$ Bitch,,78.75,,m04,I_WISH_A_N*$^@_WOULD,,80.9,,m04,page,0,pagescrape:seasons[2].matchups[24] (team schedule pages),2026-09-14,reconciled
+2014,5,regular,,m06,CRAIG,,113.05,,m01,SAVE MY TEAM,,131.2,,m01,page,0,pagescrape:seasons[2].matchups[25] (team schedule pages),2026-09-14,reconciled
+2014,5,regular,,m11,GREEN BAY ALL DAY,,118.1,,m05,CHARLES In Charge,,114.75,,m11,page,0,pagescrape:seasons[2].matchups[26] (team schedule pages),2026-09-14,reconciled
+2014,5,regular,,m08,Slaughterhouse,,135.6,,m03,D-grading You Hoes,,132.85,,m08,page,0,pagescrape:seasons[2].matchups[27] (team schedule pages),2026-09-14,reconciled
+2014,5,regular,,m07,UberMcfly's,,85.0,,m12,Your Boy,,121.7,,m12,page,0,pagescrape:seasons[2].matchups[28] (team schedule pages),2026-09-14,reconciled
+2014,5,regular,,m02,👆Forte Yr Old Virgin,,149.35,,m10,The Commish,,97.5,,m02,page,0,pagescrape:seasons[2].matchups[29] (team schedule pages),2026-09-14,reconciled
+2014,6,regular,,m09,Boss A$$ Bitch,,94.2,,m03,D-grading You Hoes,,95.55,,m03,page,0,pagescrape:seasons[2].matchups[30] (team schedule pages),2026-09-14,reconciled
+2014,6,regular,,m05,CHARLES In Charge,,111.25,,m10,The Commish,,106.0,,m05,page,0,pagescrape:seasons[2].matchups[31] (team schedule pages),2026-09-14,reconciled
+2014,6,regular,,m06,CRAIG,,107.35,,m12,Your Boy,,110.25,,m12,page,0,pagescrape:seasons[2].matchups[32] (team schedule pages),2026-09-14,reconciled
+2014,6,regular,,m04,I_WISH_A_N*$^@_WOULD,,104.8,,m07,UberMcfly's,,154.5,,m07,page,0,pagescrape:seasons[2].matchups[33] (team schedule pages),2026-09-14,reconciled
+2014,6,regular,,m08,Slaughterhouse,,91.5,,m11,GREEN BAY ALL DAY,,150.5,,m11,page,0,pagescrape:seasons[2].matchups[34] (team schedule pages),2026-09-14,reconciled
+2014,6,regular,,m02,👆Forte Yr Old Virgin,,152.7,,m01,SAVE MY TEAM,,128.1,,m02,page,0,pagescrape:seasons[2].matchups[35] (team schedule pages),2026-09-14,reconciled
+2014,7,regular,,m09,Boss A$$ Bitch,,99.1,,m11,GREEN BAY ALL DAY,,104.55,,m11,page,0,pagescrape:seasons[2].matchups[36] (team schedule pages),2026-09-14,reconciled
+2014,7,regular,,m05,CHARLES In Charge,,114.45,,m01,SAVE MY TEAM,,113.35,,m05,page,0,pagescrape:seasons[2].matchups[37] (team schedule pages),2026-09-14,reconciled
+2014,7,regular,,m06,CRAIG,,140.95,,m07,UberMcfly's,,90.05,,m06,page,0,pagescrape:seasons[2].matchups[38] (team schedule pages),2026-09-14,reconciled
+2014,7,regular,,m03,D-grading You Hoes,,150.25,,m04,I_WISH_A_N*$^@_WOULD,,43.4,,m03,page,0,pagescrape:seasons[2].matchups[39] (team schedule pages),2026-09-14,reconciled
+2014,7,regular,,m08,Slaughterhouse,,78.0,,m10,The Commish,,137.2,,m10,page,0,pagescrape:seasons[2].matchups[40] (team schedule pages),2026-09-14,reconciled
+2014,7,regular,,m02,👆Forte Yr Old Virgin,,102.5,,m12,Your Boy,,137.65,,m12,page,0,pagescrape:seasons[2].matchups[41] (team schedule pages),2026-09-14,reconciled
+2014,8,regular,,m09,Boss A$$ Bitch,,121.0,,m10,The Commish,,158.2,,m10,page,0,pagescrape:seasons[2].matchups[42] (team schedule pages),2026-09-14,reconciled
+2014,8,regular,,m05,CHARLES In Charge,,134.4,,m12,Your Boy,,132.9,,m05,page,0,pagescrape:seasons[2].matchups[43] (team schedule pages),2026-09-14,reconciled
+2014,8,regular,,m03,D-grading You Hoes,,141.55,,m11,GREEN BAY ALL DAY,,137.85,,m03,page,0,pagescrape:seasons[2].matchups[44] (team schedule pages),2026-09-14,reconciled
+2014,8,regular,,m04,I_WISH_A_N*$^@_WOULD,,117.3,,m06,CRAIG,,104.25,,m04,page,0,pagescrape:seasons[2].matchups[45] (team schedule pages),2026-09-14,reconciled
+2014,8,regular,,m08,Slaughterhouse,,166.0,,m01,SAVE MY TEAM,,106.0,,m08,page,0,pagescrape:seasons[2].matchups[46] (team schedule pages),2026-09-14,reconciled
+2014,8,regular,,m07,UberMcfly's,,109.6,,m02,👆Forte Yr Old Virgin,,165.15,,m02,page,0,pagescrape:seasons[2].matchups[47] (team schedule pages),2026-09-14,reconciled
+2014,9,regular,,m09,Boss A$$ Bitch,,105.2,,m01,SAVE MY TEAM,,107.9,,m01,page,0,pagescrape:seasons[2].matchups[48] (team schedule pages),2026-09-14,reconciled
+2014,9,regular,,m06,CRAIG,,127.1,,m02,👆Forte Yr Old Virgin,,112.25,,m06,page,0,pagescrape:seasons[2].matchups[49] (team schedule pages),2026-09-14,reconciled
+2014,9,regular,,m03,D-grading You Hoes,,128.8,,m10,The Commish,,82.35,,m03,page,0,pagescrape:seasons[2].matchups[50] (team schedule pages),2026-09-14,reconciled
+2014,9,regular,,m11,GREEN BAY ALL DAY,,101.5,,m04,I_WISH_A_N*$^@_WOULD,,90.25,,m11,page,0,pagescrape:seasons[2].matchups[51] (team schedule pages),2026-09-14,reconciled
+2014,9,regular,,m08,Slaughterhouse,,128.05,,m12,Your Boy,,125.95,,m08,page,0,pagescrape:seasons[2].matchups[52] (team schedule pages),2026-09-14,reconciled
+2014,9,regular,,m07,UberMcfly's,,80.7,,m05,CHARLES In Charge,,145.75,,m05,page,0,pagescrape:seasons[2].matchups[53] (team schedule pages),2026-09-14,reconciled
+2014,10,regular,,m09,Boss A$$ Bitch,,105.3,,m12,Your Boy,,121.3,,m12,page,0,pagescrape:seasons[2].matchups[54] (team schedule pages),2026-09-14,reconciled
+2014,10,regular,,m06,CRAIG,,165.2,,m05,CHARLES In Charge,,90.7,,m06,page,0,pagescrape:seasons[2].matchups[55] (team schedule pages),2026-09-14,reconciled
+2014,10,regular,,m03,D-grading You Hoes,,122.9,,m01,SAVE MY TEAM,,110.3,,m03,page,0,pagescrape:seasons[2].matchups[56] (team schedule pages),2026-09-14,reconciled
+2014,10,regular,,m11,GREEN BAY ALL DAY,,140.1,,m10,The Commish,,64.1,,m11,page,0,pagescrape:seasons[2].matchups[57] (team schedule pages),2026-09-14,reconciled
+2014,10,regular,,m04,I_WISH_A_N*$^@_WOULD,,93.2,,m02,👆Forte Yr Old Virgin,,118.9,,m02,page,0,pagescrape:seasons[2].matchups[58] (team schedule pages),2026-09-14,reconciled
+2014,10,regular,,m08,Slaughterhouse,,105.85,,m07,UberMcfly's,,118.45,,m07,page,0,pagescrape:seasons[2].matchups[59] (team schedule pages),2026-09-14,reconciled
+2014,11,regular,,m09,Boss A$$ Bitch,,103.35,,m07,UberMcfly's,,65.85,,m09,page,0,pagescrape:seasons[2].matchups[60] (team schedule pages),2026-09-14,reconciled
+2014,11,regular,,m03,D-grading You Hoes,,103.85,,m12,Your Boy,,151.55,,m12,page,0,pagescrape:seasons[2].matchups[61] (team schedule pages),2026-09-14,reconciled
+2014,11,regular,,m11,GREEN BAY ALL DAY,,140.6,,m01,SAVE MY TEAM,,143.95,,m01,page,0,pagescrape:seasons[2].matchups[62] (team schedule pages),2026-09-14,reconciled
+2014,11,regular,,m04,I_WISH_A_N*$^@_WOULD,,59.45,,m10,The Commish,,109.85,,m10,page,0,pagescrape:seasons[2].matchups[63] (team schedule pages),2026-09-14,reconciled
+2014,11,regular,,m08,Slaughterhouse,,141.05,,m06,CRAIG,,83.0,,m08,page,0,pagescrape:seasons[2].matchups[64] (team schedule pages),2026-09-14,reconciled
+2014,11,regular,,m02,👆Forte Yr Old Virgin,,93.25,,m05,CHARLES In Charge,,117.2,,m05,page,0,pagescrape:seasons[2].matchups[65] (team schedule pages),2026-09-14,reconciled
+2014,12,regular,,m09,Boss A$$ Bitch,,97.6,,m06,CRAIG,,130.0,,m06,page,0,pagescrape:seasons[2].matchups[66] (team schedule pages),2026-09-14,reconciled
+2014,12,regular,,m03,D-grading You Hoes,,101.4,,m07,UberMcfly's,,142.85,,m07,page,0,pagescrape:seasons[2].matchups[67] (team schedule pages),2026-09-14,reconciled
+2014,12,regular,,m11,GREEN BAY ALL DAY,,119.9,,m12,Your Boy,,182.2,,m12,page,0,pagescrape:seasons[2].matchups[68] (team schedule pages),2026-09-14,reconciled
+2014,12,regular,,m04,I_WISH_A_N*$^@_WOULD,,97.7,,m05,CHARLES In Charge,,113.0,,m05,page,0,pagescrape:seasons[2].matchups[69] (team schedule pages),2026-09-14,reconciled
+2014,12,regular,,m01,SAVE MY TEAM,,143.7,,m10,The Commish,,106.15,,m01,page,0,pagescrape:seasons[2].matchups[70] (team schedule pages),2026-09-14,reconciled
+2014,12,regular,,m08,Slaughterhouse,,89.65,,m02,👆Forte Yr Old Virgin,,142.65,,m02,page,0,pagescrape:seasons[2].matchups[71] (team schedule pages),2026-09-14,reconciled
+2014,13,regular,,m09,Boss A$$ Bitch,,157.9,,m02,👆Forte Yr Old Virgin,,115.7,,m09,page,0,pagescrape:seasons[2].matchups[72] (team schedule pages),2026-09-14,reconciled
+2014,13,regular,,m03,D-grading You Hoes,,154.8,,m06,CRAIG,,105.7,,m03,page,0,pagescrape:seasons[2].matchups[73] (team schedule pages),2026-09-14,reconciled
+2014,13,regular,,m11,GREEN BAY ALL DAY,,86.45,,m07,UberMcfly's,,135.9,,m07,page,0,pagescrape:seasons[2].matchups[74] (team schedule pages),2026-09-14,reconciled
+2014,13,regular,,m04,I_WISH_A_N*$^@_WOULD,,75.0,,m01,SAVE MY TEAM,,129.75,,m01,page,0,pagescrape:seasons[2].matchups[75] (team schedule pages),2026-09-14,reconciled
+2014,13,regular,,m08,Slaughterhouse,,139.25,,m05,CHARLES In Charge,,124.35,,m08,page,0,pagescrape:seasons[2].matchups[76] (team schedule pages),2026-09-14,reconciled
+2014,13,regular,,m12,Your Boy,,136.8,,m10,The Commish,,116.05,,m12,page,0,pagescrape:seasons[2].matchups[77] (team schedule pages),2026-09-14,reconciled
+2014,14,playoff,Quarterfinal,m01,SAVE MY TEAM,4,129.8,,m11,GREEN BAY ALL DAY,5,113.45,,m01,page,0,pagescrape:seasons[2].bracket[0],2026-09-14,unverified
+2014,14,playoff,Quarterfinal,m02,👆Forte Yr Old Virgin,3,138.9,,m08,Slaughterhouse,6,97.8,,m02,page,0,pagescrape:seasons[2].bracket[1],2026-09-14,unverified
+2014,15,playoff,Semifinal,m12,Your Boy,1,160.35,,m01,SAVE MY TEAM,4,128.75,,m12,page,0,pagescrape:seasons[2].bracket[2],2026-09-14,unverified
+2014,15,playoff,Semifinal,m02,👆Forte Yr Old Virgin,3,97.5,,m03,D-grading You Hoes,2,124.8,,m03,page,0,pagescrape:seasons[2].bracket[3],2026-09-14,unverified
+2014,15,placement,5th Place Game,m11,GREEN BAY ALL DAY,5,99.5,,m08,Slaughterhouse,6,108.1,,m08,page,0,pagescrape:seasons[2].bracket[4],2026-09-14,unverified
+2014,16,playoff,Final,m12,Your Boy,1,133.5,,m03,D-grading You Hoes,2,120.75,,m12,page,0,pagescrape:seasons[2].bracket[5],2026-09-14,unverified
+2014,16,placement,3rd Place Game,m01,SAVE MY TEAM,4,68.45,,m02,👆Forte Yr Old Virgin,3,93.0,,m02,page,0,pagescrape:seasons[2].bracket[6],2026-09-14,unverified
+2015,1,regular,,m09,B.A.B,,133.0,,m12,Your Champion,,113.8,,m09,page,0,pagescrape:seasons[3].matchups[0] (team schedule pages),2026-09-14,reconciled
+2015,1,regular,,m02,ForteYear Old Virgin,,115.05,,m06,CRAIG,,106.9,,m02,page,0,pagescrape:seasons[3].matchups[1] (team schedule pages),2026-09-14,reconciled
+2015,1,regular,,m04,I_WISH_A_N*$^@_WOULD,,72.35,,m05,Hangin' w Mr. Cooper,,85.25,,m05,page,0,pagescrape:seasons[3].matchups[2] (team schedule pages),2026-09-14,reconciled
+2015,1,regular,,m03,LA.Raiders,,117.3,,m11,GREEN BAY ALL DAY,,143.65,,m11,page,0,pagescrape:seasons[3].matchups[3] (team schedule pages),2026-09-14,reconciled
+2015,1,regular,,m08,Slaughterhouse,,142.3,,m07,UberMcfly's,,126.7,,m08,page,0,pagescrape:seasons[3].matchups[4] (team schedule pages),2026-09-14,reconciled
+2015,1,regular,,m01,THE TITANIC,,156.25,,m10,The Commish,,106.8,,m01,page,0,pagescrape:seasons[3].matchups[5] (team schedule pages),2026-09-14,reconciled
+2015,2,regular,,m09,B.A.B,,77.7,,m07,UberMcfly's,,110.9,,m07,page,0,pagescrape:seasons[3].matchups[6] (team schedule pages),2026-09-14,reconciled
+2015,2,regular,,m02,ForteYear Old Virgin,,120.65,,m11,GREEN BAY ALL DAY,,74.05,,m02,page,0,pagescrape:seasons[3].matchups[7] (team schedule pages),2026-09-14,reconciled
+2015,2,regular,,m04,I_WISH_A_N*$^@_WOULD,,88.65,,m01,THE TITANIC,,134.35,,m01,page,0,pagescrape:seasons[3].matchups[8] (team schedule pages),2026-09-14,reconciled
+2015,2,regular,,m03,LA.Raiders,,131.7,,m05,Hangin' w Mr. Cooper,,131.05,,m03,page,0,pagescrape:seasons[3].matchups[9] (team schedule pages),2026-09-14,reconciled
+2015,2,regular,,m08,Slaughterhouse,,80.85,,m06,CRAIG,,137.5,,m06,page,0,pagescrape:seasons[3].matchups[10] (team schedule pages),2026-09-14,reconciled
+2015,2,regular,,m12,Your Champion,,88.1,,m10,The Commish,,128.0,,m10,page,0,pagescrape:seasons[3].matchups[11] (team schedule pages),2026-09-14,reconciled
+2015,3,regular,,m09,B.A.B,,141.65,,m06,CRAIG,,92.15,,m09,page,0,pagescrape:seasons[3].matchups[12] (team schedule pages),2026-09-14,reconciled
+2015,3,regular,,m02,ForteYear Old Virgin,,100.7,,m05,Hangin' w Mr. Cooper,,131.6,,m05,page,0,pagescrape:seasons[3].matchups[13] (team schedule pages),2026-09-14,reconciled
+2015,3,regular,,m03,LA.Raiders,,163.2,,m04,I_WISH_A_N*$^@_WOULD,,107.9,,m03,page,0,pagescrape:seasons[3].matchups[14] (team schedule pages),2026-09-14,reconciled
+2015,3,regular,,m08,Slaughterhouse,,150.35,,m11,GREEN BAY ALL DAY,,175.15,,m11,page,0,pagescrape:seasons[3].matchups[15] (team schedule pages),2026-09-14,reconciled
+2015,3,regular,,m07,UberMcfly's,,109.95,,m10,The Commish,,142.7,,m10,page,0,pagescrape:seasons[3].matchups[16] (team schedule pages),2026-09-14,reconciled
+2015,3,regular,,m12,Your Champion,,118.75,,m01,THE TITANIC,,111.75,,m12,page,0,pagescrape:seasons[3].matchups[17] (team schedule pages),2026-09-14,reconciled
+2015,4,regular,,m09,B.A.B,,121.5,,m11,GREEN BAY ALL DAY,,105.8,,m09,page,0,pagescrape:seasons[3].matchups[18] (team schedule pages),2026-09-14,reconciled
+2015,4,regular,,m06,CRAIG,,98.9,,m10,The Commish,,86.25,,m06,page,0,pagescrape:seasons[3].matchups[19] (team schedule pages),2026-09-14,reconciled
+2015,4,regular,,m02,ForteYear Old Virgin,,90.7,,m03,LA.Raiders,,105.35,,m03,page,0,pagescrape:seasons[3].matchups[20] (team schedule pages),2026-09-14,reconciled
+2015,4,regular,,m04,I_WISH_A_N*$^@_WOULD,,92.25,,m12,Your Champion,,132.05,,m12,page,0,pagescrape:seasons[3].matchups[21] (team schedule pages),2026-09-14,reconciled
+2015,4,regular,,m08,Slaughterhouse,,129.85,,m05,Hangin' w Mr. Cooper,,117.85,,m08,page,0,pagescrape:seasons[3].matchups[22] (team schedule pages),2026-09-14,reconciled
+2015,4,regular,,m07,UberMcfly's,,96.8,,m01,THE TITANIC,,75.55,,m07,page,0,pagescrape:seasons[3].matchups[23] (team schedule pages),2026-09-14,reconciled
+2015,5,regular,,m09,B.A.B,,111.1,,m05,Hangin' w Mr. Cooper,,153.05,,m05,page,0,pagescrape:seasons[3].matchups[24] (team schedule pages),2026-09-14,reconciled
+2015,5,regular,,m06,CRAIG,,141.7,,m01,THE TITANIC,,123.1,,m06,page,0,pagescrape:seasons[3].matchups[25] (team schedule pages),2026-09-14,reconciled
+2015,5,regular,,m02,ForteYear Old Virgin,,76.6,,m04,I_WISH_A_N*$^@_WOULD,,110.35,,m04,page,0,pagescrape:seasons[3].matchups[26] (team schedule pages),2026-09-14,reconciled
+2015,5,regular,,m11,GREEN BAY ALL DAY,,88.3,,m10,The Commish,,103.25,,m10,page,0,pagescrape:seasons[3].matchups[27] (team schedule pages),2026-09-14,reconciled
+2015,5,regular,,m03,LA.Raiders,,118.0,,m08,Slaughterhouse,,125.95,,m08,page,0,pagescrape:seasons[3].matchups[28] (team schedule pages),2026-09-14,reconciled
+2015,5,regular,,m07,UberMcfly's,,91.7,,m12,Your Champion,,153.3,,m12,page,0,pagescrape:seasons[3].matchups[29] (team schedule pages),2026-09-14,reconciled
+2015,6,regular,,m06,CRAIG,,155.45,,m12,Your Champion,,137.15,,m06,page,0,pagescrape:seasons[3].matchups[30] (team schedule pages),2026-09-14,reconciled
+2015,6,regular,,m02,ForteYear Old Virgin,,83.85,,m08,Slaughterhouse,,131.6,,m08,page,0,pagescrape:seasons[3].matchups[31] (team schedule pages),2026-09-14,reconciled
+2015,6,regular,,m11,GREEN BAY ALL DAY,,108.6,,m01,THE TITANIC,,92.85,,m11,page,0,pagescrape:seasons[3].matchups[32] (team schedule pages),2026-09-14,reconciled
+2015,6,regular,,m05,Hangin' w Mr. Cooper,,151.8,,m10,The Commish,,135.0,,m05,page,0,pagescrape:seasons[3].matchups[33] (team schedule pages),2026-09-14,reconciled
+2015,6,regular,,m04,I_WISH_A_N*$^@_WOULD,,99.3,,m07,UberMcfly's,,116.35,,m07,page,0,pagescrape:seasons[3].matchups[34] (team schedule pages),2026-09-14,reconciled
+2015,6,regular,,m03,LA.Raiders,,95.2,,m09,B.A.B,,118.1,,m09,page,0,pagescrape:seasons[3].matchups[35] (team schedule pages),2026-09-14,reconciled
+2015,7,regular,,m06,CRAIG,,96.15,,m07,UberMcfly's,,111.65,,m07,page,0,pagescrape:seasons[3].matchups[36] (team schedule pages),2026-09-14,reconciled
+2015,7,regular,,m02,ForteYear Old Virgin,,134.25,,m09,B.A.B,,102.8,,m02,page,0,pagescrape:seasons[3].matchups[37] (team schedule pages),2026-09-14,reconciled
+2015,7,regular,,m11,GREEN BAY ALL DAY,,108.45,,m12,Your Champion,,119.15,,m12,page,0,pagescrape:seasons[3].matchups[38] (team schedule pages),2026-09-14,reconciled
+2015,7,regular,,m05,Hangin' w Mr. Cooper,,130.3,,m01,THE TITANIC,,121.8,,m05,page,0,pagescrape:seasons[3].matchups[39] (team schedule pages),2026-09-14,reconciled
+2015,7,regular,,m03,LA.Raiders,,169.3,,m10,The Commish,,99.4,,m03,page,0,pagescrape:seasons[3].matchups[40] (team schedule pages),2026-09-14,reconciled
+2015,7,regular,,m08,Slaughterhouse,,124.0,,m04,I_WISH_A_N*$^@_WOULD,,114.05,,m08,page,0,pagescrape:seasons[3].matchups[41] (team schedule pages),2026-09-14,reconciled
+2015,8,regular,,m02,ForteYear Old Virgin,,93.55,,m10,The Commish,,134.75,,m10,page,0,pagescrape:seasons[3].matchups[42] (team schedule pages),2026-09-14,reconciled
+2015,8,regular,,m05,Hangin' w Mr. Cooper,,94.1,,m12,Your Champion,,124.5,,m12,page,0,pagescrape:seasons[3].matchups[43] (team schedule pages),2026-09-14,reconciled
+2015,8,regular,,m04,I_WISH_A_N*$^@_WOULD,,81.05,,m06,CRAIG,,123.05,,m06,page,0,pagescrape:seasons[3].matchups[44] (team schedule pages),2026-09-14,reconciled
+2015,8,regular,,m03,LA.Raiders,,97.65,,m01,THE TITANIC,,165.8,,m01,page,0,pagescrape:seasons[3].matchups[45] (team schedule pages),2026-09-14,reconciled
+2015,8,regular,,m08,Slaughterhouse,,145.9,,m09,B.A.B,,101.45,,m08,page,0,pagescrape:seasons[3].matchups[46] (team schedule pages),2026-09-14,reconciled
+2015,8,regular,,m07,UberMcfly's,,133.65,,m11,GREEN BAY ALL DAY,,70.1,,m07,page,0,pagescrape:seasons[3].matchups[47] (team schedule pages),2026-09-14,reconciled
+2015,9,regular,,m09,B.A.B,,89.65,,m04,I_WISH_A_N*$^@_WOULD,,128.85,,m04,page,0,pagescrape:seasons[3].matchups[48] (team schedule pages),2026-09-14,reconciled
+2015,9,regular,,m06,CRAIG,,144.7,,m11,GREEN BAY ALL DAY,,83.7,,m06,page,0,pagescrape:seasons[3].matchups[49] (team schedule pages),2026-09-14,reconciled
+2015,9,regular,,m02,ForteYear Old Virgin,,93.5,,m01,THE TITANIC,,123.55,,m01,page,0,pagescrape:seasons[3].matchups[50] (team schedule pages),2026-09-14,reconciled
+2015,9,regular,,m03,LA.Raiders,,184.6,,m12,Your Champion,,116.05,,m03,page,0,pagescrape:seasons[3].matchups[51] (team schedule pages),2026-09-14,reconciled
+2015,9,regular,,m08,Slaughterhouse,,103.15,,m10,The Commish,,105.25,,m10,page,0,pagescrape:seasons[3].matchups[52] (team schedule pages),2026-09-14,reconciled
+2015,9,regular,,m07,UberMcfly's,,127.35,,m05,Hangin' w Mr. Cooper,,133.35,,m05,page,0,pagescrape:seasons[3].matchups[53] (team schedule pages),2026-09-14,reconciled
+2015,10,regular,,m09,B.A.B,,99.7,,m10,The Commish,,99.7,,,page,0,pagescrape:seasons[3].matchups[54] (team schedule pages),2026-09-14,reconciled
+2015,10,regular,,m06,CRAIG,,126.7,,m05,Hangin' w Mr. Cooper,,142.4,,m05,page,0,pagescrape:seasons[3].matchups[55] (team schedule pages),2026-09-14,reconciled
+2015,10,regular,,m02,ForteYear Old Virgin,,62.45,,m12,Your Champion,,130.25,,m12,page,0,pagescrape:seasons[3].matchups[56] (team schedule pages),2026-09-14,reconciled
+2015,10,regular,,m04,I_WISH_A_N*$^@_WOULD,,98.8,,m11,GREEN BAY ALL DAY,,99.15,,m11,page,0,pagescrape:seasons[3].matchups[57] (team schedule pages),2026-09-14,reconciled
+2015,10,regular,,m03,LA.Raiders,,100.5,,m07,UberMcfly's,,106.95,,m07,page,0,pagescrape:seasons[3].matchups[58] (team schedule pages),2026-09-14,reconciled
+2015,10,regular,,m08,Slaughterhouse,,131.7,,m01,THE TITANIC,,150.8,,m01,page,0,pagescrape:seasons[3].matchups[59] (team schedule pages),2026-09-14,reconciled
+2015,11,regular,,m09,B.A.B,,139.0,,m01,THE TITANIC,,106.25,,m09,page,0,pagescrape:seasons[3].matchups[60] (team schedule pages),2026-09-14,reconciled
+2015,11,regular,,m02,ForteYear Old Virgin,,62.7,,m07,UberMcfly's,,106.05,,m07,page,0,pagescrape:seasons[3].matchups[61] (team schedule pages),2026-09-14,reconciled
+2015,11,regular,,m11,GREEN BAY ALL DAY,,90.4,,m05,Hangin' w Mr. Cooper,,80.9,,m11,page,0,pagescrape:seasons[3].matchups[62] (team schedule pages),2026-09-14,reconciled
+2015,11,regular,,m04,I_WISH_A_N*$^@_WOULD,,79.4,,m10,The Commish,,84.9,,m10,page,0,pagescrape:seasons[3].matchups[63] (team schedule pages),2026-09-14,reconciled
+2015,11,regular,,m03,LA.Raiders,,80.05,,m06,CRAIG,,67.2,,m03,page,0,pagescrape:seasons[3].matchups[64] (team schedule pages),2026-09-14,reconciled
+2015,11,regular,,m08,Slaughterhouse,,94.65,,m12,Your Champion,,85.7,,m08,page,0,pagescrape:seasons[3].matchups[65] (team schedule pages),2026-09-14,reconciled
+2015,12,regular,,m09,B.A.B,,106.9,,m12,Your Champion,,145.85,,m12,page,0,pagescrape:seasons[3].matchups[66] (team schedule pages),2026-09-14,reconciled
+2015,12,regular,,m02,ForteYear Old Virgin,,94.7,,m06,CRAIG,,121.6,,m06,page,0,pagescrape:seasons[3].matchups[67] (team schedule pages),2026-09-14,reconciled
+2015,12,regular,,m04,I_WISH_A_N*$^@_WOULD,,141.8,,m05,Hangin' w Mr. Cooper,,119.1,,m04,page,0,pagescrape:seasons[3].matchups[68] (team schedule pages),2026-09-14,reconciled
+2015,12,regular,,m03,LA.Raiders,,119.25,,m11,GREEN BAY ALL DAY,,113.95,,m03,page,0,pagescrape:seasons[3].matchups[69] (team schedule pages),2026-09-14,reconciled
+2015,12,regular,,m08,Slaughterhouse,,124.65,,m07,UberMcfly's,,105.3,,m08,page,0,pagescrape:seasons[3].matchups[70] (team schedule pages),2026-09-14,reconciled
+2015,12,regular,,m01,THE TITANIC,,81.5,,m10,The Commish,,73.25,,m01,page,0,pagescrape:seasons[3].matchups[71] (team schedule pages),2026-09-14,reconciled
+2015,13,regular,,m09,B.A.B,,92.95,,m07,UberMcfly's,,147.5,,m07,page,0,pagescrape:seasons[3].matchups[72] (team schedule pages),2026-09-14,reconciled
+2015,13,regular,,m02,ForteYear Old Virgin,,127.35,,m11,GREEN BAY ALL DAY,,86.3,,m02,page,0,pagescrape:seasons[3].matchups[73] (team schedule pages),2026-09-14,reconciled
+2015,13,regular,,m04,I_WISH_A_N*$^@_WOULD,,115.65,,m01,THE TITANIC,,154.6,,m01,page,0,pagescrape:seasons[3].matchups[74] (team schedule pages),2026-09-14,reconciled
+2015,13,regular,,m03,LA.Raiders,,100.65,,m05,Hangin' w Mr. Cooper,,96.95,,m03,page,0,pagescrape:seasons[3].matchups[75] (team schedule pages),2026-09-14,reconciled
+2015,13,regular,,m08,Slaughterhouse,,119.95,,m06,CRAIG,,132.65,,m06,page,0,pagescrape:seasons[3].matchups[76] (team schedule pages),2026-09-14,reconciled
+2015,13,regular,,m12,Your Champion,,166.0,,m10,The Commish,,89.7,,m12,page,0,pagescrape:seasons[3].matchups[77] (team schedule pages),2026-09-14,reconciled
+2015,14,playoff,Quarterfinal,m06,CRAIG,4,121.45,,m07,UberMcfly's,5,84.9,,m06,page,0,pagescrape:seasons[3].bracket[0],2026-09-14,unverified
+2015,14,playoff,Quarterfinal,m03,LA.Raiders,3,99.2,,m01,THE TITANIC,6,85.9,,m03,page,0,pagescrape:seasons[3].bracket[1],2026-09-14,unverified
+2015,15,playoff,Semifinal,m12,Your Champion,1,178.65,,m06,CRAIG,4,125.85,,m12,page,0,pagescrape:seasons[3].bracket[2],2026-09-14,unverified
+2015,15,playoff,Semifinal,m03,LA.Raiders,3,117.1,,m08,Slaughterhouse,2,92.15,,m03,page,0,pagescrape:seasons[3].bracket[3],2026-09-14,unverified
+2015,15,placement,5th Place Game,m07,UberMcfly's,5,196.2,,m01,THE TITANIC,6,131.2,,m07,page,0,pagescrape:seasons[3].bracket[4],2026-09-14,unverified
+2015,16,playoff,Final,m12,Your Champion,1,202.95,,m03,LA.Raiders,3,135.1,,m12,page,0,pagescrape:seasons[3].bracket[5],2026-09-14,unverified
+2015,16,placement,3rd Place Game,m06,CRAIG,4,85.7,,m08,Slaughterhouse,2,95.95,,m08,page,0,pagescrape:seasons[3].bracket[6],2026-09-14,unverified
+2016,1,regular,,m03,Cal Naughton Jr.,,95.65,,m05,Ya' down wit ODB,,131.0,,m05,page,0,pagescrape:seasons[4].matchups[0] (team schedule pages),2026-09-14,reconciled
+2016,1,regular,,m09,Eastbound & Brown,,133.3,,m10,The Commish,,117.8,,m09,page,0,pagescrape:seasons[4].matchups[1] (team schedule pages),2026-09-14,reconciled
+2016,1,regular,,m01,SAVE ME DJ,,113.75,,m02,Count Gronkula,,127.3,,m02,page,0,pagescrape:seasons[4].matchups[2] (team schedule pages),2026-09-14,reconciled
+2016,1,regular,,m08,Slaughterhouse,,149.2,,m11,PACKin and RAMin,,122.15,,m08,page,0,pagescrape:seasons[4].matchups[3] (team schedule pages),2026-09-14,reconciled
+2016,1,regular,,m07,UberMcfly's,,112.0,,m06,CRAIG JENNINGS,,137.6,,m06,page,0,pagescrape:seasons[4].matchups[4] (team schedule pages),2026-09-14,reconciled
+2016,1,regular,,m12,🏆😎🏆,,130.65,,m04,Goon Squad,,114.45,,m12,page,0,pagescrape:seasons[4].matchups[5] (team schedule pages),2026-09-14,reconciled
+2016,2,regular,,m06,CRAIG JENNINGS,,102.4,,m10,The Commish,,100.05,,m06,page,0,pagescrape:seasons[4].matchups[6] (team schedule pages),2026-09-14,reconciled
+2016,2,regular,,m03,Cal Naughton Jr.,,118.85,,m04,Goon Squad,,165.3,,m04,page,0,pagescrape:seasons[4].matchups[7] (team schedule pages),2026-09-14,reconciled
+2016,2,regular,,m01,SAVE ME DJ,,109.4,,m11,PACKin and RAMin,,84.45,,m01,page,0,pagescrape:seasons[4].matchups[8] (team schedule pages),2026-09-14,reconciled
+2016,2,regular,,m08,Slaughterhouse,,102.95,,m05,Ya' down wit ODB,,169.35,,m05,page,0,pagescrape:seasons[4].matchups[9] (team schedule pages),2026-09-14,reconciled
+2016,2,regular,,m07,UberMcfly's,,97.5,,m02,Count Gronkula,,117.5,,m02,page,0,pagescrape:seasons[4].matchups[10] (team schedule pages),2026-09-14,reconciled
+2016,2,regular,,m12,🏆😎🏆,,155.1,,m09,Eastbound & Brown,,93.1,,m12,page,0,pagescrape:seasons[4].matchups[11] (team schedule pages),2026-09-14,reconciled
+2016,3,regular,,m06,CRAIG JENNINGS,,151.5,,m09,Eastbound & Brown,,99.7,,m06,page,0,pagescrape:seasons[4].matchups[12] (team schedule pages),2026-09-14,reconciled
+2016,3,regular,,m03,Cal Naughton Jr.,,112.85,,m12,🏆😎🏆,,88.0,,m03,page,0,pagescrape:seasons[4].matchups[13] (team schedule pages),2026-09-14,reconciled
+2016,3,regular,,m02,Count Gronkula,,126.85,,m10,The Commish,,117.65,,m02,page,0,pagescrape:seasons[4].matchups[14] (team schedule pages),2026-09-14,reconciled
+2016,3,regular,,m01,SAVE ME DJ,,132.05,,m05,Ya' down wit ODB,,113.4,,m01,page,0,pagescrape:seasons[4].matchups[15] (team schedule pages),2026-09-14,reconciled
+2016,3,regular,,m08,Slaughterhouse,,114.95,,m04,Goon Squad,,149.0,,m04,page,0,pagescrape:seasons[4].matchups[16] (team schedule pages),2026-09-14,reconciled
+2016,3,regular,,m07,UberMcfly's,,109.35,,m11,PACKin and RAMin,,124.0,,m11,page,0,pagescrape:seasons[4].matchups[17] (team schedule pages),2026-09-14,reconciled
+2016,4,regular,,m02,Count Gronkula,,110.5,,m09,Eastbound & Brown,,110.7,,m09,page,0,pagescrape:seasons[4].matchups[18] (team schedule pages),2026-09-14,reconciled
+2016,4,regular,,m11,PACKin and RAMin,,111.4,,m10,The Commish,,129.35,,m10,page,0,pagescrape:seasons[4].matchups[19] (team schedule pages),2026-09-14,reconciled
+2016,4,regular,,m01,SAVE ME DJ,,103.95,,m04,Goon Squad,,155.1,,m04,page,0,pagescrape:seasons[4].matchups[20] (team schedule pages),2026-09-14,reconciled
+2016,4,regular,,m08,Slaughterhouse,,124.65,,m03,Cal Naughton Jr.,,93.85,,m08,page,0,pagescrape:seasons[4].matchups[21] (team schedule pages),2026-09-14,reconciled
+2016,4,regular,,m07,UberMcfly's,,86.45,,m05,Ya' down wit ODB,,108.65,,m05,page,0,pagescrape:seasons[4].matchups[22] (team schedule pages),2026-09-14,reconciled
+2016,4,regular,,m12,🏆😎🏆,,93.15,,m06,CRAIG JENNINGS,,86.0,,m12,page,0,pagescrape:seasons[4].matchups[23] (team schedule pages),2026-09-14,reconciled
+2016,5,regular,,m03,Cal Naughton Jr.,,123.5,,m01,SAVE ME DJ,,100.45,,m03,page,0,pagescrape:seasons[4].matchups[24] (team schedule pages),2026-09-14,reconciled
+2016,5,regular,,m02,Count Gronkula,,120.95,,m06,CRAIG JENNINGS,,128.55,,m06,page,0,pagescrape:seasons[4].matchups[25] (team schedule pages),2026-09-14,reconciled
+2016,5,regular,,m11,PACKin and RAMin,,102.7,,m09,Eastbound & Brown,,158.85,,m09,page,0,pagescrape:seasons[4].matchups[26] (team schedule pages),2026-09-14,reconciled
+2016,5,regular,,m08,Slaughterhouse,,99.7,,m12,🏆😎🏆,,79.05,,m08,page,0,pagescrape:seasons[4].matchups[27] (team schedule pages),2026-09-14,reconciled
+2016,5,regular,,m07,UberMcfly's,,119.3,,m04,Goon Squad,,140.1,,m04,page,0,pagescrape:seasons[4].matchups[28] (team schedule pages),2026-09-14,reconciled
+2016,5,regular,,m05,Ya' down wit ODB,,123.85,,m10,The Commish,,116.55,,m05,page,0,pagescrape:seasons[4].matchups[29] (team schedule pages),2026-09-14,reconciled
+2016,6,regular,,m03,Cal Naughton Jr.,,114.5,,m07,UberMcfly's,,94.7,,m03,page,0,pagescrape:seasons[4].matchups[30] (team schedule pages),2026-09-14,reconciled
+2016,6,regular,,m04,Goon Squad,,97.85,,m10,The Commish,,99.2,,m10,page,0,pagescrape:seasons[4].matchups[31] (team schedule pages),2026-09-14,reconciled
+2016,6,regular,,m11,PACKin and RAMin,,128.5,,m06,CRAIG JENNINGS,,126.15,,m11,page,0,pagescrape:seasons[4].matchups[32] (team schedule pages),2026-09-14,reconciled
+2016,6,regular,,m08,Slaughterhouse,,123.6,,m01,SAVE ME DJ,,93.0,,m08,page,0,pagescrape:seasons[4].matchups[33] (team schedule pages),2026-09-14,reconciled
+2016,6,regular,,m05,Ya' down wit ODB,,118.2,,m09,Eastbound & Brown,,113.35,,m05,page,0,pagescrape:seasons[4].matchups[34] (team schedule pages),2026-09-14,reconciled
+2016,6,regular,,m12,🏆😎🏆,,83.8,,m02,Count Gronkula,,89.25,,m02,page,0,pagescrape:seasons[4].matchups[35] (team schedule pages),2026-09-14,reconciled
+2016,7,regular,,m03,Cal Naughton Jr.,,118.5,,m10,The Commish,,193.4,,m10,page,0,pagescrape:seasons[4].matchups[36] (team schedule pages),2026-09-14,reconciled
+2016,7,regular,,m04,Goon Squad,,89.65,,m09,Eastbound & Brown,,109.45,,m09,page,0,pagescrape:seasons[4].matchups[37] (team schedule pages),2026-09-14,reconciled
+2016,7,regular,,m11,PACKin and RAMin,,119.55,,m02,Count Gronkula,,116.75,,m11,page,0,pagescrape:seasons[4].matchups[38] (team schedule pages),2026-09-14,reconciled
+2016,7,regular,,m01,SAVE ME DJ,,75.45,,m12,🏆😎🏆,,95.9,,m12,page,0,pagescrape:seasons[4].matchups[39] (team schedule pages),2026-09-14,reconciled
+2016,7,regular,,m08,Slaughterhouse,,131.6,,m07,UberMcfly's,,71.15,,m08,page,0,pagescrape:seasons[4].matchups[40] (team schedule pages),2026-09-14,reconciled
+2016,7,regular,,m05,Ya' down wit ODB,,56.15,,m06,CRAIG JENNINGS,,120.4,,m06,page,0,pagescrape:seasons[4].matchups[41] (team schedule pages),2026-09-14,reconciled
+2016,8,regular,,m03,Cal Naughton Jr.,,108.6,,m09,Eastbound & Brown,,78.05,,m03,page,0,pagescrape:seasons[4].matchups[42] (team schedule pages),2026-09-14,reconciled
+2016,8,regular,,m02,Count Gronkula,,171.05,,m05,Ya' down wit ODB,,116.4,,m02,page,0,pagescrape:seasons[4].matchups[43] (team schedule pages),2026-09-14,reconciled
+2016,8,regular,,m04,Goon Squad,,116.65,,m06,CRAIG JENNINGS,,94.35,,m04,page,0,pagescrape:seasons[4].matchups[44] (team schedule pages),2026-09-14,reconciled
+2016,8,regular,,m01,SAVE ME DJ,,103.35,,m07,UberMcfly's,,133.75,,m07,page,0,pagescrape:seasons[4].matchups[45] (team schedule pages),2026-09-14,reconciled
+2016,8,regular,,m08,Slaughterhouse,,143.5,,m10,The Commish,,107.3,,m08,page,0,pagescrape:seasons[4].matchups[46] (team schedule pages),2026-09-14,reconciled
+2016,8,regular,,m12,🏆😎🏆,,110.25,,m11,PACKin and RAMin,,124.35,,m11,page,0,pagescrape:seasons[4].matchups[47] (team schedule pages),2026-09-14,reconciled
+2016,9,regular,,m03,Cal Naughton Jr.,,116.7,,m06,CRAIG JENNINGS,,161.9,,m06,page,0,pagescrape:seasons[4].matchups[48] (team schedule pages),2026-09-14,reconciled
+2016,9,regular,,m02,Count Gronkula,,89.95,,m04,Goon Squad,,119.6,,m04,page,0,pagescrape:seasons[4].matchups[49] (team schedule pages),2026-09-14,reconciled
+2016,9,regular,,m11,PACKin and RAMin,,104.6,,m05,Ya' down wit ODB,,99.9,,m11,page,0,pagescrape:seasons[4].matchups[50] (team schedule pages),2026-09-14,reconciled
+2016,9,regular,,m01,SAVE ME DJ,,136.7,,m10,The Commish,,154.25,,m10,page,0,pagescrape:seasons[4].matchups[51] (team schedule pages),2026-09-14,reconciled
+2016,9,regular,,m08,Slaughterhouse,,100.65,,m09,Eastbound & Brown,,91.45,,m08,page,0,pagescrape:seasons[4].matchups[52] (team schedule pages),2026-09-14,reconciled
+2016,9,regular,,m07,UberMcfly's,,105.3,,m12,🏆😎🏆,,103.95,,m07,page,0,pagescrape:seasons[4].matchups[53] (team schedule pages),2026-09-14,reconciled
+2016,10,regular,,m03,Cal Naughton Jr.,,106.75,,m02,Count Gronkula,,92.75,,m03,page,0,pagescrape:seasons[4].matchups[54] (team schedule pages),2026-09-14,reconciled
+2016,10,regular,,m11,PACKin and RAMin,,89.35,,m04,Goon Squad,,121.95,,m04,page,0,pagescrape:seasons[4].matchups[55] (team schedule pages),2026-09-14,reconciled
+2016,10,regular,,m01,SAVE ME DJ,,114.45,,m09,Eastbound & Brown,,166.65,,m09,page,0,pagescrape:seasons[4].matchups[56] (team schedule pages),2026-09-14,reconciled
+2016,10,regular,,m08,Slaughterhouse,,117.7,,m06,CRAIG JENNINGS,,137.8,,m06,page,0,pagescrape:seasons[4].matchups[57] (team schedule pages),2026-09-14,reconciled
+2016,10,regular,,m07,UberMcfly's,,113.85,,m10,The Commish,,139.15,,m10,page,0,pagescrape:seasons[4].matchups[58] (team schedule pages),2026-09-14,reconciled
+2016,10,regular,,m12,🏆😎🏆,,98.55,,m05,Ya' down wit ODB,,113.6,,m05,page,0,pagescrape:seasons[4].matchups[59] (team schedule pages),2026-09-14,reconciled
+2016,11,regular,,m03,Cal Naughton Jr.,,114.75,,m11,PACKin and RAMin,,105.25,,m03,page,0,pagescrape:seasons[4].matchups[60] (team schedule pages),2026-09-14,reconciled
+2016,11,regular,,m01,SAVE ME DJ,,146.65,,m06,CRAIG JENNINGS,,104.4,,m01,page,0,pagescrape:seasons[4].matchups[61] (team schedule pages),2026-09-14,reconciled
+2016,11,regular,,m08,Slaughterhouse,,90.0,,m02,Count Gronkula,,141.8,,m02,page,0,pagescrape:seasons[4].matchups[62] (team schedule pages),2026-09-14,reconciled
+2016,11,regular,,m07,UberMcfly's,,105.15,,m09,Eastbound & Brown,,84.25,,m07,page,0,pagescrape:seasons[4].matchups[63] (team schedule pages),2026-09-14,reconciled
+2016,11,regular,,m05,Ya' down wit ODB,,93.75,,m04,Goon Squad,,94.85,,m04,page,0,pagescrape:seasons[4].matchups[64] (team schedule pages),2026-09-14,reconciled
+2016,11,regular,,m12,🏆😎🏆,,74.2,,m10,The Commish,,84.85,,m10,page,0,pagescrape:seasons[4].matchups[65] (team schedule pages),2026-09-14,reconciled
+2016,12,regular,,m03,Cal Naughton Jr.,,111.85,,m05,Ya' down wit ODB,,140.35,,m05,page,0,pagescrape:seasons[4].matchups[66] (team schedule pages),2026-09-14,reconciled
+2016,12,regular,,m09,Eastbound & Brown,,109.45,,m10,The Commish,,87.45,,m09,page,0,pagescrape:seasons[4].matchups[67] (team schedule pages),2026-09-14,reconciled
+2016,12,regular,,m01,SAVE ME DJ,,154.0,,m02,Count Gronkula,,150.9,,m01,page,0,pagescrape:seasons[4].matchups[68] (team schedule pages),2026-09-14,reconciled
+2016,12,regular,,m08,Slaughterhouse,,88.4,,m11,PACKin and RAMin,,103.3,,m11,page,0,pagescrape:seasons[4].matchups[69] (team schedule pages),2026-09-14,reconciled
+2016,12,regular,,m07,UberMcfly's,,93.45,,m06,CRAIG JENNINGS,,123.4,,m06,page,0,pagescrape:seasons[4].matchups[70] (team schedule pages),2026-09-14,reconciled
+2016,12,regular,,m12,🏆😎🏆,,110.2,,m04,Goon Squad,,109.35,,m12,page,0,pagescrape:seasons[4].matchups[71] (team schedule pages),2026-09-14,reconciled
+2016,13,regular,,m06,CRAIG JENNINGS,,68.3,,m10,The Commish,,143.8,,m10,page,0,pagescrape:seasons[4].matchups[72] (team schedule pages),2026-09-14,reconciled
+2016,13,regular,,m03,Cal Naughton Jr.,,141.8,,m04,Goon Squad,,96.0,,m03,page,0,pagescrape:seasons[4].matchups[73] (team schedule pages),2026-09-14,reconciled
+2016,13,regular,,m01,SAVE ME DJ,,106.5,,m11,PACKin and RAMin,,67.75,,m01,page,0,pagescrape:seasons[4].matchups[74] (team schedule pages),2026-09-14,reconciled
+2016,13,regular,,m08,Slaughterhouse,,112.5,,m05,Ya' down wit ODB,,101.95,,m08,page,0,pagescrape:seasons[4].matchups[75] (team schedule pages),2026-09-14,reconciled
+2016,13,regular,,m07,UberMcfly's,,119.55,,m02,Count Gronkula,,147.15,,m02,page,0,pagescrape:seasons[4].matchups[76] (team schedule pages),2026-09-14,reconciled
+2016,13,regular,,m12,🏆😎🏆,,103.85,,m09,Eastbound & Brown,,107.95,,m09,page,0,pagescrape:seasons[4].matchups[77] (team schedule pages),2026-09-14,reconciled
+2016,14,playoff,Quarterfinal,m02,Count Gronkula,4,124.3,,m10,The Commish,5,90.9,,m02,page,0,pagescrape:seasons[4].bracket[0],2026-09-14,unverified
+2016,14,playoff,Quarterfinal,m08,Slaughterhouse,3,107.0,,m05,Ya' down wit ODB,6,78.25,,m08,page,0,pagescrape:seasons[4].bracket[1],2026-09-14,unverified
+2016,15,playoff,Semifinal,m04,Goon Squad,1,147.9,,m02,Count Gronkula,4,93.85,,m04,page,0,pagescrape:seasons[4].bracket[2],2026-09-14,unverified
+2016,15,playoff,Semifinal,m08,Slaughterhouse,3,103.85,,m06,CRAIG JENNINGS,2,114.05,,m06,page,0,pagescrape:seasons[4].bracket[3],2026-09-14,unverified
+2016,15,placement,5th Place Game,m10,The Commish,5,98.1,,m05,Ya' down wit ODB,6,116.55,,m05,page,0,pagescrape:seasons[4].bracket[4],2026-09-14,unverified
+2016,16,playoff,Final,m04,Goon Squad,1,105.1,,m06,CRAIG JENNINGS,2,90.35,,m04,page,0,pagescrape:seasons[4].bracket[5],2026-09-14,unverified
+2016,16,placement,3rd Place Game,m02,Count Gronkula,4,128.3,,m08,Slaughterhouse,3,113.6,,m02,page,0,pagescrape:seasons[4].bracket[6],2026-09-14,unverified
+2017,1,regular,,m08,House Slaughter,,144.0,,m11,PACK- CHARGE - RAM,,74.1,,m08,page,0,pagescrape:seasons[5].matchups[0] (team schedule pages),2026-09-14,reconciled
+2017,1,regular,,m09,IR,,59.3,,m10,The Commish,,78.0,,m10,page,0,pagescrape:seasons[5].matchups[1] (team schedule pages),2026-09-14,reconciled
+2017,1,regular,,m01,OVOBJ,,88.9,,m02,Delanie White Walker,,170.9,,m02,page,0,pagescrape:seasons[5].matchups[2] (team schedule pages),2026-09-14,reconciled
+2017,1,regular,,m03,THE GOLDEN GOD,,108.35,,m05,Game of Jones,,88.9,,m03,page,0,pagescrape:seasons[5].matchups[3] (team schedule pages),2026-09-14,reconciled
+2017,1,regular,,m07,The Browns,,68.55,,m06,CRAIG JENNINGS,,123.1,,m06,page,0,pagescrape:seasons[5].matchups[4] (team schedule pages),2026-09-14,reconciled
+2017,1,regular,,m12,🏆😎🏆,,82.25,,m04,Goon Squad,,95.3,,m04,page,0,pagescrape:seasons[5].matchups[5] (team schedule pages),2026-09-14,reconciled
+2017,2,regular,,m06,CRAIG JENNINGS,,104.6,,m10,The Commish,,119.15,,m10,page,0,pagescrape:seasons[5].matchups[6] (team schedule pages),2026-09-14,reconciled
+2017,2,regular,,m08,House Slaughter,,95.75,,m05,Game of Jones,,108.15,,m05,page,0,pagescrape:seasons[5].matchups[7] (team schedule pages),2026-09-14,reconciled
+2017,2,regular,,m01,OVOBJ,,95.85,,m11,PACK- CHARGE - RAM,,86.7,,m01,page,0,pagescrape:seasons[5].matchups[8] (team schedule pages),2026-09-14,reconciled
+2017,2,regular,,m03,THE GOLDEN GOD,,118.85,,m04,Goon Squad,,101.6,,m03,page,0,pagescrape:seasons[5].matchups[9] (team schedule pages),2026-09-14,reconciled
+2017,2,regular,,m07,The Browns,,71.35,,m02,Delanie White Walker,,126.3,,m02,page,0,pagescrape:seasons[5].matchups[10] (team schedule pages),2026-09-14,reconciled
+2017,2,regular,,m12,🏆😎🏆,,80.7,,m09,IR,,144.85,,m09,page,0,pagescrape:seasons[5].matchups[11] (team schedule pages),2026-09-14,reconciled
+2017,3,regular,,m06,CRAIG JENNINGS,,86.4,,m09,IR,,120.1,,m09,page,0,pagescrape:seasons[5].matchups[12] (team schedule pages),2026-09-14,reconciled
+2017,3,regular,,m02,Delanie White Walker,,106.85,,m10,The Commish,,162.25,,m10,page,0,pagescrape:seasons[5].matchups[13] (team schedule pages),2026-09-14,reconciled
+2017,3,regular,,m08,House Slaughter,,94.2,,m04,Goon Squad,,83.4,,m08,page,0,pagescrape:seasons[5].matchups[14] (team schedule pages),2026-09-14,reconciled
+2017,3,regular,,m01,OVOBJ,,75.95,,m05,Game of Jones,,101.25,,m05,page,0,pagescrape:seasons[5].matchups[15] (team schedule pages),2026-09-14,reconciled
+2017,3,regular,,m03,THE GOLDEN GOD,,78.95,,m12,🏆😎🏆,,131.7,,m12,page,0,pagescrape:seasons[5].matchups[16] (team schedule pages),2026-09-14,reconciled
+2017,3,regular,,m07,The Browns,,127.05,,m11,PACK- CHARGE - RAM,,86.95,,m07,page,0,pagescrape:seasons[5].matchups[17] (team schedule pages),2026-09-14,reconciled
+2017,4,regular,,m02,Delanie White Walker,,95.7,,m09,IR,,126.2,,m09,page,0,pagescrape:seasons[5].matchups[18] (team schedule pages),2026-09-14,reconciled
+2017,4,regular,,m08,House Slaughter,,69.8,,m03,THE GOLDEN GOD,,85.05,,m03,page,0,pagescrape:seasons[5].matchups[19] (team schedule pages),2026-09-14,reconciled
+2017,4,regular,,m01,OVOBJ,,151.8,,m04,Goon Squad,,87.0,,m01,page,0,pagescrape:seasons[5].matchups[20] (team schedule pages),2026-09-14,reconciled
+2017,4,regular,,m11,PACK- CHARGE - RAM,,118.05,,m10,The Commish,,101.2,,m11,page,0,pagescrape:seasons[5].matchups[21] (team schedule pages),2026-09-14,reconciled
+2017,4,regular,,m07,The Browns,,82.8,,m05,Game of Jones,,119.7,,m05,page,0,pagescrape:seasons[5].matchups[22] (team schedule pages),2026-09-14,reconciled
+2017,4,regular,,m12,🏆😎🏆,,102.05,,m06,CRAIG JENNINGS,,85.7,,m12,page,0,pagescrape:seasons[5].matchups[23] (team schedule pages),2026-09-14,reconciled
+2017,5,regular,,m02,Delanie White Walker,,127.0,,m06,CRAIG JENNINGS,,95.2,,m02,page,0,pagescrape:seasons[5].matchups[24] (team schedule pages),2026-09-14,reconciled
+2017,5,regular,,m05,Game of Jones,,112.5,,m10,The Commish,,94.3,,m05,page,0,pagescrape:seasons[5].matchups[25] (team schedule pages),2026-09-14,reconciled
+2017,5,regular,,m08,House Slaughter,,101.55,,m12,🏆😎🏆,,121.05,,m12,page,0,pagescrape:seasons[5].matchups[26] (team schedule pages),2026-09-14,reconciled
+2017,5,regular,,m11,PACK- CHARGE - RAM,,89.2,,m09,IR,,81.25,,m11,page,0,pagescrape:seasons[5].matchups[27] (team schedule pages),2026-09-14,reconciled
+2017,5,regular,,m03,THE GOLDEN GOD,,103.85,,m01,OVOBJ,,88.15,,m03,page,0,pagescrape:seasons[5].matchups[28] (team schedule pages),2026-09-14,reconciled
+2017,5,regular,,m07,The Browns,,132.65,,m04,Goon Squad,,74.5,,m07,page,0,pagescrape:seasons[5].matchups[29] (team schedule pages),2026-09-14,reconciled
+2017,6,regular,,m05,Game of Jones,,128.35,,m09,IR,,97.75,,m05,page,0,pagescrape:seasons[5].matchups[30] (team schedule pages),2026-09-14,reconciled
+2017,6,regular,,m04,Goon Squad,,80.15,,m10,The Commish,,124.9,,m10,page,0,pagescrape:seasons[5].matchups[31] (team schedule pages),2026-09-14,reconciled
+2017,6,regular,,m08,House Slaughter,,118.75,,m01,OVOBJ,,91.4,,m08,page,0,pagescrape:seasons[5].matchups[32] (team schedule pages),2026-09-14,reconciled
+2017,6,regular,,m11,PACK- CHARGE - RAM,,98.25,,m06,CRAIG JENNINGS,,120.65,,m06,page,0,pagescrape:seasons[5].matchups[33] (team schedule pages),2026-09-14,reconciled
+2017,6,regular,,m03,THE GOLDEN GOD,,125.7,,m07,The Browns,,70.1,,m03,page,0,pagescrape:seasons[5].matchups[34] (team schedule pages),2026-09-14,reconciled
+2017,6,regular,,m12,🏆😎🏆,,111.1,,m02,Delanie White Walker,,109.9,,m12,page,0,pagescrape:seasons[5].matchups[35] (team schedule pages),2026-09-14,reconciled
+2017,7,regular,,m05,Game of Jones,,143.3,,m06,CRAIG JENNINGS,,90.45,,m05,page,0,pagescrape:seasons[5].matchups[36] (team schedule pages),2026-09-14,reconciled
+2017,7,regular,,m04,Goon Squad,,81.95,,m09,IR,,106.4,,m09,page,0,pagescrape:seasons[5].matchups[37] (team schedule pages),2026-09-14,reconciled
+2017,7,regular,,m08,House Slaughter,,94.4,,m07,The Browns,,67.9,,m08,page,0,pagescrape:seasons[5].matchups[38] (team schedule pages),2026-09-14,reconciled
+2017,7,regular,,m01,OVOBJ,,154.5,,m12,🏆😎🏆,,80.4,,m01,page,0,pagescrape:seasons[5].matchups[39] (team schedule pages),2026-09-14,reconciled
+2017,7,regular,,m11,PACK- CHARGE - RAM,,99.25,,m02,Delanie White Walker,,154.1,,m02,page,0,pagescrape:seasons[5].matchups[40] (team schedule pages),2026-09-14,reconciled
+2017,7,regular,,m03,THE GOLDEN GOD,,100.55,,m10,The Commish,,105.55,,m10,page,0,pagescrape:seasons[5].matchups[41] (team schedule pages),2026-09-14,reconciled
+2017,8,regular,,m02,Delanie White Walker,,73.35,,m05,Game of Jones,,99.7,,m05,page,0,pagescrape:seasons[5].matchups[42] (team schedule pages),2026-09-14,reconciled
+2017,8,regular,,m04,Goon Squad,,115.3,,m06,CRAIG JENNINGS,,111.25,,m04,page,0,pagescrape:seasons[5].matchups[43] (team schedule pages),2026-09-14,reconciled
+2017,8,regular,,m08,House Slaughter,,141.3,,m10,The Commish,,110.9,,m08,page,0,pagescrape:seasons[5].matchups[44] (team schedule pages),2026-09-14,reconciled
+2017,8,regular,,m01,OVOBJ,,201.1,,m07,The Browns,,80.65,,m01,page,0,pagescrape:seasons[5].matchups[45] (team schedule pages),2026-09-14,reconciled
+2017,8,regular,,m03,THE GOLDEN GOD,,117.6,,m09,IR,,92.1,,m03,page,0,pagescrape:seasons[5].matchups[46] (team schedule pages),2026-09-14,reconciled
+2017,8,regular,,m12,🏆😎🏆,,89.9,,m11,PACK- CHARGE - RAM,,89.7,,m12,page,0,pagescrape:seasons[5].matchups[47] (team schedule pages),2026-09-14,reconciled
+2017,9,regular,,m02,Delanie White Walker,,118.55,,m04,Goon Squad,,75.45,,m02,page,0,pagescrape:seasons[5].matchups[48] (team schedule pages),2026-09-14,reconciled
+2017,9,regular,,m08,House Slaughter,,71.0,,m09,IR,,88.8,,m09,page,0,pagescrape:seasons[5].matchups[49] (team schedule pages),2026-09-14,reconciled
+2017,9,regular,,m01,OVOBJ,,116.5,,m10,The Commish,,131.75,,m10,page,0,pagescrape:seasons[5].matchups[50] (team schedule pages),2026-09-14,reconciled
+2017,9,regular,,m11,PACK- CHARGE - RAM,,112.65,,m05,Game of Jones,,138.55,,m05,page,0,pagescrape:seasons[5].matchups[51] (team schedule pages),2026-09-14,reconciled
+2017,9,regular,,m03,THE GOLDEN GOD,,86.25,,m06,CRAIG JENNINGS,,108.1,,m06,page,0,pagescrape:seasons[5].matchups[52] (team schedule pages),2026-09-14,reconciled
+2017,9,regular,,m07,The Browns,,82.75,,m12,🏆😎🏆,,78.0,,m07,page,0,pagescrape:seasons[5].matchups[53] (team schedule pages),2026-09-14,reconciled
+2017,10,regular,,m08,House Slaughter,,71.3,,m06,CRAIG JENNINGS,,112.6,,m06,page,0,pagescrape:seasons[5].matchups[54] (team schedule pages),2026-09-14,reconciled
+2017,10,regular,,m01,OVOBJ,,97.25,,m09,IR,,116.3,,m09,page,0,pagescrape:seasons[5].matchups[55] (team schedule pages),2026-09-14,reconciled
+2017,10,regular,,m11,PACK- CHARGE - RAM,,85.05,,m04,Goon Squad,,87.15,,m04,page,0,pagescrape:seasons[5].matchups[56] (team schedule pages),2026-09-14,reconciled
+2017,10,regular,,m03,THE GOLDEN GOD,,105.9,,m02,Delanie White Walker,,119.0,,m02,page,0,pagescrape:seasons[5].matchups[57] (team schedule pages),2026-09-14,reconciled
+2017,10,regular,,m07,The Browns,,187.15,,m10,The Commish,,108.4,,m07,page,0,pagescrape:seasons[5].matchups[58] (team schedule pages),2026-09-14,reconciled
+2017,10,regular,,m12,🏆😎🏆,,71.65,,m05,Game of Jones,,108.15,,m05,page,0,pagescrape:seasons[5].matchups[59] (team schedule pages),2026-09-14,reconciled
+2017,11,regular,,m05,Game of Jones,,110.15,,m04,Goon Squad,,128.8,,m04,page,0,pagescrape:seasons[5].matchups[60] (team schedule pages),2026-09-14,reconciled
+2017,11,regular,,m08,House Slaughter,,67.25,,m02,Delanie White Walker,,151.45,,m02,page,0,pagescrape:seasons[5].matchups[61] (team schedule pages),2026-09-14,reconciled
+2017,11,regular,,m01,OVOBJ,,102.75,,m06,CRAIG JENNINGS,,80.8,,m01,page,0,pagescrape:seasons[5].matchups[62] (team schedule pages),2026-09-14,reconciled
+2017,11,regular,,m03,THE GOLDEN GOD,,75.6,,m11,PACK- CHARGE - RAM,,121.75,,m11,page,0,pagescrape:seasons[5].matchups[63] (team schedule pages),2026-09-14,reconciled
+2017,11,regular,,m07,The Browns,,135.15,,m09,IR,,115.45,,m07,page,0,pagescrape:seasons[5].matchups[64] (team schedule pages),2026-09-14,reconciled
+2017,11,regular,,m12,🏆😎🏆,,89.55,,m10,The Commish,,83.25,,m12,page,0,pagescrape:seasons[5].matchups[65] (team schedule pages),2026-09-14,reconciled
+2017,12,regular,,m08,House Slaughter,,78.0,,m11,PACK- CHARGE - RAM,,92.0,,m11,page,0,pagescrape:seasons[5].matchups[66] (team schedule pages),2026-09-14,reconciled
+2017,12,regular,,m09,IR,,132.7,,m10,The Commish,,85.15,,m09,page,0,pagescrape:seasons[5].matchups[67] (team schedule pages),2026-09-14,reconciled
+2017,12,regular,,m01,OVOBJ,,128.35,,m02,Delanie White Walker,,149.45,,m02,page,0,pagescrape:seasons[5].matchups[68] (team schedule pages),2026-09-14,reconciled
+2017,12,regular,,m03,THE GOLDEN GOD,,72.0,,m05,Game of Jones,,153.05,,m05,page,0,pagescrape:seasons[5].matchups[69] (team schedule pages),2026-09-14,reconciled
+2017,12,regular,,m07,The Browns,,132.65,,m06,CRAIG JENNINGS,,112.9,,m07,page,0,pagescrape:seasons[5].matchups[70] (team schedule pages),2026-09-14,reconciled
+2017,12,regular,,m12,🏆😎🏆,,129.6,,m04,Goon Squad,,78.6,,m12,page,0,pagescrape:seasons[5].matchups[71] (team schedule pages),2026-09-14,reconciled
+2017,13,regular,,m06,CRAIG JENNINGS,,121.7,,m10,The Commish,,81.8,,m06,page,0,pagescrape:seasons[5].matchups[72] (team schedule pages),2026-09-14,reconciled
+2017,13,regular,,m08,House Slaughter,,85.3,,m05,Game of Jones,,91.45,,m05,page,0,pagescrape:seasons[5].matchups[73] (team schedule pages),2026-09-14,reconciled
+2017,13,regular,,m01,OVOBJ,,146.85,,m11,PACK- CHARGE - RAM,,102.6,,m01,page,0,pagescrape:seasons[5].matchups[74] (team schedule pages),2026-09-14,reconciled
+2017,13,regular,,m03,THE GOLDEN GOD,,100.95,,m04,Goon Squad,,79.65,,m03,page,0,pagescrape:seasons[5].matchups[75] (team schedule pages),2026-09-14,reconciled
+2017,13,regular,,m07,The Browns,,125.3,,m02,Delanie White Walker,,153.5,,m02,page,0,pagescrape:seasons[5].matchups[76] (team schedule pages),2026-09-14,reconciled
+2017,13,regular,,m12,🏆😎🏆,,117.25,,m09,IR,,124.8,,m09,page,0,pagescrape:seasons[5].matchups[77] (team schedule pages),2026-09-14,reconciled
+2017,14,playoff,Quarterfinal,m12,🏆😎🏆,4,134.0,,m03,THE GOLDEN GOD,5,86.05,,m12,page,0,pagescrape:seasons[5].bracket[0],2026-09-14,unverified
+2017,14,playoff,Quarterfinal,m09,IR,3,126.85,,m01,OVOBJ,6,125.0,,m09,page,0,pagescrape:seasons[5].bracket[1],2026-09-14,unverified
+2017,15,playoff,Semifinal,m05,Game of Jones,1,133.9,,m12,🏆😎🏆,4,108.65,,m05,page,0,pagescrape:seasons[5].bracket[2],2026-09-14,unverified
+2017,15,playoff,Semifinal,m09,IR,3,125.5,,m02,Delanie White Walker,2,138.45,,m02,page,0,pagescrape:seasons[5].bracket[3],2026-09-14,unverified
+2017,15,placement,5th Place Game,m03,THE GOLDEN GOD,5,125.4,,m01,OVOBJ,6,88.15,,m03,page,0,pagescrape:seasons[5].bracket[4],2026-09-14,unverified
+2017,16,playoff,Final,m05,Game of Jones,1,146.6,,m02,Delanie White Walker,2,106.55,,m05,page,0,pagescrape:seasons[5].bracket[5],2026-09-14,unverified
+2017,16,placement,3rd Place Game,m12,🏆😎🏆,4,112.2,,m09,IR,3,100.45,,m12,page,0,pagescrape:seasons[5].bracket[6],2026-09-14,unverified
+2018,1,regular,,m11,Fitztragic,,126.0,,m06,CRAIG JENNINGS,,134.2,,m06,page,0,pagescrape:seasons[6].matchups[0] (team schedule pages),2026-09-14,unverified
+2018,1,regular,,m04,Goon Squad,,127.75,,m10,The Commish,,85.1,,m04,page,0,pagescrape:seasons[6].matchups[1] (team schedule pages),2026-09-14,unverified
+2018,1,regular,,m05,Highway to Bell,,126.95,,m02,Great White Hope,,101.45,,m05,page,0,pagescrape:seasons[6].matchups[2] (team schedule pages),2026-09-14,unverified
+2018,1,regular,,m07,Thank you- Next,,123.45,,m03,ARMAND HAMMER,,182.6,,m03,page,0,pagescrape:seasons[6].matchups[3] (team schedule pages),2026-09-14,unverified
+2018,1,regular,,m01,WENTZ DELI,,119.35,,m08,House Slaughter,,125.15,,m08,page,0,pagescrape:seasons[6].matchups[4] (team schedule pages),2026-09-14,unverified
+2018,1,regular,,m12,🏆😎🏆,,124.45,,m09,IR,,115.45,,m12,page,0,pagescrape:seasons[6].matchups[5] (team schedule pages),2026-09-14,unverified
+2018,2,regular,,m03,ARMAND HAMMER,,106.3,,m02,Great White Hope,,151.55,,m02,page,0,pagescrape:seasons[6].matchups[6] (team schedule pages),2026-09-14,unverified
+2018,2,regular,,m11,Fitztragic,,92.75,,m12,🏆😎🏆,,112.05,,m12,page,0,pagescrape:seasons[6].matchups[7] (team schedule pages),2026-09-14,unverified
+2018,2,regular,,m04,Goon Squad,,86.35,,m06,CRAIG JENNINGS,,146.0,,m06,page,0,pagescrape:seasons[6].matchups[8] (team schedule pages),2026-09-14,unverified
+2018,2,regular,,m05,Highway to Bell,,104.4,,m10,The Commish,,123.0,,m10,page,0,pagescrape:seasons[6].matchups[9] (team schedule pages),2026-09-14,unverified
+2018,2,regular,,m08,House Slaughter,,152.1,,m09,IR,,115.55,,m08,page,0,pagescrape:seasons[6].matchups[10] (team schedule pages),2026-09-14,unverified
+2018,2,regular,,m01,WENTZ DELI,,153.8,,m07,Thank you- Next,,102.65,,m01,page,0,pagescrape:seasons[6].matchups[11] (team schedule pages),2026-09-14,unverified
+2018,3,regular,,m03,ARMAND HAMMER,,100.2,,m10,The Commish,,73.55,,m03,page,0,pagescrape:seasons[6].matchups[12] (team schedule pages),2026-09-14,unverified
+2018,3,regular,,m11,Fitztragic,,142.6,,m09,IR,,80.9,,m11,page,0,pagescrape:seasons[6].matchups[13] (team schedule pages),2026-09-14,unverified
+2018,3,regular,,m05,Highway to Bell,,94.4,,m06,CRAIG JENNINGS,,123.6,,m06,page,0,pagescrape:seasons[6].matchups[14] (team schedule pages),2026-09-14,unverified
+2018,3,regular,,m07,Thank you- Next,,112.45,,m08,House Slaughter,,110.25,,m07,page,0,pagescrape:seasons[6].matchups[15] (team schedule pages),2026-09-14,unverified
+2018,3,regular,,m01,WENTZ DELI,,109.3,,m02,Great White Hope,,157.6,,m02,page,0,pagescrape:seasons[6].matchups[16] (team schedule pages),2026-09-14,unverified
+2018,3,regular,,m12,🏆😎🏆,,140.4,,m04,Goon Squad,,126.65,,m12,page,0,pagescrape:seasons[6].matchups[17] (team schedule pages),2026-09-14,unverified
+2018,4,regular,,m03,ARMAND HAMMER,,174.0,,m06,CRAIG JENNINGS,,97.95,,m03,page,0,pagescrape:seasons[6].matchups[18] (team schedule pages),2026-09-14,unverified
+2018,4,regular,,m11,Fitztragic,,80.9,,m08,House Slaughter,,115.4,,m08,page,0,pagescrape:seasons[6].matchups[19] (team schedule pages),2026-09-14,unverified
+2018,4,regular,,m04,Goon Squad,,113.5,,m09,IR,,126.0,,m09,page,0,pagescrape:seasons[6].matchups[20] (team schedule pages),2026-09-14,unverified
+2018,4,regular,,m07,Thank you- Next,,120.8,,m02,Great White Hope,,166.2,,m02,page,0,pagescrape:seasons[6].matchups[21] (team schedule pages),2026-09-14,unverified
+2018,4,regular,,m01,WENTZ DELI,,146.6,,m10,The Commish,,123.9,,m01,page,0,pagescrape:seasons[6].matchups[22] (team schedule pages),2026-09-14,unverified
+2018,4,regular,,m12,🏆😎🏆,,91.8,,m05,Highway to Bell,,184.5,,m05,page,0,pagescrape:seasons[6].matchups[23] (team schedule pages),2026-09-14,unverified
+2018,5,regular,,m03,ARMAND HAMMER,,102.2,,m12,🏆😎🏆,,131.75,,m12,page,0,pagescrape:seasons[6].matchups[24] (team schedule pages),2026-09-14,unverified
+2018,5,regular,,m11,Fitztragic,,125.15,,m04,Goon Squad,,101.55,,m11,page,0,pagescrape:seasons[6].matchups[25] (team schedule pages),2026-09-14,unverified
+2018,5,regular,,m05,Highway to Bell,,85.9,,m09,IR,,151.35,,m09,page,0,pagescrape:seasons[6].matchups[26] (team schedule pages),2026-09-14,unverified
+2018,5,regular,,m08,House Slaughter,,132.45,,m02,Great White Hope,,128.8,,m08,page,0,pagescrape:seasons[6].matchups[27] (team schedule pages),2026-09-14,unverified
+2018,5,regular,,m07,Thank you- Next,,143.75,,m10,The Commish,,122.0,,m07,page,0,pagescrape:seasons[6].matchups[28] (team schedule pages),2026-09-14,unverified
+2018,5,regular,,m01,WENTZ DELI,,103.35,,m06,CRAIG JENNINGS,,107.55,,m06,page,0,pagescrape:seasons[6].matchups[29] (team schedule pages),2026-09-14,unverified
+2018,6,regular,,m03,ARMAND HAMMER,,146.15,,m09,IR,,128.75,,m03,page,0,pagescrape:seasons[6].matchups[30] (team schedule pages),2026-09-14,unverified
+2018,6,regular,,m11,Fitztragic,,91.4,,m05,Highway to Bell,,86.15,,m11,page,0,pagescrape:seasons[6].matchups[31] (team schedule pages),2026-09-14,unverified
+2018,6,regular,,m04,Goon Squad,,137.75,,m08,House Slaughter,,152.15,,m08,page,0,pagescrape:seasons[6].matchups[32] (team schedule pages),2026-09-14,unverified
+2018,6,regular,,m02,Great White Hope,,120.15,,m10,The Commish,,116.5,,m02,page,0,pagescrape:seasons[6].matchups[33] (team schedule pages),2026-09-14,unverified
+2018,6,regular,,m07,Thank you- Next,,143.1,,m06,CRAIG JENNINGS,,124.1,,m07,page,0,pagescrape:seasons[6].matchups[34] (team schedule pages),2026-09-14,unverified
+2018,6,regular,,m01,WENTZ DELI,,134.8,,m12,🏆😎🏆,,68.85,,m01,page,0,pagescrape:seasons[6].matchups[35] (team schedule pages),2026-09-14,unverified
+2018,7,regular,,m11,Fitztragic,,97.65,,m03,ARMAND HAMMER,,117.4,,m03,page,0,pagescrape:seasons[6].matchups[36] (team schedule pages),2026-09-14,unverified
+2018,7,regular,,m04,Goon Squad,,123.9,,m05,Highway to Bell,,81.35,,m04,page,0,pagescrape:seasons[6].matchups[37] (team schedule pages),2026-09-14,unverified
+2018,7,regular,,m02,Great White Hope,,124.15,,m06,CRAIG JENNINGS,,139.75,,m06,page,0,pagescrape:seasons[6].matchups[38] (team schedule pages),2026-09-14,unverified
+2018,7,regular,,m08,House Slaughter,,137.55,,m10,The Commish,,99.35,,m08,page,0,pagescrape:seasons[6].matchups[39] (team schedule pages),2026-09-14,unverified
+2018,7,regular,,m07,Thank you- Next,,162.65,,m12,🏆😎🏆,,95.75,,m07,page,0,pagescrape:seasons[6].matchups[40] (team schedule pages),2026-09-14,unverified
+2018,7,regular,,m01,WENTZ DELI,,124.65,,m09,IR,,69.3,,m01,page,0,pagescrape:seasons[6].matchups[41] (team schedule pages),2026-09-14,unverified
+2018,8,regular,,m03,ARMAND HAMMER,,134.5,,m04,Goon Squad,,102.75,,m03,page,0,pagescrape:seasons[6].matchups[42] (team schedule pages),2026-09-14,unverified
+2018,8,regular,,m06,CRAIG JENNINGS,,140.85,,m10,The Commish,,109.0,,m06,page,0,pagescrape:seasons[6].matchups[43] (team schedule pages),2026-09-14,unverified
+2018,8,regular,,m11,Fitztragic,,145.6,,m01,WENTZ DELI,,77.7,,m11,page,0,pagescrape:seasons[6].matchups[44] (team schedule pages),2026-09-14,unverified
+2018,8,regular,,m05,Highway to Bell,,130.2,,m08,House Slaughter,,152.05,,m08,page,0,pagescrape:seasons[6].matchups[45] (team schedule pages),2026-09-14,unverified
+2018,8,regular,,m07,Thank you- Next,,146.65,,m09,IR,,104.9,,m07,page,0,pagescrape:seasons[6].matchups[46] (team schedule pages),2026-09-14,unverified
+2018,8,regular,,m12,🏆😎🏆,,90.85,,m02,Great White Hope,,138.45,,m02,page,0,pagescrape:seasons[6].matchups[47] (team schedule pages),2026-09-14,unverified
+2018,9,regular,,m03,ARMAND HAMMER,,119.05,,m05,Highway to Bell,,100.45,,m03,page,0,pagescrape:seasons[6].matchups[48] (team schedule pages),2026-09-14,unverified
+2018,9,regular,,m11,Fitztragic,,73.7,,m07,Thank you- Next,,132.45,,m07,page,0,pagescrape:seasons[6].matchups[49] (team schedule pages),2026-09-14,unverified
+2018,9,regular,,m08,House Slaughter,,175.45,,m06,CRAIG JENNINGS,,88.55,,m08,page,0,pagescrape:seasons[6].matchups[50] (team schedule pages),2026-09-14,unverified
+2018,9,regular,,m09,IR,,138.15,,m02,Great White Hope,,129.05,,m09,page,0,pagescrape:seasons[6].matchups[51] (team schedule pages),2026-09-14,unverified
+2018,9,regular,,m01,WENTZ DELI,,122.85,,m04,Goon Squad,,120.9,,m01,page,0,pagescrape:seasons[6].matchups[52] (team schedule pages),2026-09-14,unverified
+2018,9,regular,,m12,🏆😎🏆,,156.0,,m10,The Commish,,83.0,,m12,page,0,pagescrape:seasons[6].matchups[53] (team schedule pages),2026-09-14,unverified
+2018,11,regular,,m11,Fitztragic,,123.15,,m10,The Commish,,115.35,,m11,page,0,pagescrape:seasons[6].matchups[54] (team schedule pages),2026-09-14,unverified
+2018,11,regular,,m04,Goon Squad,,85.4,,m02,Great White Hope,,96.45,,m02,page,0,pagescrape:seasons[6].matchups[55] (team schedule pages),2026-09-14,unverified
+2018,11,regular,,m09,IR,,103.55,,m06,CRAIG JENNINGS,,123.15,,m06,page,0,pagescrape:seasons[6].matchups[56] (team schedule pages),2026-09-14,unverified
+2018,11,regular,,m07,Thank you- Next,,127.15,,m05,Highway to Bell,,96.05,,m07,page,0,pagescrape:seasons[6].matchups[57] (team schedule pages),2026-09-14,unverified
+2018,11,regular,,m01,WENTZ DELI,,125.15,,m03,ARMAND HAMMER,,179.3,,m03,page,0,pagescrape:seasons[6].matchups[58] (team schedule pages),2026-09-14,unverified
+2018,11,regular,,m12,🏆😎🏆,,120.6,,m08,House Slaughter,,133.6,,m08,page,0,pagescrape:seasons[6].matchups[59] (team schedule pages),2026-09-14,unverified
+2018,12,regular,,m11,Fitztragic,,124.55,,m06,CRAIG JENNINGS,,129.25,,m06,page,0,pagescrape:seasons[6].matchups[60] (team schedule pages),2026-09-14,unverified
+2018,12,regular,,m04,Goon Squad,,103.15,,m10,The Commish,,112.7,,m10,page,0,pagescrape:seasons[6].matchups[61] (team schedule pages),2026-09-14,unverified
+2018,12,regular,,m05,Highway to Bell,,148.2,,m02,Great White Hope,,170.7,,m02,page,0,pagescrape:seasons[6].matchups[62] (team schedule pages),2026-09-14,unverified
+2018,12,regular,,m07,Thank you- Next,,100.8,,m03,ARMAND HAMMER,,119.95,,m03,page,0,pagescrape:seasons[6].matchups[63] (team schedule pages),2026-09-14,unverified
+2018,12,regular,,m01,WENTZ DELI,,145.4,,m08,House Slaughter,,108.9,,m01,page,0,pagescrape:seasons[6].matchups[64] (team schedule pages),2026-09-14,unverified
+2018,12,regular,,m12,🏆😎🏆,,95.9,,m09,IR,,151.3,,m09,page,0,pagescrape:seasons[6].matchups[65] (team schedule pages),2026-09-14,unverified
+2018,13,regular,,m03,ARMAND HAMMER,,137.3,,m02,Great White Hope,,127.15,,m03,page,0,pagescrape:seasons[6].matchups[66] (team schedule pages),2026-09-14,unverified
+2018,13,regular,,m11,Fitztragic,,128.55,,m12,🏆😎🏆,,75.05,,m11,page,0,pagescrape:seasons[6].matchups[67] (team schedule pages),2026-09-14,unverified
+2018,13,regular,,m04,Goon Squad,,108.45,,m06,CRAIG JENNINGS,,97.4,,m04,page,0,pagescrape:seasons[6].matchups[68] (team schedule pages),2026-09-14,unverified
+2018,13,regular,,m05,Highway to Bell,,111.5,,m10,The Commish,,99.5,,m05,page,0,pagescrape:seasons[6].matchups[69] (team schedule pages),2026-09-14,unverified
+2018,13,regular,,m08,House Slaughter,,108.95,,m09,IR,,74.15,,m08,page,0,pagescrape:seasons[6].matchups[70] (team schedule pages),2026-09-14,unverified
+2018,13,regular,,m01,WENTZ DELI,,133.7,,m07,Thank you- Next,,123.4,,m01,page,0,pagescrape:seasons[6].matchups[71] (team schedule pages),2026-09-14,unverified
+2018,14,playoff,Quarterfinal,m06,CRAIG JENNINGS,4,96.2,,m02,Great White Hope,5,104.0,,m02,page,0,pagescrape:seasons[6].bracket[0],2026-09-14,unverified
+2018,14,playoff,Quarterfinal,m01,WENTZ DELI,3,125.05,,m07,Thank you- Next,6,140.25,,m07,page,0,pagescrape:seasons[6].bracket[1],2026-09-14,unverified
+2018,15,playoff,Semifinal,m03,ARMAND HAMMER,1,120.45,,m02,Great White Hope,5,94.75,,m03,page,0,pagescrape:seasons[6].bracket[2],2026-09-14,unverified
+2018,15,playoff,Semifinal,m07,Thank you- Next,6,93.15,,m08,House Slaughter,2,123.9,,m08,page,0,pagescrape:seasons[6].bracket[3],2026-09-14,unverified
+2018,15,placement,5th Place Game,m06,CRAIG JENNINGS,4,74.2,,m01,WENTZ DELI,3,114.05,,m01,page,0,pagescrape:seasons[6].bracket[4],2026-09-14,unverified
+2018,16,playoff,Final,m03,ARMAND HAMMER,1,118.3,,m08,House Slaughter,2,145.05,,m08,page,0,pagescrape:seasons[6].bracket[5],2026-09-14,unverified
+2018,16,placement,3rd Place Game,m02,Great White Hope,5,181.55,,m07,Thank you- Next,6,139.25,,m02,page,0,pagescrape:seasons[6].bracket[6],2026-09-14,unverified
+2019,1,regular,,m03,ARMAND HAMMER,,99.15,,m10,The Commish,,96.3,,m03,page,0,pagescrape:seasons[7].matchups[0] (team schedule pages),2026-09-14,reconciled
+2019,1,regular,,m01,HIDE N ZEKE,,73.65,,m06,CRAIG JENNINGS,,153.25,,m06,page,0,pagescrape:seasons[7].matchups[1] (team schedule pages),2026-09-14,reconciled
+2019,1,regular,,m08,House Slaughter,,128.65,,m02,Rollin Wit Ma'Homies,,118.55,,m08,page,0,pagescrape:seasons[7].matchups[2] (team schedule pages),2026-09-14,reconciled
+2019,1,regular,,m09,Randy Savage,,170.4,,m04,Goon Squad,,125.15,,m09,page,0,pagescrape:seasons[7].matchups[3] (team schedule pages),2026-09-14,reconciled
+2019,1,regular,,m07,Thank you- Next,,121.9,,m11,The Adams Family,,90.7,,m07,page,0,pagescrape:seasons[7].matchups[4] (team schedule pages),2026-09-14,reconciled
+2019,1,regular,,m12,🏆😎🏆,,117.4,,m05,Kuppin Season,,153.1,,m05,page,0,pagescrape:seasons[7].matchups[5] (team schedule pages),2026-09-14,reconciled
+2019,2,regular,,m06,CRAIG JENNINGS,,120.45,,m10,The Commish,,98.8,,m06,page,0,pagescrape:seasons[7].matchups[6] (team schedule pages),2026-09-14,reconciled
+2019,2,regular,,m01,HIDE N ZEKE,,149.75,,m11,The Adams Family,,89.0,,m01,page,0,pagescrape:seasons[7].matchups[7] (team schedule pages),2026-09-14,reconciled
+2019,2,regular,,m08,House Slaughter,,122.95,,m05,Kuppin Season,,107.2,,m08,page,0,pagescrape:seasons[7].matchups[8] (team schedule pages),2026-09-14,reconciled
+2019,2,regular,,m09,Randy Savage,,100.8,,m02,Rollin Wit Ma'Homies,,135.05,,m02,page,0,pagescrape:seasons[7].matchups[9] (team schedule pages),2026-09-14,reconciled
+2019,2,regular,,m07,Thank you- Next,,121.05,,m04,Goon Squad,,103.95,,m07,page,0,pagescrape:seasons[7].matchups[10] (team schedule pages),2026-09-14,reconciled
+2019,2,regular,,m12,🏆😎🏆,,98.1,,m03,ARMAND HAMMER,,110.15,,m03,page,0,pagescrape:seasons[7].matchups[11] (team schedule pages),2026-09-14,reconciled
+2019,3,regular,,m06,CRAIG JENNINGS,,138.15,,m03,ARMAND HAMMER,,82.85,,m06,page,0,pagescrape:seasons[7].matchups[12] (team schedule pages),2026-09-14,reconciled
+2019,3,regular,,m01,HIDE N ZEKE,,114.75,,m04,Goon Squad,,94.0,,m01,page,0,pagescrape:seasons[7].matchups[13] (team schedule pages),2026-09-14,reconciled
+2019,3,regular,,m08,House Slaughter,,86.4,,m12,🏆😎🏆,,158.35,,m12,page,0,pagescrape:seasons[7].matchups[14] (team schedule pages),2026-09-14,reconciled
+2019,3,regular,,m09,Randy Savage,,128.6,,m05,Kuppin Season,,141.6,,m05,page,0,pagescrape:seasons[7].matchups[15] (team schedule pages),2026-09-14,reconciled
+2019,3,regular,,m07,Thank you- Next,,123.6,,m02,Rollin Wit Ma'Homies,,102.7,,m07,page,0,pagescrape:seasons[7].matchups[16] (team schedule pages),2026-09-14,reconciled
+2019,3,regular,,m11,The Adams Family,,117.6,,m10,The Commish,,114.75,,m11,page,0,pagescrape:seasons[7].matchups[17] (team schedule pages),2026-09-14,reconciled
+2019,4,regular,,m04,Goon Squad,,112.9,,m10,The Commish,,113.15,,m10,page,0,pagescrape:seasons[7].matchups[18] (team schedule pages),2026-09-14,reconciled
+2019,4,regular,,m01,HIDE N ZEKE,,115.6,,m02,Rollin Wit Ma'Homies,,73.9,,m01,page,0,pagescrape:seasons[7].matchups[19] (team schedule pages),2026-09-14,reconciled
+2019,4,regular,,m09,Randy Savage,,65.2,,m08,House Slaughter,,90.0,,m08,page,0,pagescrape:seasons[7].matchups[20] (team schedule pages),2026-09-14,reconciled
+2019,4,regular,,m07,Thank you- Next,,138.95,,m05,Kuppin Season,,120.1,,m07,page,0,pagescrape:seasons[7].matchups[21] (team schedule pages),2026-09-14,reconciled
+2019,4,regular,,m11,The Adams Family,,120.05,,m03,ARMAND HAMMER,,134.8,,m03,page,0,pagescrape:seasons[7].matchups[22] (team schedule pages),2026-09-14,reconciled
+2019,4,regular,,m12,🏆😎🏆,,78.7,,m06,CRAIG JENNINGS,,161.5,,m06,page,0,pagescrape:seasons[7].matchups[23] (team schedule pages),2026-09-14,reconciled
+2019,5,regular,,m04,Goon Squad,,140.15,,m03,ARMAND HAMMER,,142.4,,m03,page,0,pagescrape:seasons[7].matchups[24] (team schedule pages),2026-09-14,reconciled
+2019,5,regular,,m01,HIDE N ZEKE,,135.25,,m05,Kuppin Season,,92.3,,m01,page,0,pagescrape:seasons[7].matchups[25] (team schedule pages),2026-09-14,reconciled
+2019,5,regular,,m08,House Slaughter,,129.25,,m07,Thank you- Next,,151.4,,m07,page,0,pagescrape:seasons[7].matchups[26] (team schedule pages),2026-09-14,reconciled
+2019,5,regular,,m09,Randy Savage,,159.8,,m12,🏆😎🏆,,142.15,,m09,page,0,pagescrape:seasons[7].matchups[27] (team schedule pages),2026-09-14,reconciled
+2019,5,regular,,m02,Rollin Wit Ma'Homies,,94.3,,m10,The Commish,,77.1,,m02,page,0,pagescrape:seasons[7].matchups[28] (team schedule pages),2026-09-14,reconciled
+2019,5,regular,,m11,The Adams Family,,100.05,,m06,CRAIG JENNINGS,,116.45,,m06,page,0,pagescrape:seasons[7].matchups[29] (team schedule pages),2026-09-14,reconciled
+2019,6,regular,,m04,Goon Squad,,55.9,,m06,CRAIG JENNINGS,,129.95,,m06,page,0,pagescrape:seasons[7].matchups[30] (team schedule pages),2026-09-14,reconciled
+2019,6,regular,,m08,House Slaughter,,122.55,,m01,HIDE N ZEKE,,148.1,,m01,page,0,pagescrape:seasons[7].matchups[31] (team schedule pages),2026-09-14,reconciled
+2019,6,regular,,m05,Kuppin Season,,120.3,,m10,The Commish,,109.3,,m05,page,0,pagescrape:seasons[7].matchups[32] (team schedule pages),2026-09-14,reconciled
+2019,6,regular,,m09,Randy Savage,,91.0,,m07,Thank you- Next,,134.35,,m07,page,0,pagescrape:seasons[7].matchups[33] (team schedule pages),2026-09-14,reconciled
+2019,6,regular,,m02,Rollin Wit Ma'Homies,,83.85,,m03,ARMAND HAMMER,,139.85,,m03,page,0,pagescrape:seasons[7].matchups[34] (team schedule pages),2026-09-14,reconciled
+2019,6,regular,,m12,🏆😎🏆,,75.55,,m11,The Adams Family,,65.0,,m12,page,0,pagescrape:seasons[7].matchups[35] (team schedule pages),2026-09-14,reconciled
+2019,7,regular,,m04,Goon Squad,,104.7,,m11,The Adams Family,,109.75,,m11,page,0,pagescrape:seasons[7].matchups[36] (team schedule pages),2026-09-14,reconciled
+2019,7,regular,,m08,House Slaughter,,118.8,,m10,The Commish,,124.35,,m10,page,0,pagescrape:seasons[7].matchups[37] (team schedule pages),2026-09-14,reconciled
+2019,7,regular,,m05,Kuppin Season,,69.35,,m03,ARMAND HAMMER,,136.35,,m03,page,0,pagescrape:seasons[7].matchups[38] (team schedule pages),2026-09-14,reconciled
+2019,7,regular,,m09,Randy Savage,,89.5,,m01,HIDE N ZEKE,,106.6,,m01,page,0,pagescrape:seasons[7].matchups[39] (team schedule pages),2026-09-14,reconciled
+2019,7,regular,,m02,Rollin Wit Ma'Homies,,100.7,,m06,CRAIG JENNINGS,,75.85,,m02,page,0,pagescrape:seasons[7].matchups[40] (team schedule pages),2026-09-14,reconciled
+2019,7,regular,,m07,Thank you- Next,,116.95,,m12,🏆😎🏆,,101.15,,m07,page,0,pagescrape:seasons[7].matchups[41] (team schedule pages),2026-09-14,reconciled
+2019,8,regular,,m08,House Slaughter,,108.65,,m03,ARMAND HAMMER,,138.7,,m03,page,0,pagescrape:seasons[7].matchups[42] (team schedule pages),2026-09-14,reconciled
+2019,8,regular,,m05,Kuppin Season,,140.9,,m06,CRAIG JENNINGS,,173.6,,m06,page,0,pagescrape:seasons[7].matchups[43] (team schedule pages),2026-09-14,reconciled
+2019,8,regular,,m09,Randy Savage,,120.2,,m10,The Commish,,140.55,,m10,page,0,pagescrape:seasons[7].matchups[44] (team schedule pages),2026-09-14,reconciled
+2019,8,regular,,m07,Thank you- Next,,92.6,,m01,HIDE N ZEKE,,100.75,,m01,page,0,pagescrape:seasons[7].matchups[45] (team schedule pages),2026-09-14,reconciled
+2019,8,regular,,m11,The Adams Family,,75.65,,m02,Rollin Wit Ma'Homies,,106.55,,m02,page,0,pagescrape:seasons[7].matchups[46] (team schedule pages),2026-09-14,reconciled
+2019,8,regular,,m12,🏆😎🏆,,149.15,,m04,Goon Squad,,91.0,,m12,page,0,pagescrape:seasons[7].matchups[47] (team schedule pages),2026-09-14,reconciled
+2019,9,regular,,m04,Goon Squad,,121.95,,m02,Rollin Wit Ma'Homies,,108.0,,m04,page,0,pagescrape:seasons[7].matchups[48] (team schedule pages),2026-09-14,reconciled
+2019,9,regular,,m01,HIDE N ZEKE,,147.0,,m12,🏆😎🏆,,73.85,,m01,page,0,pagescrape:seasons[7].matchups[49] (team schedule pages),2026-09-14,reconciled
+2019,9,regular,,m08,House Slaughter,,93.7,,m06,CRAIG JENNINGS,,179.4,,m06,page,0,pagescrape:seasons[7].matchups[50] (team schedule pages),2026-09-14,reconciled
+2019,9,regular,,m09,Randy Savage,,142.25,,m03,ARMAND HAMMER,,111.45,,m09,page,0,pagescrape:seasons[7].matchups[51] (team schedule pages),2026-09-14,reconciled
+2019,9,regular,,m07,Thank you- Next,,122.55,,m10,The Commish,,105.6,,m07,page,0,pagescrape:seasons[7].matchups[52] (team schedule pages),2026-09-14,reconciled
+2019,9,regular,,m11,The Adams Family,,72.9,,m05,Kuppin Season,,100.35,,m05,page,0,pagescrape:seasons[7].matchups[53] (team schedule pages),2026-09-14,reconciled
+2019,10,regular,,m04,Goon Squad,,132.4,,m05,Kuppin Season,,70.6,,m04,page,0,pagescrape:seasons[7].matchups[54] (team schedule pages),2026-09-14,reconciled
+2019,10,regular,,m01,HIDE N ZEKE,,126.55,,m10,The Commish,,88.75,,m01,page,0,pagescrape:seasons[7].matchups[55] (team schedule pages),2026-09-14,reconciled
+2019,10,regular,,m08,House Slaughter,,98.35,,m11,The Adams Family,,134.55,,m11,page,0,pagescrape:seasons[7].matchups[56] (team schedule pages),2026-09-14,reconciled
+2019,10,regular,,m09,Randy Savage,,149.0,,m06,CRAIG JENNINGS,,137.05,,m09,page,0,pagescrape:seasons[7].matchups[57] (team schedule pages),2026-09-14,reconciled
+2019,10,regular,,m07,Thank you- Next,,114.7,,m03,ARMAND HAMMER,,84.55,,m07,page,0,pagescrape:seasons[7].matchups[58] (team schedule pages),2026-09-14,reconciled
+2019,10,regular,,m12,🏆😎🏆,,113.65,,m02,Rollin Wit Ma'Homies,,131.0,,m02,page,0,pagescrape:seasons[7].matchups[59] (team schedule pages),2026-09-14,reconciled
+2019,11,regular,,m01,HIDE N ZEKE,,120.3,,m03,ARMAND HAMMER,,121.95,,m03,page,0,pagescrape:seasons[7].matchups[60] (team schedule pages),2026-09-14,reconciled
+2019,11,regular,,m08,House Slaughter,,105.15,,m04,Goon Squad,,103.6,,m08,page,0,pagescrape:seasons[7].matchups[61] (team schedule pages),2026-09-14,reconciled
+2019,11,regular,,m09,Randy Savage,,94.4,,m11,The Adams Family,,117.0,,m11,page,0,pagescrape:seasons[7].matchups[62] (team schedule pages),2026-09-14,reconciled
+2019,11,regular,,m02,Rollin Wit Ma'Homies,,74.1,,m05,Kuppin Season,,93.15,,m05,page,0,pagescrape:seasons[7].matchups[63] (team schedule pages),2026-09-14,reconciled
+2019,11,regular,,m07,Thank you- Next,,110.25,,m06,CRAIG JENNINGS,,119.0,,m06,page,0,pagescrape:seasons[7].matchups[64] (team schedule pages),2026-09-14,reconciled
+2019,11,regular,,m12,🏆😎🏆,,74.7,,m10,The Commish,,88.6,,m10,page,0,pagescrape:seasons[7].matchups[65] (team schedule pages),2026-09-14,reconciled
+2019,12,regular,,m03,ARMAND HAMMER,,95.75,,m10,The Commish,,81.1,,m03,page,0,pagescrape:seasons[7].matchups[66] (team schedule pages),2026-09-14,reconciled
+2019,12,regular,,m01,HIDE N ZEKE,,135.5,,m06,CRAIG JENNINGS,,158.3,,m06,page,0,pagescrape:seasons[7].matchups[67] (team schedule pages),2026-09-14,reconciled
+2019,12,regular,,m08,House Slaughter,,84.6,,m02,Rollin Wit Ma'Homies,,107.05,,m02,page,0,pagescrape:seasons[7].matchups[68] (team schedule pages),2026-09-14,reconciled
+2019,12,regular,,m09,Randy Savage,,65.6,,m04,Goon Squad,,84.65,,m04,page,0,pagescrape:seasons[7].matchups[69] (team schedule pages),2026-09-14,reconciled
+2019,12,regular,,m07,Thank you- Next,,109.35,,m11,The Adams Family,,158.15,,m11,page,0,pagescrape:seasons[7].matchups[70] (team schedule pages),2026-09-14,reconciled
+2019,12,regular,,m12,🏆😎🏆,,114.15,,m05,Kuppin Season,,71.75,,m12,page,0,pagescrape:seasons[7].matchups[71] (team schedule pages),2026-09-14,reconciled
+2019,13,regular,,m06,CRAIG JENNINGS,,140.75,,m10,The Commish,,113.7,,m06,page,0,pagescrape:seasons[7].matchups[72] (team schedule pages),2026-09-14,reconciled
+2019,13,regular,,m01,HIDE N ZEKE,,110.65,,m11,The Adams Family,,102.15,,m01,page,0,pagescrape:seasons[7].matchups[73] (team schedule pages),2026-09-14,reconciled
+2019,13,regular,,m08,House Slaughter,,96.35,,m05,Kuppin Season,,141.0,,m05,page,0,pagescrape:seasons[7].matchups[74] (team schedule pages),2026-09-14,reconciled
+2019,13,regular,,m09,Randy Savage,,113.75,,m02,Rollin Wit Ma'Homies,,103.65,,m09,page,0,pagescrape:seasons[7].matchups[75] (team schedule pages),2026-09-14,reconciled
+2019,13,regular,,m07,Thank you- Next,,149.8,,m04,Goon Squad,,100.4,,m07,page,0,pagescrape:seasons[7].matchups[76] (team schedule pages),2026-09-14,reconciled
+2019,13,regular,,m12,🏆😎🏆,,60.3,,m03,ARMAND HAMMER,,75.45,,m03,page,0,pagescrape:seasons[7].matchups[77] (team schedule pages),2026-09-14,reconciled
+2019,14,playoff,Quarterfinal,m03,ARMAND HAMMER,4,152.9,,m05,Kuppin Season,5,107.9,,m03,page,0,pagescrape:seasons[7].bracket[0],2026-09-14,unverified
+2019,14,playoff,Quarterfinal,m01,HIDE N ZEKE,3,108.65,,m02,Rollin Wit Ma'Homies,6,69.45,,m01,page,0,pagescrape:seasons[7].bracket[1],2026-09-14,unverified
+2019,15,playoff,Semifinal,m06,CRAIG JENNINGS,1,131.45,,m03,ARMAND HAMMER,4,154.75,,m03,page,0,pagescrape:seasons[7].bracket[2],2026-09-14,unverified
+2019,15,playoff,Semifinal,m01,HIDE N ZEKE,3,157.45,,m07,Thank you- Next,2,122.75,,m01,page,0,pagescrape:seasons[7].bracket[3],2026-09-14,unverified
+2019,15,placement,5th Place Game,m05,Kuppin Season,5,143.05,,m02,Rollin Wit Ma'Homies,6,85.35,,m05,page,0,pagescrape:seasons[7].bracket[4],2026-09-14,unverified
+2019,16,playoff,Final,m03,ARMAND HAMMER,4,104.45,,m01,HIDE N ZEKE,3,134.25,,m01,page,0,pagescrape:seasons[7].bracket[5],2026-09-14,unverified
+2019,16,placement,3rd Place Game,m06,CRAIG JENNINGS,1,123.95,,m07,Thank you- Next,2,81.35,,m06,page,0,pagescrape:seasons[7].bracket[6],2026-09-14,unverified
+2020,1,regular,,m03,ARMAND HAMMER,,109.5,,m10,The Commish,,94.2,,m03,page,0,pagescrape:seasons[8].matchups[0] (team schedule pages),2026-09-14,reconciled
+2020,1,regular,,m01,BYE WEEK,,86.95,,m06,CRAIG JENNINGS,,170.9,,m06,page,0,pagescrape:seasons[8].matchups[1] (team schedule pages),2026-09-14,reconciled
+2020,1,regular,,m08,House Slaughter,,115.4,,m02,My Ball Zach Ertz,,99.05,,m08,page,0,pagescrape:seasons[8].matchups[2] (team schedule pages),2026-09-14,reconciled
+2020,1,regular,,m09,Randy Savage,,152.25,,m04,Goon Squad,,93.35,,m09,page,0,pagescrape:seasons[8].matchups[3] (team schedule pages),2026-09-14,reconciled
+2020,1,regular,,m12,🏆😎🏆,,117.75,,m05,Kyler the Creator,,129.9,,m05,page,0,pagescrape:seasons[8].matchups[4] (team schedule pages),2026-09-14,reconciled
+2020,1,regular,,m07,🦁👑🏆,,126.2,,m11,The Chatih Team,,116.95,,m07,page,0,pagescrape:seasons[8].matchups[5] (team schedule pages),2026-09-14,reconciled
+2020,2,regular,,m01,BYE WEEK,,100.1,,m11,The Chatih Team,,108.0,,m11,page,0,pagescrape:seasons[8].matchups[6] (team schedule pages),2026-09-14,reconciled
+2020,2,regular,,m06,CRAIG JENNINGS,,110.85,,m10,The Commish,,101.4,,m06,page,0,pagescrape:seasons[8].matchups[7] (team schedule pages),2026-09-14,reconciled
+2020,2,regular,,m08,House Slaughter,,134.45,,m05,Kyler the Creator,,137.85,,m05,page,0,pagescrape:seasons[8].matchups[8] (team schedule pages),2026-09-14,reconciled
+2020,2,regular,,m09,Randy Savage,,136.65,,m02,My Ball Zach Ertz,,209.2,,m02,page,0,pagescrape:seasons[8].matchups[9] (team schedule pages),2026-09-14,reconciled
+2020,2,regular,,m12,🏆😎🏆,,105.45,,m03,ARMAND HAMMER,,107.9,,m03,page,0,pagescrape:seasons[8].matchups[10] (team schedule pages),2026-09-14,reconciled
+2020,2,regular,,m07,🦁👑🏆,,156.0,,m04,Goon Squad,,134.5,,m07,page,0,pagescrape:seasons[8].matchups[11] (team schedule pages),2026-09-14,reconciled
+2020,3,regular,,m01,BYE WEEK,,75.2,,m04,Goon Squad,,157.5,,m04,page,0,pagescrape:seasons[8].matchups[12] (team schedule pages),2026-09-14,reconciled
+2020,3,regular,,m06,CRAIG JENNINGS,,108.8,,m03,ARMAND HAMMER,,131.6,,m03,page,0,pagescrape:seasons[8].matchups[13] (team schedule pages),2026-09-14,reconciled
+2020,3,regular,,m08,House Slaughter,,109.05,,m12,🏆😎🏆,,112.4,,m12,page,0,pagescrape:seasons[8].matchups[14] (team schedule pages),2026-09-14,reconciled
+2020,3,regular,,m09,Randy Savage,,124.2,,m05,Kyler the Creator,,91.75,,m09,page,0,pagescrape:seasons[8].matchups[15] (team schedule pages),2026-09-14,reconciled
+2020,3,regular,,m11,The Chatih Team,,131.4,,m10,The Commish,,158.75,,m10,page,0,pagescrape:seasons[8].matchups[16] (team schedule pages),2026-09-14,reconciled
+2020,3,regular,,m07,🦁👑🏆,,120.95,,m02,My Ball Zach Ertz,,163.6,,m02,page,0,pagescrape:seasons[8].matchups[17] (team schedule pages),2026-09-14,reconciled
+2020,4,regular,,m01,BYE WEEK,,122.7,,m02,My Ball Zach Ertz,,174.05,,m02,page,0,pagescrape:seasons[8].matchups[18] (team schedule pages),2026-09-14,reconciled
+2020,4,regular,,m04,Goon Squad,,99.75,,m10,The Commish,,112.7,,m10,page,0,pagescrape:seasons[8].matchups[19] (team schedule pages),2026-09-14,reconciled
+2020,4,regular,,m09,Randy Savage,,114.0,,m08,House Slaughter,,112.85,,m09,page,0,pagescrape:seasons[8].matchups[20] (team schedule pages),2026-09-14,reconciled
+2020,4,regular,,m11,The Chatih Team,,129.8,,m03,ARMAND HAMMER,,104.25,,m11,page,0,pagescrape:seasons[8].matchups[21] (team schedule pages),2026-09-14,reconciled
+2020,4,regular,,m12,🏆😎🏆,,85.45,,m06,CRAIG JENNINGS,,168.0,,m06,page,0,pagescrape:seasons[8].matchups[22] (team schedule pages),2026-09-14,reconciled
+2020,4,regular,,m07,🦁👑🏆,,106.8,,m05,Kyler the Creator,,143.65,,m05,page,0,pagescrape:seasons[8].matchups[23] (team schedule pages),2026-09-14,reconciled
+2020,5,regular,,m01,BYE WEEK,,111.75,,m05,Kyler the Creator,,136.0,,m05,page,0,pagescrape:seasons[8].matchups[24] (team schedule pages),2026-09-14,reconciled
+2020,5,regular,,m04,Goon Squad,,135.1,,m03,ARMAND HAMMER,,106.8,,m04,page,0,pagescrape:seasons[8].matchups[25] (team schedule pages),2026-09-14,reconciled
+2020,5,regular,,m08,House Slaughter,,102.4,,m07,🦁👑🏆,,149.95,,m07,page,0,pagescrape:seasons[8].matchups[26] (team schedule pages),2026-09-14,reconciled
+2020,5,regular,,m02,My Ball Zach Ertz,,95.65,,m10,The Commish,,113.45,,m10,page,0,pagescrape:seasons[8].matchups[27] (team schedule pages),2026-09-14,reconciled
+2020,5,regular,,m09,Randy Savage,,139.2,,m12,🏆😎🏆,,108.65,,m09,page,0,pagescrape:seasons[8].matchups[28] (team schedule pages),2026-09-14,reconciled
+2020,5,regular,,m11,The Chatih Team,,110.3,,m06,CRAIG JENNINGS,,128.1,,m06,page,0,pagescrape:seasons[8].matchups[29] (team schedule pages),2026-09-14,reconciled
+2020,6,regular,,m04,Goon Squad,,81.65,,m06,CRAIG JENNINGS,,94.75,,m06,page,0,pagescrape:seasons[8].matchups[30] (team schedule pages),2026-09-14,reconciled
+2020,6,regular,,m08,House Slaughter,,116.85,,m01,BYE WEEK,,177.95,,m01,page,0,pagescrape:seasons[8].matchups[31] (team schedule pages),2026-09-14,reconciled
+2020,6,regular,,m05,Kyler the Creator,,143.1,,m10,The Commish,,76.25,,m05,page,0,pagescrape:seasons[8].matchups[32] (team schedule pages),2026-09-14,reconciled
+2020,6,regular,,m02,My Ball Zach Ertz,,79.85,,m03,ARMAND HAMMER,,90.6,,m03,page,0,pagescrape:seasons[8].matchups[33] (team schedule pages),2026-09-14,reconciled
+2020,6,regular,,m09,Randy Savage,,129.7,,m07,🦁👑🏆,,86.35,,m09,page,0,pagescrape:seasons[8].matchups[34] (team schedule pages),2026-09-14,reconciled
+2020,6,regular,,m12,🏆😎🏆,,128.7,,m11,The Chatih Team,,128.4,,m12,page,0,pagescrape:seasons[8].matchups[35] (team schedule pages),2026-09-14,reconciled
+2020,7,regular,,m04,Goon Squad,,111.05,,m11,The Chatih Team,,158.75,,m11,page,0,pagescrape:seasons[8].matchups[36] (team schedule pages),2026-09-14,reconciled
+2020,7,regular,,m08,House Slaughter,,126.0,,m10,The Commish,,178.75,,m10,page,0,pagescrape:seasons[8].matchups[37] (team schedule pages),2026-09-14,reconciled
+2020,7,regular,,m05,Kyler the Creator,,134.55,,m03,ARMAND HAMMER,,116.85,,m05,page,0,pagescrape:seasons[8].matchups[38] (team schedule pages),2026-09-14,reconciled
+2020,7,regular,,m02,My Ball Zach Ertz,,106.95,,m06,CRAIG JENNINGS,,104.75,,m02,page,0,pagescrape:seasons[8].matchups[39] (team schedule pages),2026-09-14,reconciled
+2020,7,regular,,m09,Randy Savage,,113.2,,m01,BYE WEEK,,130.4,,m01,page,0,pagescrape:seasons[8].matchups[40] (team schedule pages),2026-09-14,reconciled
+2020,7,regular,,m07,🦁👑🏆,,114.9,,m12,🏆😎🏆,,88.85,,m07,page,0,pagescrape:seasons[8].matchups[41] (team schedule pages),2026-09-14,reconciled
+2020,8,regular,,m08,House Slaughter,,112.9,,m03,ARMAND HAMMER,,140.65,,m03,page,0,pagescrape:seasons[8].matchups[42] (team schedule pages),2026-09-14,reconciled
+2020,8,regular,,m05,Kyler the Creator,,73.7,,m06,CRAIG JENNINGS,,102.0,,m06,page,0,pagescrape:seasons[8].matchups[43] (team schedule pages),2026-09-14,reconciled
+2020,8,regular,,m09,Randy Savage,,109.2,,m10,The Commish,,113.8,,m10,page,0,pagescrape:seasons[8].matchups[44] (team schedule pages),2026-09-14,reconciled
+2020,8,regular,,m11,The Chatih Team,,100.1,,m02,My Ball Zach Ertz,,110.2,,m02,page,0,pagescrape:seasons[8].matchups[45] (team schedule pages),2026-09-14,reconciled
+2020,8,regular,,m12,🏆😎🏆,,89.2,,m04,Goon Squad,,139.7,,m04,page,0,pagescrape:seasons[8].matchups[46] (team schedule pages),2026-09-14,reconciled
+2020,8,regular,,m07,🦁👑🏆,,88.25,,m01,BYE WEEK,,89.25,,m01,page,0,pagescrape:seasons[8].matchups[47] (team schedule pages),2026-09-14,reconciled
+2020,9,regular,,m01,BYE WEEK,,102.45,,m12,🏆😎🏆,,106.65,,m12,page,0,pagescrape:seasons[8].matchups[48] (team schedule pages),2026-09-14,reconciled
+2020,9,regular,,m04,Goon Squad,,146.3,,m02,My Ball Zach Ertz,,99.05,,m04,page,0,pagescrape:seasons[8].matchups[49] (team schedule pages),2026-09-14,reconciled
+2020,9,regular,,m08,House Slaughter,,125.35,,m06,CRAIG JENNINGS,,139.6,,m06,page,0,pagescrape:seasons[8].matchups[50] (team schedule pages),2026-09-14,reconciled
+2020,9,regular,,m09,Randy Savage,,113.7,,m03,ARMAND HAMMER,,110.35,,m09,page,0,pagescrape:seasons[8].matchups[51] (team schedule pages),2026-09-14,reconciled
+2020,9,regular,,m11,The Chatih Team,,70.45,,m05,Kyler the Creator,,123.85,,m05,page,0,pagescrape:seasons[8].matchups[52] (team schedule pages),2026-09-14,reconciled
+2020,9,regular,,m07,🦁👑🏆,,115.65,,m10,The Commish,,99.85,,m07,page,0,pagescrape:seasons[8].matchups[53] (team schedule pages),2026-09-14,reconciled
+2020,10,regular,,m01,BYE WEEK,,115.35,,m10,The Commish,,85.25,,m01,page,0,pagescrape:seasons[8].matchups[54] (team schedule pages),2026-09-14,reconciled
+2020,10,regular,,m04,Goon Squad,,74.9,,m05,Kyler the Creator,,79.05,,m05,page,0,pagescrape:seasons[8].matchups[55] (team schedule pages),2026-09-14,reconciled
+2020,10,regular,,m08,House Slaughter,,71.9,,m11,The Chatih Team,,136.35,,m11,page,0,pagescrape:seasons[8].matchups[56] (team schedule pages),2026-09-14,reconciled
+2020,10,regular,,m09,Randy Savage,,113.45,,m06,CRAIG JENNINGS,,93.95,,m09,page,0,pagescrape:seasons[8].matchups[57] (team schedule pages),2026-09-14,reconciled
+2020,10,regular,,m12,🏆😎🏆,,100.95,,m02,My Ball Zach Ertz,,128.5,,m02,page,0,pagescrape:seasons[8].matchups[58] (team schedule pages),2026-09-14,reconciled
+2020,10,regular,,m07,🦁👑🏆,,128.7,,m03,ARMAND HAMMER,,69.35,,m07,page,0,pagescrape:seasons[8].matchups[59] (team schedule pages),2026-09-14,reconciled
+2020,11,regular,,m01,BYE WEEK,,135.1,,m03,ARMAND HAMMER,,130.45,,m01,page,0,pagescrape:seasons[8].matchups[60] (team schedule pages),2026-09-14,reconciled
+2020,11,regular,,m08,House Slaughter,,111.8,,m04,Goon Squad,,118.2,,m04,page,0,pagescrape:seasons[8].matchups[61] (team schedule pages),2026-09-14,reconciled
+2020,11,regular,,m02,My Ball Zach Ertz,,84.65,,m05,Kyler the Creator,,81.0,,m02,page,0,pagescrape:seasons[8].matchups[62] (team schedule pages),2026-09-14,reconciled
+2020,11,regular,,m09,Randy Savage,,144.1,,m11,The Chatih Team,,111.2,,m09,page,0,pagescrape:seasons[8].matchups[63] (team schedule pages),2026-09-14,reconciled
+2020,11,regular,,m12,🏆😎🏆,,93.35,,m10,The Commish,,114.45,,m10,page,0,pagescrape:seasons[8].matchups[64] (team schedule pages),2026-09-14,reconciled
+2020,11,regular,,m07,🦁👑🏆,,139.6,,m06,CRAIG JENNINGS,,105.75,,m07,page,0,pagescrape:seasons[8].matchups[65] (team schedule pages),2026-09-14,reconciled
+2020,12,regular,,m03,ARMAND HAMMER,,160.25,,m10,The Commish,,142.3,,m03,page,0,pagescrape:seasons[8].matchups[66] (team schedule pages),2026-09-14,reconciled
+2020,12,regular,,m01,BYE WEEK,,171.6,,m06,CRAIG JENNINGS,,119.95,,m01,page,0,pagescrape:seasons[8].matchups[67] (team schedule pages),2026-09-14,reconciled
+2020,12,regular,,m08,House Slaughter,,91.75,,m02,My Ball Zach Ertz,,105.55,,m02,page,0,pagescrape:seasons[8].matchups[68] (team schedule pages),2026-09-14,reconciled
+2020,12,regular,,m09,Randy Savage,,77.0,,m04,Goon Squad,,126.0,,m04,page,0,pagescrape:seasons[8].matchups[69] (team schedule pages),2026-09-14,reconciled
+2020,12,regular,,m12,🏆😎🏆,,90.4,,m05,Kyler the Creator,,100.3,,m05,page,0,pagescrape:seasons[8].matchups[70] (team schedule pages),2026-09-14,reconciled
+2020,12,regular,,m07,🦁👑🏆,,64.2,,m11,The Chatih Team,,144.65,,m11,page,0,pagescrape:seasons[8].matchups[71] (team schedule pages),2026-09-14,reconciled
+2020,13,regular,,m01,BYE WEEK,,113.45,,m11,The Chatih Team,,122.0,,m11,page,0,pagescrape:seasons[8].matchups[72] (team schedule pages),2026-09-14,reconciled
+2020,13,regular,,m06,CRAIG JENNINGS,,116.25,,m10,The Commish,,115.35,,m06,page,0,pagescrape:seasons[8].matchups[73] (team schedule pages),2026-09-14,reconciled
+2020,13,regular,,m08,House Slaughter,,162.1,,m05,Kyler the Creator,,121.05,,m08,page,0,pagescrape:seasons[8].matchups[74] (team schedule pages),2026-09-14,reconciled
+2020,13,regular,,m09,Randy Savage,,82.8,,m02,My Ball Zach Ertz,,117.6,,m02,page,0,pagescrape:seasons[8].matchups[75] (team schedule pages),2026-09-14,reconciled
+2020,13,regular,,m12,🏆😎🏆,,104.25,,m03,ARMAND HAMMER,,118.7,,m03,page,0,pagescrape:seasons[8].matchups[76] (team schedule pages),2026-09-14,reconciled
+2020,13,regular,,m07,🦁👑🏆,,106.95,,m04,Goon Squad,,103.25,,m07,page,0,pagescrape:seasons[8].matchups[77] (team schedule pages),2026-09-14,reconciled
+2020,14,playoff,Quarterfinal,m09,Randy Savage,4,107.5,,m07,🦁👑🏆,5,132.45,,m07,page,0,pagescrape:seasons[8].bracket[0],2026-09-14,unverified
+2020,14,playoff,Quarterfinal,m06,CRAIG JENNINGS,3,117.4,,m03,ARMAND HAMMER,6,112.4,,m06,page,0,pagescrape:seasons[8].bracket[1],2026-09-14,unverified
+2020,15,playoff,Semifinal,m02,My Ball Zach Ertz,1,114.25,,m07,🦁👑🏆,5,139.15,,m07,page,0,pagescrape:seasons[8].bracket[2],2026-09-14,unverified
+2020,15,playoff,Semifinal,m06,CRAIG JENNINGS,3,96.4,,m05,Kyler the Creator,2,163.45,,m05,page,0,pagescrape:seasons[8].bracket[3],2026-09-14,unverified
+2020,15,placement,5th Place Game,m09,Randy Savage,4,112.15,,m03,ARMAND HAMMER,6,132.4,,m03,page,0,pagescrape:seasons[8].bracket[4],2026-09-14,unverified
+2020,16,playoff,Final,m07,🦁👑🏆,5,135.95,,m05,Kyler the Creator,2,111.95,,m07,page,0,pagescrape:seasons[8].bracket[5],2026-09-14,unverified
+2020,16,placement,3rd Place Game,m02,My Ball Zach Ertz,1,167.05,,m06,CRAIG JENNINGS,3,106.1,,m02,page,0,pagescrape:seasons[8].bracket[6],2026-09-14,unverified
+2021,1,regular,,m03,ARMAND HAMMER,,130.95,,m10,The Commish 🏆,,112.55,,m03,page,0,pagescrape:seasons[9].matchups[0] (team schedule pages),2026-09-14,reconciled
+2021,1,regular,,m02,Hot Chubb Time Machine,,106.15,,m08,House Slaughter,,103.2,,m02,page,0,pagescrape:seasons[9].matchups[1] (team schedule pages),2026-09-14,reconciled
+2021,1,regular,,m09,Randy Savage,,127.55,,m04,Goon Squad,,107.05,,m09,page,0,pagescrape:seasons[9].matchups[2] (team schedule pages),2026-09-14,reconciled
+2021,1,regular,,m11,The Chatih Team 🏆,,149.55,,m06,CRAIG JENNINGS,,130.0,,m11,page,0,pagescrape:seasons[9].matchups[3] (team schedule pages),2026-09-14,reconciled
+2021,1,regular,,m12,🏆😎🏆,,94.5,,m01,PFIZER GANG,,110.05,,m01,page,0,pagescrape:seasons[9].matchups[4] (team schedule pages),2026-09-14,reconciled
+2021,1,regular,,m07,🦁👑🏆,,93.7,,m05,OMICKRON,,156.4,,m05,page,0,pagescrape:seasons[9].matchups[5] (team schedule pages),2026-09-14,reconciled
+2021,2,regular,,m02,Hot Chubb Time Machine,,93.1,,m05,OMICKRON,,154.15,,m05,page,0,pagescrape:seasons[9].matchups[6] (team schedule pages),2026-09-14,reconciled
+2021,2,regular,,m01,PFIZER GANG,,113.55,,m10,The Commish 🏆,,123.45,,m10,page,0,pagescrape:seasons[9].matchups[7] (team schedule pages),2026-09-14,reconciled
+2021,2,regular,,m09,Randy Savage,,120.05,,m08,House Slaughter,,141.25,,m08,page,0,pagescrape:seasons[9].matchups[8] (team schedule pages),2026-09-14,reconciled
+2021,2,regular,,m11,The Chatih Team 🏆,,74.9,,m04,Goon Squad,,99.5,,m04,page,0,pagescrape:seasons[9].matchups[9] (team schedule pages),2026-09-14,reconciled
+2021,2,regular,,m12,🏆😎🏆,,132.35,,m06,CRAIG JENNINGS,,139.25,,m06,page,0,pagescrape:seasons[9].matchups[10] (team schedule pages),2026-09-14,reconciled
+2021,2,regular,,m07,🦁👑🏆,,95.95,,m03,ARMAND HAMMER,,135.85,,m03,page,0,pagescrape:seasons[9].matchups[11] (team schedule pages),2026-09-14,reconciled
+2021,3,regular,,m06,CRAIG JENNINGS,,109.9,,m10,The Commish 🏆,,111.65,,m10,page,0,pagescrape:seasons[9].matchups[12] (team schedule pages),2026-09-14,reconciled
+2021,3,regular,,m02,Hot Chubb Time Machine,,104.7,,m07,🦁👑🏆,,114.75,,m07,page,0,pagescrape:seasons[9].matchups[13] (team schedule pages),2026-09-14,reconciled
+2021,3,regular,,m01,PFIZER GANG,,91.0,,m03,ARMAND HAMMER,,127.9,,m03,page,0,pagescrape:seasons[9].matchups[14] (team schedule pages),2026-09-14,reconciled
+2021,3,regular,,m09,Randy Savage,,94.9,,m05,OMICKRON,,120.65,,m05,page,0,pagescrape:seasons[9].matchups[15] (team schedule pages),2026-09-14,reconciled
+2021,3,regular,,m11,The Chatih Team 🏆,,130.15,,m08,House Slaughter,,128.65,,m11,page,0,pagescrape:seasons[9].matchups[16] (team schedule pages),2026-09-14,reconciled
+2021,3,regular,,m12,🏆😎🏆,,98.55,,m04,Goon Squad,,117.5,,m04,page,0,pagescrape:seasons[9].matchups[17] (team schedule pages),2026-09-14,reconciled
+2021,4,regular,,m06,CRAIG JENNINGS,,105.7,,m03,ARMAND HAMMER,,147.95,,m03,page,0,pagescrape:seasons[9].matchups[18] (team schedule pages),2026-09-14,reconciled
+2021,4,regular,,m04,Goon Squad,,98.7,,m10,The Commish 🏆,,112.4,,m10,page,0,pagescrape:seasons[9].matchups[19] (team schedule pages),2026-09-14,reconciled
+2021,4,regular,,m09,Randy Savage,,118.65,,m02,Hot Chubb Time Machine,,101.35,,m09,page,0,pagescrape:seasons[9].matchups[20] (team schedule pages),2026-09-14,reconciled
+2021,4,regular,,m11,The Chatih Team 🏆,,135.45,,m05,OMICKRON,,172.6,,m05,page,0,pagescrape:seasons[9].matchups[21] (team schedule pages),2026-09-14,reconciled
+2021,4,regular,,m12,🏆😎🏆,,121.25,,m08,House Slaughter,,85.4,,m12,page,0,pagescrape:seasons[9].matchups[22] (team schedule pages),2026-09-14,reconciled
+2021,4,regular,,m07,🦁👑🏆,,113.15,,m01,PFIZER GANG,,92.2,,m07,page,0,pagescrape:seasons[9].matchups[23] (team schedule pages),2026-09-14,reconciled
+2021,5,regular,,m06,CRAIG JENNINGS,,84.5,,m01,PFIZER GANG,,186.95,,m01,page,0,pagescrape:seasons[9].matchups[24] (team schedule pages),2026-09-14,reconciled
+2021,5,regular,,m04,Goon Squad,,128.8,,m03,ARMAND HAMMER,,163.85,,m03,page,0,pagescrape:seasons[9].matchups[25] (team schedule pages),2026-09-14,reconciled
+2021,5,regular,,m02,Hot Chubb Time Machine,,178.5,,m11,The Chatih Team 🏆,,128.7,,m02,page,0,pagescrape:seasons[9].matchups[26] (team schedule pages),2026-09-14,reconciled
+2021,5,regular,,m08,House Slaughter,,113.9,,m10,The Commish 🏆,,96.95,,m08,page,0,pagescrape:seasons[9].matchups[27] (team schedule pages),2026-09-14,reconciled
+2021,5,regular,,m09,Randy Savage,,105.65,,m07,🦁👑🏆,,132.55,,m07,page,0,pagescrape:seasons[9].matchups[28] (team schedule pages),2026-09-14,reconciled
+2021,5,regular,,m12,🏆😎🏆,,94.55,,m05,OMICKRON,,124.7,,m05,page,0,pagescrape:seasons[9].matchups[29] (team schedule pages),2026-09-14,reconciled
+2021,6,regular,,m04,Goon Squad,,137.9,,m01,PFIZER GANG,,120.3,,m04,page,0,pagescrape:seasons[9].matchups[30] (team schedule pages),2026-09-14,reconciled
+2021,6,regular,,m02,Hot Chubb Time Machine,,105.8,,m12,🏆😎🏆,,132.8,,m12,page,0,pagescrape:seasons[9].matchups[31] (team schedule pages),2026-09-14,reconciled
+2021,6,regular,,m08,House Slaughter,,111.1,,m03,ARMAND HAMMER,,121.6,,m03,page,0,pagescrape:seasons[9].matchups[32] (team schedule pages),2026-09-14,reconciled
+2021,6,regular,,m05,OMICKRON,,160.05,,m10,The Commish 🏆,,142.45,,m05,page,0,pagescrape:seasons[9].matchups[33] (team schedule pages),2026-09-14,reconciled
+2021,6,regular,,m09,Randy Savage,,84.4,,m11,The Chatih Team 🏆,,128.7,,m11,page,0,pagescrape:seasons[9].matchups[34] (team schedule pages),2026-09-14,reconciled
+2021,6,regular,,m07,🦁👑🏆,,90.55,,m06,CRAIG JENNINGS,,125.8,,m06,page,0,pagescrape:seasons[9].matchups[35] (team schedule pages),2026-09-14,reconciled
+2021,7,regular,,m04,Goon Squad,,141.0,,m06,CRAIG JENNINGS,,100.7,,m04,page,0,pagescrape:seasons[9].matchups[36] (team schedule pages),2026-09-14,reconciled
+2021,7,regular,,m02,Hot Chubb Time Machine,,102.95,,m10,The Commish 🏆,,121.0,,m10,page,0,pagescrape:seasons[9].matchups[37] (team schedule pages),2026-09-14,reconciled
+2021,7,regular,,m08,House Slaughter,,117.6,,m01,PFIZER GANG,,163.05,,m01,page,0,pagescrape:seasons[9].matchups[38] (team schedule pages),2026-09-14,reconciled
+2021,7,regular,,m05,OMICKRON,,93.6,,m03,ARMAND HAMMER,,94.8,,m03,page,0,pagescrape:seasons[9].matchups[39] (team schedule pages),2026-09-14,reconciled
+2021,7,regular,,m09,Randy Savage,,58.55,,m12,🏆😎🏆,,115.05,,m12,page,0,pagescrape:seasons[9].matchups[40] (team schedule pages),2026-09-14,reconciled
+2021,7,regular,,m11,The Chatih Team 🏆,,137.35,,m07,🦁👑🏆,,129.7,,m11,page,0,pagescrape:seasons[9].matchups[41] (team schedule pages),2026-09-14,reconciled
+2021,8,regular,,m06,CRAIG JENNINGS,,76.3,,m08,House Slaughter,,120.35,,m08,page,0,pagescrape:seasons[9].matchups[42] (team schedule pages),2026-09-14,reconciled
+2021,8,regular,,m02,Hot Chubb Time Machine,,104.2,,m03,ARMAND HAMMER,,93.5,,m02,page,0,pagescrape:seasons[9].matchups[43] (team schedule pages),2026-09-14,reconciled
+2021,8,regular,,m05,OMICKRON,,92.25,,m01,PFIZER GANG,,103.15,,m01,page,0,pagescrape:seasons[9].matchups[44] (team schedule pages),2026-09-14,reconciled
+2021,8,regular,,m09,Randy Savage,,88.95,,m10,The Commish 🏆,,103.25,,m10,page,0,pagescrape:seasons[9].matchups[45] (team schedule pages),2026-09-14,reconciled
+2021,8,regular,,m11,The Chatih Team 🏆,,139.1,,m12,🏆😎🏆,,77.05,,m11,page,0,pagescrape:seasons[9].matchups[46] (team schedule pages),2026-09-14,reconciled
+2021,8,regular,,m07,🦁👑🏆,,119.8,,m04,Goon Squad,,93.15,,m07,page,0,pagescrape:seasons[9].matchups[47] (team schedule pages),2026-09-14,reconciled
+2021,9,regular,,m06,CRAIG JENNINGS,,90.5,,m05,OMICKRON,,81.2,,m06,page,0,pagescrape:seasons[9].matchups[48] (team schedule pages),2026-09-14,reconciled
+2021,9,regular,,m04,Goon Squad,,99.55,,m08,House Slaughter,,77.85,,m04,page,0,pagescrape:seasons[9].matchups[49] (team schedule pages),2026-09-14,reconciled
+2021,9,regular,,m02,Hot Chubb Time Machine,,89.85,,m01,PFIZER GANG,,157.6,,m01,page,0,pagescrape:seasons[9].matchups[50] (team schedule pages),2026-09-14,reconciled
+2021,9,regular,,m09,Randy Savage,,100.05,,m03,ARMAND HAMMER,,112.55,,m03,page,0,pagescrape:seasons[9].matchups[51] (team schedule pages),2026-09-14,reconciled
+2021,9,regular,,m11,The Chatih Team 🏆,,97.35,,m10,The Commish 🏆,,103.6,,m10,page,0,pagescrape:seasons[9].matchups[52] (team schedule pages),2026-09-14,reconciled
+2021,9,regular,,m12,🏆😎🏆,,103.4,,m07,🦁👑🏆,,72.05,,m12,page,0,pagescrape:seasons[9].matchups[53] (team schedule pages),2026-09-14,reconciled
+2021,10,regular,,m04,Goon Squad,,63.15,,m05,OMICKRON,,134.35,,m05,page,0,pagescrape:seasons[9].matchups[54] (team schedule pages),2026-09-14,reconciled
+2021,10,regular,,m02,Hot Chubb Time Machine,,109.45,,m06,CRAIG JENNINGS,,116.15,,m06,page,0,pagescrape:seasons[9].matchups[55] (team schedule pages),2026-09-14,reconciled
+2021,10,regular,,m09,Randy Savage,,102.2,,m01,PFIZER GANG,,77.55,,m09,page,0,pagescrape:seasons[9].matchups[56] (team schedule pages),2026-09-14,reconciled
+2021,10,regular,,m11,The Chatih Team 🏆,,88.95,,m03,ARMAND HAMMER,,133.0,,m03,page,0,pagescrape:seasons[9].matchups[57] (team schedule pages),2026-09-14,reconciled
+2021,10,regular,,m12,🏆😎🏆,,107.85,,m10,The Commish 🏆,,108.4,,m10,page,0,pagescrape:seasons[9].matchups[58] (team schedule pages),2026-09-14,reconciled
+2021,10,regular,,m07,🦁👑🏆,,113.3,,m08,House Slaughter,,91.55,,m07,page,0,pagescrape:seasons[9].matchups[59] (team schedule pages),2026-09-14,reconciled
+2021,11,regular,,m02,Hot Chubb Time Machine,,95.6,,m04,Goon Squad,,121.5,,m04,page,0,pagescrape:seasons[9].matchups[60] (team schedule pages),2026-09-14,reconciled
+2021,11,regular,,m08,House Slaughter,,112.85,,m05,OMICKRON,,68.75,,m08,page,0,pagescrape:seasons[9].matchups[61] (team schedule pages),2026-09-14,reconciled
+2021,11,regular,,m09,Randy Savage,,125.1,,m06,CRAIG JENNINGS,,149.3,,m06,page,0,pagescrape:seasons[9].matchups[62] (team schedule pages),2026-09-14,reconciled
+2021,11,regular,,m11,The Chatih Team 🏆,,89.15,,m01,PFIZER GANG,,154.05,,m01,page,0,pagescrape:seasons[9].matchups[63] (team schedule pages),2026-09-14,reconciled
+2021,11,regular,,m12,🏆😎🏆,,134.9,,m03,ARMAND HAMMER,,90.4,,m12,page,0,pagescrape:seasons[9].matchups[64] (team schedule pages),2026-09-14,reconciled
+2021,11,regular,,m07,🦁👑🏆,,139.3,,m10,The Commish 🏆,,75.3,,m07,page,0,pagescrape:seasons[9].matchups[65] (team schedule pages),2026-09-14,reconciled
+2021,12,regular,,m03,ARMAND HAMMER,,74.95,,m10,The Commish 🏆,,99.85,,m10,page,0,pagescrape:seasons[9].matchups[66] (team schedule pages),2026-09-14,reconciled
+2021,12,regular,,m02,Hot Chubb Time Machine,,124.1,,m08,House Slaughter,,115.2,,m02,page,0,pagescrape:seasons[9].matchups[67] (team schedule pages),2026-09-14,reconciled
+2021,12,regular,,m09,Randy Savage,,126.05,,m04,Goon Squad,,131.1,,m04,page,0,pagescrape:seasons[9].matchups[68] (team schedule pages),2026-09-14,reconciled
+2021,12,regular,,m11,The Chatih Team 🏆,,130.4,,m06,CRAIG JENNINGS,,77.15,,m11,page,0,pagescrape:seasons[9].matchups[69] (team schedule pages),2026-09-14,reconciled
+2021,12,regular,,m12,🏆😎🏆,,123.3,,m01,PFIZER GANG,,105.1,,m12,page,0,pagescrape:seasons[9].matchups[70] (team schedule pages),2026-09-14,reconciled
+2021,12,regular,,m07,🦁👑🏆,,92.2,,m05,OMICKRON,,111.95,,m05,page,0,pagescrape:seasons[9].matchups[71] (team schedule pages),2026-09-14,reconciled
+2021,13,regular,,m02,Hot Chubb Time Machine,,123.9,,m05,OMICKRON,,97.35,,m02,page,0,pagescrape:seasons[9].matchups[72] (team schedule pages),2026-09-14,reconciled
+2021,13,regular,,m01,PFIZER GANG,,127.85,,m10,The Commish 🏆,,83.9,,m01,page,0,pagescrape:seasons[9].matchups[73] (team schedule pages),2026-09-14,reconciled
+2021,13,regular,,m09,Randy Savage,,81.5,,m08,House Slaughter,,139.7,,m08,page,0,pagescrape:seasons[9].matchups[74] (team schedule pages),2026-09-14,reconciled
+2021,13,regular,,m11,The Chatih Team 🏆,,92.95,,m04,Goon Squad,,125.4,,m04,page,0,pagescrape:seasons[9].matchups[75] (team schedule pages),2026-09-14,reconciled
+2021,13,regular,,m12,🏆😎🏆,,104.75,,m06,CRAIG JENNINGS,,131.4,,m06,page,0,pagescrape:seasons[9].matchups[76] (team schedule pages),2026-09-14,reconciled
+2021,13,regular,,m07,🦁👑🏆,,117.9,,m03,ARMAND HAMMER,,126.25,,m03,page,0,pagescrape:seasons[9].matchups[77] (team schedule pages),2026-09-14,reconciled
+2021,14,regular,,m06,CRAIG JENNINGS,,106.6,,m10,The Commish 🏆,,117.25,,m10,page,0,pagescrape:seasons[9].matchups[78] (team schedule pages),2026-09-14,reconciled
+2021,14,regular,,m02,Hot Chubb Time Machine,,149.4,,m07,🦁👑🏆,,139.7,,m02,page,0,pagescrape:seasons[9].matchups[79] (team schedule pages),2026-09-14,reconciled
+2021,14,regular,,m01,PFIZER GANG,,81.7,,m03,ARMAND HAMMER,,121.15,,m03,page,0,pagescrape:seasons[9].matchups[80] (team schedule pages),2026-09-14,reconciled
+2021,14,regular,,m09,Randy Savage,,119.0,,m05,OMICKRON,,89.35,,m09,page,0,pagescrape:seasons[9].matchups[81] (team schedule pages),2026-09-14,reconciled
+2021,14,regular,,m11,The Chatih Team 🏆,,133.0,,m08,House Slaughter,,151.3,,m08,page,0,pagescrape:seasons[9].matchups[82] (team schedule pages),2026-09-14,reconciled
+2021,14,regular,,m12,🏆😎🏆,,78.05,,m04,Goon Squad,,127.8,,m04,page,0,pagescrape:seasons[9].matchups[83] (team schedule pages),2026-09-14,reconciled
+2021,15,playoff,Quarterfinal,m05,OMICKRON,4,123.2,,m01,PFIZER GANG,5,103.95,,m05,page,0,pagescrape:seasons[9].bracket[0],2026-09-14,unverified
+2021,15,playoff,Quarterfinal,m10,The Commish 🏆,3,98.5,,m11,The Chatih Team 🏆,6,56.15,,m10,page,0,pagescrape:seasons[9].bracket[1],2026-09-14,unverified
+2021,16,playoff,Semifinal,m03,ARMAND HAMMER,1,87.9,,m05,OMICKRON,4,86.05,,m03,page,0,pagescrape:seasons[9].bracket[2],2026-09-14,unverified
+2021,16,playoff,Semifinal,m10,The Commish 🏆,3,118.15,,m04,Goon Squad,2,83.2,,m10,page,0,pagescrape:seasons[9].bracket[3],2026-09-14,unverified
+2021,16,placement,5th Place Game,m01,PFIZER GANG,5,99.9,,m11,The Chatih Team 🏆,6,158.0,,m11,page,0,pagescrape:seasons[9].bracket[4],2026-09-14,unverified
+2021,17,playoff,Final,m03,ARMAND HAMMER,1,160.25,,m10,The Commish 🏆,3,122.35,,m03,page,0,pagescrape:seasons[9].bracket[5],2026-09-14,unverified
+2021,17,placement,3rd Place Game,m05,OMICKRON,4,150.6,,m04,Goon Squad,2,107.95,,m05,page,0,pagescrape:seasons[9].bracket[6],2026-09-14,unverified
+2022,1,regular,,m06,CRAIG JENNINGS,,93.95,,m05,DIESEL,,125.85,,m05,page,0,pagescrape:seasons[10].matchups[0] (team schedule pages),2026-09-14,unverified
+2022,1,regular,,m04,Goon Squad,,96.35,,m10,King Ramses,,93.8,,m04,page,0,pagescrape:seasons[10].matchups[1] (team schedule pages),2026-09-14,unverified
+2022,1,regular,,m01,HASBALLERS,,134.75,,m03,ARMAND HAMMER,,99.25,,m01,page,0,pagescrape:seasons[10].matchups[2] (team schedule pages),2026-09-14,unverified
+2022,1,regular,,m02,Najee By Nature,,118.3,,m07,🦁👑🏆,,140.9,,m07,page,0,pagescrape:seasons[10].matchups[3] (team schedule pages),2026-09-14,unverified
+2022,1,regular,,m09,Randy Savage,,121.05,,m11,The Chatih Team 🏆,,124.75,,m11,page,0,pagescrape:seasons[10].matchups[4] (team schedule pages),2026-09-14,unverified
+2022,1,regular,,m12,🏆 🏆 🏆,,148.65,,m08,House Slaughter,,87.0,,m12,page,0,pagescrape:seasons[10].matchups[5] (team schedule pages),2026-09-14,unverified
+2022,2,regular,,m06,CRAIG JENNINGS,,134.35,,m10,King Ramses,,161.3,,m10,page,0,pagescrape:seasons[10].matchups[6] (team schedule pages),2026-09-14,unverified
+2022,2,regular,,m04,Goon Squad,,80.0,,m08,House Slaughter,,102.85,,m08,page,0,pagescrape:seasons[10].matchups[7] (team schedule pages),2026-09-14,unverified
+2022,2,regular,,m02,Najee By Nature,,128.9,,m05,DIESEL,,128.2,,m02,page,0,pagescrape:seasons[10].matchups[8] (team schedule pages),2026-09-14,unverified
+2022,2,regular,,m09,Randy Savage,,161.9,,m01,HASBALLERS,,138.05,,m09,page,0,pagescrape:seasons[10].matchups[9] (team schedule pages),2026-09-14,unverified
+2022,2,regular,,m11,The Chatih Team 🏆,,121.75,,m12,🏆 🏆 🏆,,90.15,,m11,page,0,pagescrape:seasons[10].matchups[10] (team schedule pages),2026-09-14,unverified
+2022,2,regular,,m07,🦁👑🏆,,83.25,,m03,ARMAND HAMMER,,92.15,,m03,page,0,pagescrape:seasons[10].matchups[11] (team schedule pages),2026-09-14,unverified
+2022,3,regular,,m06,CRAIG JENNINGS,,130.25,,m08,House Slaughter,,108.25,,m06,page,0,pagescrape:seasons[10].matchups[12] (team schedule pages),2026-09-14,unverified
+2022,3,regular,,m05,DIESEL,,103.6,,m10,King Ramses,,117.1,,m10,page,0,pagescrape:seasons[10].matchups[13] (team schedule pages),2026-09-14,unverified
+2022,3,regular,,m02,Najee By Nature,,116.0,,m03,ARMAND HAMMER,,96.65,,m02,page,0,pagescrape:seasons[10].matchups[14] (team schedule pages),2026-09-14,unverified
+2022,3,regular,,m09,Randy Savage,,96.3,,m07,🦁👑🏆,,102.9,,m07,page,0,pagescrape:seasons[10].matchups[15] (team schedule pages),2026-09-14,unverified
+2022,3,regular,,m11,The Chatih Team 🏆,,86.1,,m04,Goon Squad,,105.9,,m04,page,0,pagescrape:seasons[10].matchups[16] (team schedule pages),2026-09-14,unverified
+2022,3,regular,,m12,🏆 🏆 🏆,,84.8,,m01,HASBALLERS,,116.9,,m01,page,0,pagescrape:seasons[10].matchups[17] (team schedule pages),2026-09-14,unverified
+2022,4,regular,,m04,Goon Squad,,77.0,,m01,HASBALLERS,,136.6,,m01,page,0,pagescrape:seasons[10].matchups[18] (team schedule pages),2026-09-14,unverified
+2022,4,regular,,m08,House Slaughter,,133.6,,m05,DIESEL,,122.1,,m08,page,0,pagescrape:seasons[10].matchups[19] (team schedule pages),2026-09-14,unverified
+2022,4,regular,,m02,Najee By Nature,,111.15,,m10,King Ramses,,100.85,,m02,page,0,pagescrape:seasons[10].matchups[20] (team schedule pages),2026-09-14,unverified
+2022,4,regular,,m09,Randy Savage,,96.7,,m03,ARMAND HAMMER,,146.95,,m03,page,0,pagescrape:seasons[10].matchups[21] (team schedule pages),2026-09-14,unverified
+2022,4,regular,,m11,The Chatih Team 🏆,,123.5,,m06,CRAIG JENNINGS,,132.15,,m06,page,0,pagescrape:seasons[10].matchups[22] (team schedule pages),2026-09-14,unverified
+2022,4,regular,,m12,🏆 🏆 🏆,,125.9,,m07,🦁👑🏆,,85.65,,m12,page,0,pagescrape:seasons[10].matchups[23] (team schedule pages),2026-09-14,unverified
+2022,5,regular,,m06,CRAIG JENNINGS,,124.0,,m01,HASBALLERS,,103.85,,m06,page,0,pagescrape:seasons[10].matchups[24] (team schedule pages),2026-09-14,unverified
+2022,5,regular,,m08,House Slaughter,,102.9,,m10,King Ramses,,120.35,,m10,page,0,pagescrape:seasons[10].matchups[25] (team schedule pages),2026-09-14,unverified
+2022,5,regular,,m09,Randy Savage,,106.5,,m02,Najee By Nature,,111.85,,m02,page,0,pagescrape:seasons[10].matchups[26] (team schedule pages),2026-09-14,unverified
+2022,5,regular,,m11,The Chatih Team 🏆,,176.55,,m05,DIESEL,,85.2,,m11,page,0,pagescrape:seasons[10].matchups[27] (team schedule pages),2026-09-14,unverified
+2022,5,regular,,m12,🏆 🏆 🏆,,130.75,,m03,ARMAND HAMMER,,104.15,,m12,page,0,pagescrape:seasons[10].matchups[28] (team schedule pages),2026-09-14,unverified
+2022,5,regular,,m07,🦁👑🏆,,106.9,,m04,Goon Squad,,90.8,,m07,page,0,pagescrape:seasons[10].matchups[29] (team schedule pages),2026-09-14,unverified
+2022,6,regular,,m05,DIESEL,,116.15,,m01,HASBALLERS,,108.35,,m05,page,0,pagescrape:seasons[10].matchups[30] (team schedule pages),2026-09-14,unverified
+2022,6,regular,,m04,Goon Squad,,83.5,,m03,ARMAND HAMMER,,92.4,,m03,page,0,pagescrape:seasons[10].matchups[31] (team schedule pages),2026-09-14,unverified
+2022,6,regular,,m02,Najee By Nature,,86.8,,m08,House Slaughter,,100.0,,m08,page,0,pagescrape:seasons[10].matchups[32] (team schedule pages),2026-09-14,unverified
+2022,6,regular,,m09,Randy Savage,,102.0,,m12,🏆 🏆 🏆,,89.65,,m09,page,0,pagescrape:seasons[10].matchups[33] (team schedule pages),2026-09-14,unverified
+2022,6,regular,,m11,The Chatih Team 🏆,,139.75,,m10,King Ramses,,98.15,,m11,page,0,pagescrape:seasons[10].matchups[34] (team schedule pages),2026-09-14,unverified
+2022,6,regular,,m07,🦁👑🏆,,114.15,,m06,CRAIG JENNINGS,,60.0,,m07,page,0,pagescrape:seasons[10].matchups[35] (team schedule pages),2026-09-14,unverified
+2022,7,regular,,m06,CRAIG JENNINGS,,114.6,,m03,ARMAND HAMMER,,117.85,,m03,page,0,pagescrape:seasons[10].matchups[36] (team schedule pages),2026-09-14,unverified
+2022,7,regular,,m01,HASBALLERS,,131.7,,m10,King Ramses,,80.85,,m01,page,0,pagescrape:seasons[10].matchups[37] (team schedule pages),2026-09-14,unverified
+2022,7,regular,,m02,Najee By Nature,,107.6,,m12,🏆 🏆 🏆,,120.85,,m12,page,0,pagescrape:seasons[10].matchups[38] (team schedule pages),2026-09-14,unverified
+2022,7,regular,,m09,Randy Savage,,109.85,,m04,Goon Squad,,105.35,,m09,page,0,pagescrape:seasons[10].matchups[39] (team schedule pages),2026-09-14,unverified
+2022,7,regular,,m11,The Chatih Team 🏆,,109.45,,m08,House Slaughter,,62.35,,m11,page,0,pagescrape:seasons[10].matchups[40] (team schedule pages),2026-09-14,unverified
+2022,7,regular,,m07,🦁👑🏆,,121.3,,m05,DIESEL,,117.15,,m07,page,0,pagescrape:seasons[10].matchups[41] (team schedule pages),2026-09-14,unverified
+2022,8,regular,,m05,DIESEL,,85.05,,m03,ARMAND HAMMER,,122.65,,m03,page,0,pagescrape:seasons[10].matchups[42] (team schedule pages),2026-09-14,unverified
+2022,8,regular,,m08,House Slaughter,,89.1,,m01,HASBALLERS,,143.3,,m01,page,0,pagescrape:seasons[10].matchups[43] (team schedule pages),2026-09-14,unverified
+2022,8,regular,,m02,Najee By Nature,,121.4,,m11,The Chatih Team 🏆,,144.5,,m11,page,0,pagescrape:seasons[10].matchups[44] (team schedule pages),2026-09-14,unverified
+2022,8,regular,,m09,Randy Savage,,113.3,,m06,CRAIG JENNINGS,,149.75,,m06,page,0,pagescrape:seasons[10].matchups[45] (team schedule pages),2026-09-14,unverified
+2022,8,regular,,m12,🏆 🏆 🏆,,102.15,,m04,Goon Squad,,124.0,,m04,page,0,pagescrape:seasons[10].matchups[46] (team schedule pages),2026-09-14,unverified
+2022,8,regular,,m07,🦁👑🏆,,154.5,,m10,King Ramses,,166.8,,m10,page,0,pagescrape:seasons[10].matchups[47] (team schedule pages),2026-09-14,unverified
+2022,9,regular,,m03,ARMAND HAMMER,,100.2,,m10,King Ramses,,98.4,,m03,page,0,pagescrape:seasons[10].matchups[48] (team schedule pages),2026-09-14,unverified
+2022,9,regular,,m02,Najee By Nature,,106.85,,m04,Goon Squad,,76.75,,m02,page,0,pagescrape:seasons[10].matchups[49] (team schedule pages),2026-09-14,unverified
+2022,9,regular,,m09,Randy Savage,,116.2,,m05,DIESEL,,97.2,,m09,page,0,pagescrape:seasons[10].matchups[50] (team schedule pages),2026-09-14,unverified
+2022,9,regular,,m11,The Chatih Team 🏆,,135.05,,m01,HASBALLERS,,141.85,,m01,page,0,pagescrape:seasons[10].matchups[51] (team schedule pages),2026-09-14,unverified
+2022,9,regular,,m12,🏆 🏆 🏆,,105.6,,m06,CRAIG JENNINGS,,79.75,,m12,page,0,pagescrape:seasons[10].matchups[52] (team schedule pages),2026-09-14,unverified
+2022,9,regular,,m07,🦁👑🏆,,147.05,,m08,House Slaughter,,90.05,,m07,page,0,pagescrape:seasons[10].matchups[53] (team schedule pages),2026-09-14,unverified
+2022,11,regular,,m04,Goon Squad,,105.15,,m05,DIESEL,,118.6,,m05,page,0,pagescrape:seasons[10].matchups[54] (team schedule pages),2026-09-14,unverified
+2022,11,regular,,m02,Najee By Nature,,143.2,,m06,CRAIG JENNINGS,,113.4,,m02,page,0,pagescrape:seasons[10].matchups[55] (team schedule pages),2026-09-14,unverified
+2022,11,regular,,m09,Randy Savage,,103.25,,m08,House Slaughter,,113.0,,m08,page,0,pagescrape:seasons[10].matchups[56] (team schedule pages),2026-09-14,unverified
+2022,11,regular,,m11,The Chatih Team 🏆,,100.45,,m03,ARMAND HAMMER,,102.6,,m03,page,0,pagescrape:seasons[10].matchups[57] (team schedule pages),2026-09-14,unverified
+2022,11,regular,,m12,🏆 🏆 🏆,,134.85,,m10,King Ramses,,132.9,,m12,page,0,pagescrape:seasons[10].matchups[58] (team schedule pages),2026-09-14,unverified
+2022,11,regular,,m07,🦁👑🏆,,87.45,,m01,HASBALLERS,,106.15,,m01,page,0,pagescrape:seasons[10].matchups[59] (team schedule pages),2026-09-14,unverified
+2022,12,regular,,m06,CRAIG JENNINGS,,136.0,,m05,DIESEL,,132.3,,m06,page,0,pagescrape:seasons[10].matchups[60] (team schedule pages),2026-09-14,unverified
+2022,12,regular,,m04,Goon Squad,,95.75,,m10,King Ramses,,105.4,,m10,page,0,pagescrape:seasons[10].matchups[61] (team schedule pages),2026-09-14,unverified
+2022,12,regular,,m01,HASBALLERS,,117.85,,m03,ARMAND HAMMER,,128.8,,m03,page,0,pagescrape:seasons[10].matchups[62] (team schedule pages),2026-09-14,unverified
+2022,12,regular,,m02,Najee By Nature,,116.25,,m07,🦁👑🏆,,111.45,,m02,page,0,pagescrape:seasons[10].matchups[63] (team schedule pages),2026-09-14,unverified
+2022,12,regular,,m09,Randy Savage,,112.0,,m11,The Chatih Team 🏆,,121.45,,m11,page,0,pagescrape:seasons[10].matchups[64] (team schedule pages),2026-09-14,unverified
+2022,12,regular,,m12,🏆 🏆 🏆,,125.3,,m08,House Slaughter,,84.15,,m12,page,0,pagescrape:seasons[10].matchups[65] (team schedule pages),2026-09-14,unverified
+2022,13,regular,,m06,CRAIG JENNINGS,,71.45,,m10,King Ramses,,126.7,,m10,page,0,pagescrape:seasons[10].matchups[66] (team schedule pages),2026-09-14,unverified
+2022,13,regular,,m04,Goon Squad,,142.55,,m08,House Slaughter,,107.35,,m04,page,0,pagescrape:seasons[10].matchups[67] (team schedule pages),2026-09-14,unverified
+2022,13,regular,,m02,Najee By Nature,,118.15,,m05,DIESEL,,133.3,,m05,page,0,pagescrape:seasons[10].matchups[68] (team schedule pages),2026-09-14,unverified
+2022,13,regular,,m09,Randy Savage,,68.5,,m01,HASBALLERS,,124.95,,m01,page,0,pagescrape:seasons[10].matchups[69] (team schedule pages),2026-09-14,unverified
+2022,13,regular,,m11,The Chatih Team 🏆,,88.3,,m12,🏆 🏆 🏆,,153.25,,m12,page,0,pagescrape:seasons[10].matchups[70] (team schedule pages),2026-09-14,unverified
+2022,13,regular,,m07,🦁👑🏆,,116.55,,m03,ARMAND HAMMER,,99.65,,m07,page,0,pagescrape:seasons[10].matchups[71] (team schedule pages),2026-09-14,unverified
+2022,14,regular,,m06,CRAIG JENNINGS,,120.2,,m08,House Slaughter,,103.85,,m06,page,0,pagescrape:seasons[10].matchups[72] (team schedule pages),2026-09-14,unverified
+2022,14,regular,,m05,DIESEL,,100.0,,m10,King Ramses,,129.45,,m10,page,0,pagescrape:seasons[10].matchups[73] (team schedule pages),2026-09-14,unverified
+2022,14,regular,,m02,Najee By Nature,,70.9,,m03,ARMAND HAMMER,,75.65,,m03,page,0,pagescrape:seasons[10].matchups[74] (team schedule pages),2026-09-14,unverified
+2022,14,regular,,m09,Randy Savage,,119.8,,m07,🦁👑🏆,,109.35,,m09,page,0,pagescrape:seasons[10].matchups[75] (team schedule pages),2026-09-14,unverified
+2022,14,regular,,m11,The Chatih Team 🏆,,152.85,,m04,Goon Squad,,94.5,,m11,page,0,pagescrape:seasons[10].matchups[76] (team schedule pages),2026-09-14,unverified
+2022,14,regular,,m12,🏆 🏆 🏆,,125.1,,m01,HASBALLERS,,104.35,,m12,page,0,pagescrape:seasons[10].matchups[77] (team schedule pages),2026-09-14,unverified
+2022,15,playoff,Quarterfinal,m03,ARMAND HAMMER,4,107.55,,m10,King Ramses,5,109.5,,m10,page,0,pagescrape:seasons[10].bracket[0],2026-09-14,unverified
+2022,15,playoff,Quarterfinal,m11,The Chatih Team 🏆,3,166.25,,m02,Najee By Nature,6,95.65,,m11,page,0,pagescrape:seasons[10].bracket[1],2026-09-14,unverified
+2022,16,playoff,Semifinal,m12,🏆 🏆 🏆,1,133.95,,m10,King Ramses,5,114.7,,m12,page,0,pagescrape:seasons[10].bracket[2],2026-09-14,unverified
+2022,16,playoff,Semifinal,m11,The Chatih Team 🏆,3,134.5,,m01,HASBALLERS,2,126.75,,m11,page,0,pagescrape:seasons[10].bracket[3],2026-09-14,unverified
+2022,16,placement,5th Place Game,m03,ARMAND HAMMER,4,74.9,,m02,Najee By Nature,6,130.65,,m02,page,0,pagescrape:seasons[10].bracket[4],2026-09-14,unverified
+2022,17,playoff,Final,m12,🏆 🏆 🏆,1,124.2,,m11,The Chatih Team 🏆,3,73.25,,m12,page,0,pagescrape:seasons[10].bracket[5],2026-09-14,unverified
+2022,17,placement,3rd Place Game,m10,King Ramses,5,136.4,,m01,HASBALLERS,2,90.05,,m10,page,0,pagescrape:seasons[10].bracket[6],2026-09-14,unverified
+2023,1,regular,,m11,AJs Invoice,,43.95,,m10,King Ramses 🏆,,80.05,,m10,page,0,pagescrape:seasons[11].matchups[0] (team schedule pages),2026-09-14,reconciled
+2023,1,regular,,m07,AJ’s Nose Ring,,83.9,,m01,HASBALLERS,,99.05,,m01,page,0,pagescrape:seasons[11].matchups[1] (team schedule pages),2026-09-14,reconciled
+2023,1,regular,,m06,CRAIG JENNINGS,,147.7,,m03,ARMAND HAMMER,,90.75,,m06,page,0,pagescrape:seasons[11].matchups[2] (team schedule pages),2026-09-14,reconciled
+2023,1,regular,,m04,Goon Squad,,121.15,,m05,DIESEL,,136.95,,m05,page,0,pagescrape:seasons[11].matchups[3] (team schedule pages),2026-09-14,reconciled
+2023,1,regular,,m09,Randy Savage 🥈 🥉,,67.35,,m02,Gus Bus,,81.25,,m02,page,0,pagescrape:seasons[11].matchups[4] (team schedule pages),2026-09-14,reconciled
+2023,1,regular,,m12,🏆 🏆 🏆 🏆,,131.7,,m08,House Slaughter,,97.85,,m12,page,0,pagescrape:seasons[11].matchups[5] (team schedule pages),2026-09-14,reconciled
+2023,2,regular,,m11,AJs Invoice,,115.7,,m03,ARMAND HAMMER,,122.6,,m03,page,0,pagescrape:seasons[11].matchups[6] (team schedule pages),2026-09-14,reconciled
+2023,2,regular,,m07,AJ’s Nose Ring,,121.1,,m04,Goon Squad,,102.55,,m07,page,0,pagescrape:seasons[11].matchups[7] (team schedule pages),2026-09-14,reconciled
+2023,2,regular,,m05,DIESEL,,111.05,,m10,King Ramses 🏆,,119.6,,m10,page,0,pagescrape:seasons[11].matchups[8] (team schedule pages),2026-09-14,reconciled
+2023,2,regular,,m02,Gus Bus,,92.15,,m01,HASBALLERS,,89.75,,m02,page,0,pagescrape:seasons[11].matchups[9] (team schedule pages),2026-09-14,reconciled
+2023,2,regular,,m09,Randy Savage 🥈 🥉,,91.95,,m08,House Slaughter,,102.8,,m08,page,0,pagescrape:seasons[11].matchups[10] (team schedule pages),2026-09-14,reconciled
+2023,2,regular,,m12,🏆 🏆 🏆 🏆,,143.0,,m06,CRAIG JENNINGS,,130.95,,m12,page,0,pagescrape:seasons[11].matchups[11] (team schedule pages),2026-09-14,reconciled
+2023,3,regular,,m11,AJs Invoice,,117.3,,m12,🏆 🏆 🏆 🏆,,120.95,,m12,page,0,pagescrape:seasons[11].matchups[12] (team schedule pages),2026-09-14,reconciled
+2023,3,regular,,m05,DIESEL,,125.0,,m03,ARMAND HAMMER,,133.3,,m03,page,0,pagescrape:seasons[11].matchups[13] (team schedule pages),2026-09-14,reconciled
+2023,3,regular,,m04,Goon Squad,,86.75,,m10,King Ramses 🏆,,119.9,,m10,page,0,pagescrape:seasons[11].matchups[14] (team schedule pages),2026-09-14,reconciled
+2023,3,regular,,m02,Gus Bus,,128.3,,m07,AJ’s Nose Ring,,99.6,,m02,page,0,pagescrape:seasons[11].matchups[15] (team schedule pages),2026-09-14,reconciled
+2023,3,regular,,m08,House Slaughter,,108.0,,m01,HASBALLERS,,152.9,,m01,page,0,pagescrape:seasons[11].matchups[16] (team schedule pages),2026-09-14,reconciled
+2023,3,regular,,m09,Randy Savage 🥈 🥉,,131.35,,m06,CRAIG JENNINGS,,131.3,,m09,page,0,pagescrape:seasons[11].matchups[17] (team schedule pages),2026-09-14,reconciled
+2023,4,regular,,m07,AJ’s Nose Ring,,130.8,,m10,King Ramses 🏆,,95.4,,m07,page,0,pagescrape:seasons[11].matchups[18] (team schedule pages),2026-09-14,reconciled
+2023,4,regular,,m06,CRAIG JENNINGS,,132.9,,m01,HASBALLERS,,95.3,,m06,page,0,pagescrape:seasons[11].matchups[19] (team schedule pages),2026-09-14,reconciled
+2023,4,regular,,m04,Goon Squad,,136.2,,m03,ARMAND HAMMER,,79.95,,m04,page,0,pagescrape:seasons[11].matchups[20] (team schedule pages),2026-09-14,reconciled
+2023,4,regular,,m02,Gus Bus,,98.1,,m08,House Slaughter,,116.75,,m08,page,0,pagescrape:seasons[11].matchups[21] (team schedule pages),2026-09-14,reconciled
+2023,4,regular,,m09,Randy Savage 🥈 🥉,,83.0,,m11,AJs Invoice,,112.4,,m11,page,0,pagescrape:seasons[11].matchups[22] (team schedule pages),2026-09-14,reconciled
+2023,4,regular,,m12,🏆 🏆 🏆 🏆,,123.9,,m05,DIESEL,,116.05,,m12,page,0,pagescrape:seasons[11].matchups[23] (team schedule pages),2026-09-14,reconciled
+2023,5,regular,,m11,AJs Invoice,,103.0,,m01,HASBALLERS,,123.8,,m01,page,0,pagescrape:seasons[11].matchups[24] (team schedule pages),2026-09-14,reconciled
+2023,5,regular,,m07,AJ’s Nose Ring,,96.2,,m08,House Slaughter,,116.8,,m08,page,0,pagescrape:seasons[11].matchups[25] (team schedule pages),2026-09-14,reconciled
+2023,5,regular,,m02,Gus Bus,,112.0,,m06,CRAIG JENNINGS,,106.15,,m02,page,0,pagescrape:seasons[11].matchups[26] (team schedule pages),2026-09-14,reconciled
+2023,5,regular,,m10,King Ramses 🏆,,53.6,,m03,ARMAND HAMMER,,79.5,,m03,page,0,pagescrape:seasons[11].matchups[27] (team schedule pages),2026-09-14,reconciled
+2023,5,regular,,m09,Randy Savage 🥈 🥉,,121.75,,m05,DIESEL,,146.8,,m05,page,0,pagescrape:seasons[11].matchups[28] (team schedule pages),2026-09-14,reconciled
+2023,5,regular,,m12,🏆 🏆 🏆 🏆,,155.55,,m04,Goon Squad,,99.55,,m12,page,0,pagescrape:seasons[11].matchups[29] (team schedule pages),2026-09-14,reconciled
+2023,6,regular,,m07,AJ’s Nose Ring,,112.85,,m03,ARMAND HAMMER,,131.5,,m03,page,0,pagescrape:seasons[11].matchups[30] (team schedule pages),2026-09-14,reconciled
+2023,6,regular,,m06,CRAIG JENNINGS,,102.6,,m08,House Slaughter,,92.9,,m06,page,0,pagescrape:seasons[11].matchups[31] (team schedule pages),2026-09-14,reconciled
+2023,6,regular,,m05,DIESEL,,114.6,,m01,HASBALLERS,,125.1,,m01,page,0,pagescrape:seasons[11].matchups[32] (team schedule pages),2026-09-14,reconciled
+2023,6,regular,,m02,Gus Bus,,107.75,,m11,AJs Invoice,,86.8,,m02,page,0,pagescrape:seasons[11].matchups[33] (team schedule pages),2026-09-14,reconciled
+2023,6,regular,,m09,Randy Savage 🥈 🥉,,91.85,,m04,Goon Squad,,87.65,,m09,page,0,pagescrape:seasons[11].matchups[34] (team schedule pages),2026-09-14,reconciled
+2023,6,regular,,m12,🏆 🏆 🏆 🏆,,118.6,,m10,King Ramses 🏆,,98.95,,m12,page,0,pagescrape:seasons[11].matchups[35] (team schedule pages),2026-09-14,reconciled
+2023,7,regular,,m11,AJs Invoice,,83.85,,m08,House Slaughter,,102.35,,m08,page,0,pagescrape:seasons[11].matchups[36] (team schedule pages),2026-09-14,reconciled
+2023,7,regular,,m07,AJ’s Nose Ring,,109.1,,m06,CRAIG JENNINGS,,127.3,,m06,page,0,pagescrape:seasons[11].matchups[37] (team schedule pages),2026-09-14,reconciled
+2023,7,regular,,m04,Goon Squad,,76.7,,m01,HASBALLERS,,106.2,,m01,page,0,pagescrape:seasons[11].matchups[38] (team schedule pages),2026-09-14,reconciled
+2023,7,regular,,m02,Gus Bus,,77.75,,m05,DIESEL,,110.05,,m05,page,0,pagescrape:seasons[11].matchups[39] (team schedule pages),2026-09-14,reconciled
+2023,7,regular,,m09,Randy Savage 🥈 🥉,,109.65,,m10,King Ramses 🏆,,95.35,,m09,page,0,pagescrape:seasons[11].matchups[40] (team schedule pages),2026-09-14,reconciled
+2023,7,regular,,m12,🏆 🏆 🏆 🏆,,149.35,,m03,ARMAND HAMMER,,124.45,,m12,page,0,pagescrape:seasons[11].matchups[41] (team schedule pages),2026-09-14,reconciled
+2023,8,regular,,m11,AJs Invoice,,107.4,,m06,CRAIG JENNINGS,,138.55,,m06,page,0,pagescrape:seasons[11].matchups[42] (team schedule pages),2026-09-14,reconciled
+2023,8,regular,,m02,Gus Bus,,97.85,,m04,Goon Squad,,160.45,,m04,page,0,pagescrape:seasons[11].matchups[43] (team schedule pages),2026-09-14,reconciled
+2023,8,regular,,m01,HASBALLERS,,102.7,,m10,King Ramses 🏆,,127.0,,m10,page,0,pagescrape:seasons[11].matchups[44] (team schedule pages),2026-09-14,reconciled
+2023,8,regular,,m08,House Slaughter,,101.55,,m05,DIESEL,,156.1,,m05,page,0,pagescrape:seasons[11].matchups[45] (team schedule pages),2026-09-14,reconciled
+2023,8,regular,,m09,Randy Savage 🥈 🥉,,101.0,,m03,ARMAND HAMMER,,67.35,,m09,page,0,pagescrape:seasons[11].matchups[46] (team schedule pages),2026-09-14,reconciled
+2023,8,regular,,m12,🏆 🏆 🏆 🏆,,104.55,,m07,AJ’s Nose Ring,,161.5,,m07,page,0,pagescrape:seasons[11].matchups[47] (team schedule pages),2026-09-14,reconciled
+2023,9,regular,,m11,AJs Invoice,,90.6,,m07,AJ’s Nose Ring,,92.25,,m07,page,0,pagescrape:seasons[11].matchups[48] (team schedule pages),2026-09-14,reconciled
+2023,9,regular,,m06,CRAIG JENNINGS,,116.5,,m05,DIESEL,,65.7,,m06,page,0,pagescrape:seasons[11].matchups[49] (team schedule pages),2026-09-14,reconciled
+2023,9,regular,,m04,Goon Squad,,135.55,,m08,House Slaughter,,94.15,,m04,page,0,pagescrape:seasons[11].matchups[50] (team schedule pages),2026-09-14,reconciled
+2023,9,regular,,m02,Gus Bus,,118.9,,m10,King Ramses 🏆,,116.1,,m02,page,0,pagescrape:seasons[11].matchups[51] (team schedule pages),2026-09-14,reconciled
+2023,9,regular,,m01,HASBALLERS,,127.05,,m03,ARMAND HAMMER,,83.25,,m01,page,0,pagescrape:seasons[11].matchups[52] (team schedule pages),2026-09-14,reconciled
+2023,9,regular,,m09,Randy Savage 🥈 🥉,,95.25,,m12,🏆 🏆 🏆 🏆,,120.75,,m12,page,0,pagescrape:seasons[11].matchups[53] (team schedule pages),2026-09-14,reconciled
+2023,10,regular,,m11,AJs Invoice,,153.85,,m05,DIESEL,,120.9,,m11,page,0,pagescrape:seasons[11].matchups[54] (team schedule pages),2026-09-14,reconciled
+2023,10,regular,,m04,Goon Squad,,95.0,,m06,CRAIG JENNINGS,,120.1,,m06,page,0,pagescrape:seasons[11].matchups[55] (team schedule pages),2026-09-14,reconciled
+2023,10,regular,,m02,Gus Bus,,98.05,,m03,ARMAND HAMMER,,121.85,,m03,page,0,pagescrape:seasons[11].matchups[56] (team schedule pages),2026-09-14,reconciled
+2023,10,regular,,m08,House Slaughter,,98.25,,m10,King Ramses 🏆,,116.2,,m10,page,0,pagescrape:seasons[11].matchups[57] (team schedule pages),2026-09-14,reconciled
+2023,10,regular,,m09,Randy Savage 🥈 🥉,,100.55,,m07,AJ’s Nose Ring,,177.2,,m07,page,0,pagescrape:seasons[11].matchups[58] (team schedule pages),2026-09-14,reconciled
+2023,10,regular,,m12,🏆 🏆 🏆 🏆,,131.95,,m01,HASBALLERS,,103.6,,m12,page,0,pagescrape:seasons[11].matchups[59] (team schedule pages),2026-09-14,reconciled
+2023,11,regular,,m11,AJs Invoice,,143.65,,m04,Goon Squad,,115.85,,m11,page,0,pagescrape:seasons[11].matchups[60] (team schedule pages),2026-09-14,reconciled
+2023,11,regular,,m07,AJ’s Nose Ring,,122.5,,m05,DIESEL,,109.55,,m07,page,0,pagescrape:seasons[11].matchups[61] (team schedule pages),2026-09-14,reconciled
+2023,11,regular,,m06,CRAIG JENNINGS,,113.1,,m10,King Ramses 🏆,,119.9,,m10,page,0,pagescrape:seasons[11].matchups[62] (team schedule pages),2026-09-14,reconciled
+2023,11,regular,,m02,Gus Bus,,98.65,,m12,🏆 🏆 🏆 🏆,,126.2,,m12,page,0,pagescrape:seasons[11].matchups[63] (team schedule pages),2026-09-14,reconciled
+2023,11,regular,,m08,House Slaughter,,71.35,,m03,ARMAND HAMMER,,83.45,,m03,page,0,pagescrape:seasons[11].matchups[64] (team schedule pages),2026-09-14,reconciled
+2023,11,regular,,m09,Randy Savage 🥈 🥉,,89.4,,m01,HASBALLERS,,89.55,,m01,page,0,pagescrape:seasons[11].matchups[65] (team schedule pages),2026-09-14,reconciled
+2023,12,regular,,m11,AJs Invoice,,86.9,,m10,King Ramses 🏆,,98.65,,m10,page,0,pagescrape:seasons[11].matchups[66] (team schedule pages),2026-09-14,reconciled
+2023,12,regular,,m07,AJ’s Nose Ring,,103.65,,m01,HASBALLERS,,105.7,,m01,page,0,pagescrape:seasons[11].matchups[67] (team schedule pages),2026-09-14,reconciled
+2023,12,regular,,m06,CRAIG JENNINGS,,142.95,,m03,ARMAND HAMMER,,102.9,,m06,page,0,pagescrape:seasons[11].matchups[68] (team schedule pages),2026-09-14,reconciled
+2023,12,regular,,m04,Goon Squad,,136.35,,m05,DIESEL,,126.45,,m04,page,0,pagescrape:seasons[11].matchups[69] (team schedule pages),2026-09-14,reconciled
+2023,12,regular,,m09,Randy Savage 🥈 🥉,,118.45,,m02,Gus Bus,,113.85,,m09,page,0,pagescrape:seasons[11].matchups[70] (team schedule pages),2026-09-14,reconciled
+2023,12,regular,,m12,🏆 🏆 🏆 🏆,,125.6,,m08,House Slaughter,,95.75,,m12,page,0,pagescrape:seasons[11].matchups[71] (team schedule pages),2026-09-14,reconciled
+2023,13,regular,,m11,AJs Invoice,,134.45,,m03,ARMAND HAMMER,,78.15,,m11,page,0,pagescrape:seasons[11].matchups[72] (team schedule pages),2026-09-14,reconciled
+2023,13,regular,,m07,AJ’s Nose Ring,,128.75,,m04,Goon Squad,,111.15,,m07,page,0,pagescrape:seasons[11].matchups[73] (team schedule pages),2026-09-14,reconciled
+2023,13,regular,,m05,DIESEL,,133.6,,m10,King Ramses 🏆,,143.0,,m10,page,0,pagescrape:seasons[11].matchups[74] (team schedule pages),2026-09-14,reconciled
+2023,13,regular,,m02,Gus Bus,,82.9,,m01,HASBALLERS,,124.8,,m01,page,0,pagescrape:seasons[11].matchups[75] (team schedule pages),2026-09-14,reconciled
+2023,13,regular,,m09,Randy Savage 🥈 🥉,,130.4,,m08,House Slaughter,,115.3,,m09,page,0,pagescrape:seasons[11].matchups[76] (team schedule pages),2026-09-14,reconciled
+2023,13,regular,,m12,🏆 🏆 🏆 🏆,,122.1,,m06,CRAIG JENNINGS,,110.45,,m12,page,0,pagescrape:seasons[11].matchups[77] (team schedule pages),2026-09-14,reconciled
+2023,14,regular,,m11,AJs Invoice,,123.7,,m12,🏆 🏆 🏆 🏆,,76.15,,m11,page,0,pagescrape:seasons[11].matchups[78] (team schedule pages),2026-09-14,reconciled
+2023,14,regular,,m05,DIESEL,,95.65,,m03,ARMAND HAMMER,,111.8,,m03,page,0,pagescrape:seasons[11].matchups[79] (team schedule pages),2026-09-14,reconciled
+2023,14,regular,,m04,Goon Squad,,103.3,,m10,King Ramses 🏆,,119.3,,m10,page,0,pagescrape:seasons[11].matchups[80] (team schedule pages),2026-09-14,reconciled
+2023,14,regular,,m02,Gus Bus,,75.4,,m07,AJ’s Nose Ring,,134.65,,m07,page,0,pagescrape:seasons[11].matchups[81] (team schedule pages),2026-09-14,reconciled
+2023,14,regular,,m08,House Slaughter,,99.9,,m01,HASBALLERS,,108.35,,m01,page,0,pagescrape:seasons[11].matchups[82] (team schedule pages),2026-09-14,reconciled
+2023,14,regular,,m09,Randy Savage 🥈 🥉,,128.4,,m06,CRAIG JENNINGS,,94.3,,m09,page,0,pagescrape:seasons[11].matchups[83] (team schedule pages),2026-09-14,reconciled
+2023,15,playoff,Quarterfinal,m06,CRAIG JENNINGS,4,141.65,,m07,AJ’s Nose Ring,5,91.65,,m06,page,0,pagescrape:seasons[11].bracket[0],2026-09-14,unverified
+2023,15,playoff,Quarterfinal,m10,King Ramses 🏆,3,69.9,,m09,Randy Savage 🥈 🥉,6,147.15,,m09,page,0,pagescrape:seasons[11].bracket[1],2026-09-14,unverified
+2023,16,playoff,Semifinal,m12,🏆 🏆 🏆 🏆,1,141.45,,m06,CRAIG JENNINGS,4,132.6,,m12,page,0,pagescrape:seasons[11].bracket[2],2026-09-14,unverified
+2023,16,playoff,Semifinal,m09,Randy Savage 🥈 🥉,6,84.3,,m01,HASBALLERS,2,121.65,,m01,page,0,pagescrape:seasons[11].bracket[3],2026-09-14,unverified
+2023,16,placement,5th Place Game,m07,AJ’s Nose Ring,5,117.65,,m10,King Ramses 🏆,3,129.6,,m10,page,0,pagescrape:seasons[11].bracket[4],2026-09-14,unverified
+2023,17,playoff,Final,m12,🏆 🏆 🏆 🏆,1,139.05,,m01,HASBALLERS,2,121.2,,m12,page,0,pagescrape:seasons[11].bracket[5],2026-09-14,unverified
+2023,17,placement,3rd Place Game,m06,CRAIG JENNINGS,4,99.2,,m09,Randy Savage 🥈 🥉,6,101.8,,m09,page,0,pagescrape:seasons[11].bracket[6],2026-09-14,unverified

@@ -1,0 +1,145 @@
+season,manager_key,yahoo_team_id,team_key,team_name,yahoo_nickname,moves,trades,waiver_priority,faab_balance,logo_url,source_tier,supplemental,source_ref,captured_at,verification
+2012,m10,,,The Commish,ramez,25,5,,,,page,0,"pagescrape:seasons[0].standings[0] (moves, trades from the Teams page)",2026-09-14,unverified
+2012,m06,,,CRAIG,Greg,33,3,,,,page,0,"pagescrape:seasons[0].standings[1] (moves, trades from the Teams page)",2026-09-14,unverified
+2012,m13,,,Big Dog Hersh,Adam,40,0,,,,page,0,"pagescrape:seasons[0].standings[2] (moves, trades from the Teams page)",2026-09-14,unverified
+2012,m02,,,Big Dog Wheels,Brendan Wheeler,26,2,,,,page,0,"pagescrape:seasons[0].standings[3] (moves, trades from the Teams page)",2026-09-14,unverified
+2012,m08,,,Slaughterhouse,Jimmy,25,3,,,,page,0,"pagescrape:seasons[0].standings[4] (moves, trades from the Teams page)",2026-09-14,unverified
+2012,m15,,,CAN'T C ME,Chico,17,3,,,,page,0,"pagescrape:seasons[0].standings[5] (moves, trades from the Teams page)",2026-09-14,unverified
+2012,m11,,,Dream Team GrEENs,Bobby,28,4,,,,page,0,"pagescrape:seasons[0].standings[6] (moves, trades from the Teams page)",2026-09-14,unverified
+2012,m12,,,Your Boy,C. Aquino,36,4,,,,page,0,"pagescrape:seasons[0].standings[7] (moves, trades from the Teams page)",2026-09-14,unverified
+2012,m04,,,I_WISH_A_N*$^@_WOULD,Daniel,11,2,,,,page,0,"pagescrape:seasons[0].standings[8] (moves, trades from the Teams page)",2026-09-14,unverified
+2012,m09,,,The Skinny Twin,Randy,42,3,,,,page,0,"pagescrape:seasons[0].standings[9] (moves, trades from the Teams page)",2026-09-14,unverified
+2012,m07,,,Uber McFly's,Javier,24,1,,,,page,0,"pagescrape:seasons[0].standings[10] (moves, trades from the Teams page)",2026-09-14,unverified
+2012,m03,,,The Phoenix,Armand,30,6,,,,page,0,"pagescrape:seasons[0].standings[11] (moves, trades from the Teams page)",2026-09-14,unverified
+2013,m11,,,GREEN BAY ALL DAY,Bobby,24,6,,,,page,0,"pagescrape:seasons[1].standings[0] (moves, trades from the Teams page)",2026-09-14,unverified
+2013,m09,,,Boss A$$ Bitch,Randy,34,3,,,,page,0,"pagescrape:seasons[1].standings[1] (moves, trades from the Teams page)",2026-09-14,unverified
+2013,m02,,,Lamborghini Percy,Brendan Wheeler,42,2,,,,page,0,"pagescrape:seasons[1].standings[2] (moves, trades from the Teams page)",2026-09-14,unverified
+2013,m13,,,Big Dog Hersh,Adam,42,0,,,,page,0,"pagescrape:seasons[1].standings[3] (moves, trades from the Teams page)",2026-09-14,unverified
+2013,m04,,,I_WISH_A_N*$^@_WOULD,Daniel,8,1,,,,page,0,"pagescrape:seasons[1].standings[4] (moves, trades from the Teams page)",2026-09-14,unverified
+2013,m08,,,Slaughterhouse,Jimmy,26,1,,,,page,0,"pagescrape:seasons[1].standings[5] (moves, trades from the Teams page)",2026-09-14,unverified
+2013,m01,,,WELKER IS A SCUMBAG,mina f,31,0,,,,page,0,"pagescrape:seasons[1].standings[6] (moves, trades from the Teams page)",2026-09-14,unverified
+2013,m06,,,CRAIG,Greg,19,3,,,,page,0,"pagescrape:seasons[1].standings[7] (moves, trades from the Teams page)",2026-09-14,unverified
+2013,m10,,,The Big Show,ramez,26,2,,,,page,0,"pagescrape:seasons[1].standings[8] (moves, trades from the Teams page)",2026-09-14,unverified
+2013,m12,,,Your Boy,C. Aquino,36,5,,,,page,0,"pagescrape:seasons[1].standings[9] (moves, trades from the Teams page)",2026-09-14,unverified
+2013,m03,,,Now We Here,Armand,40,2,,,,page,0,"pagescrape:seasons[1].standings[10] (moves, trades from the Teams page)",2026-09-14,unverified
+2013,m07,,,How'stheviewupthere?,Javier,17,1,,,,page,0,"pagescrape:seasons[1].standings[11] (moves, trades from the Teams page)",2026-09-14,unverified
+2014,m12,,,Your Boy,C. Aquino,34,2,,,,page,0,"pagescrape:seasons[2].standings[0] (moves, trades from the Teams page)",2026-09-14,unverified
+2014,m03,,,D-grading You Hoes,Armand,47,1,,,,page,0,"pagescrape:seasons[2].standings[1] (moves, trades from the Teams page)",2026-09-14,unverified
+2014,m02,,,👆Forte Yr Old Virgin,Brendan Wheeler,30,1,,,,page,0,"pagescrape:seasons[2].standings[2] (moves, trades from the Teams page)",2026-09-14,unverified
+2014,m01,,,SAVE MY TEAM,mina f,55,1,,,,page,0,"pagescrape:seasons[2].standings[3] (moves, trades from the Teams page)",2026-09-14,unverified
+2014,m08,,,Slaughterhouse,Jimmy,49,1,,,,page,0,"pagescrape:seasons[2].standings[4] (moves, trades from the Teams page)",2026-09-14,unverified
+2014,m11,,,GREEN BAY ALL DAY,Bobby,10,1,,,,page,0,"pagescrape:seasons[2].standings[5] (moves, trades from the Teams page)",2026-09-14,unverified
+2014,m05,,,CHARLES In Charge,michael,19,0,,,,page,0,"pagescrape:seasons[2].standings[6] (moves, trades from the Teams page)",2026-09-14,unverified
+2014,m06,,,CRAIG,Greg,22,1,,,,page,0,"pagescrape:seasons[2].standings[7] (moves, trades from the Teams page)",2026-09-14,unverified
+2014,m07,,,UberMcfly's,Javier,14,2,,,,page,0,"pagescrape:seasons[2].standings[8] (moves, trades from the Teams page)",2026-09-14,unverified
+2014,m10,,,The Commish,ramez,16,1,,,,page,0,"pagescrape:seasons[2].standings[9] (moves, trades from the Teams page)",2026-09-14,unverified
+2014,m09,,,Boss A$$ Bitch,Randy,10,0,,,,page,0,"pagescrape:seasons[2].standings[10] (moves, trades from the Teams page)",2026-09-14,unverified
+2014,m04,,,I_WISH_A_N*$^@_WOULD,Daniel,22,1,,,,page,0,"pagescrape:seasons[2].standings[11] (moves, trades from the Teams page)",2026-09-14,unverified
+2015,m12,,,Your Champion,C. Aquino,48,3,,,,page,0,"pagescrape:seasons[3].standings[0] (moves, trades from the Teams page)",2026-09-14,unverified
+2015,m03,,,LA.Raiders,Armand,39,0,,,,page,0,"pagescrape:seasons[3].standings[1] (moves, trades from the Teams page)",2026-09-14,unverified
+2015,m08,,,Slaughterhouse,Jimmy,40,2,,,,page,0,"pagescrape:seasons[3].standings[2] (moves, trades from the Teams page)",2026-09-14,unverified
+2015,m06,,,CRAIG,Greg,30,1,,,,page,0,"pagescrape:seasons[3].standings[3] (moves, trades from the Teams page)",2026-09-14,unverified
+2015,m07,,,UberMcfly's,Javier,18,1,,,,page,0,"pagescrape:seasons[3].standings[4] (moves, trades from the Teams page)",2026-09-14,unverified
+2015,m01,,,THE TITANIC,mina f,31,0,,,,page,0,"pagescrape:seasons[3].standings[5] (moves, trades from the Teams page)",2026-09-14,unverified
+2015,m05,,,Hangin' w Mr. Cooper,michael,13,1,,,,page,0,"pagescrape:seasons[3].standings[6] (moves, trades from the Teams page)",2026-09-14,unverified
+2015,m04,,,I_WISH_A_N*$^@_WOULD,Daniel,19,0,,,,page,0,"pagescrape:seasons[3].standings[7] (moves, trades from the Teams page)",2026-09-14,unverified
+2015,m11,,,GREEN BAY ALL DAY,Bobby,15,0,,,,page,0,"pagescrape:seasons[3].standings[8] (moves, trades from the Teams page)",2026-09-14,unverified
+2015,m10,,,The Commish,ramez,11,0,,,,page,0,"pagescrape:seasons[3].standings[9] (moves, trades from the Teams page)",2026-09-14,unverified
+2015,m02,,,ForteYear Old Virgin,Brendan Wheeler,48,2,,,,page,0,"pagescrape:seasons[3].standings[10] (moves, trades from the Teams page)",2026-09-14,unverified
+2015,m09,,,B.A.B,Randy,17,2,,,,page,0,"pagescrape:seasons[3].standings[11] (moves, trades from the Teams page)",2026-09-14,unverified
+2016,m04,,,Goon Squad,Daniel,16,0,,,,page,0,"pagescrape:seasons[4].standings[0] (moves, trades from the Teams page)",2026-09-14,unverified
+2016,m06,,,CRAIG JENNINGS,Greg,33,0,,,,page,0,"pagescrape:seasons[4].standings[1] (moves, trades from the Teams page)",2026-09-14,unverified
+2016,m02,,,Count Gronkula,Brendan Wheeler,55,1,,,,page,0,"pagescrape:seasons[4].standings[2] (moves, trades from the Teams page)",2026-09-14,unverified
+2016,m08,,,Slaughterhouse,Jimmy,42,0,,,,page,0,"pagescrape:seasons[4].standings[3] (moves, trades from the Teams page)",2026-09-14,unverified
+2016,m05,,,Ya' down wit ODB,michael,16,0,,,,page,0,"pagescrape:seasons[4].standings[4] (moves, trades from the Teams page)",2026-09-14,unverified
+2016,m10,,,The Commish,ramez,12,2,,,,page,0,"pagescrape:seasons[4].standings[5] (moves, trades from the Teams page)",2026-09-14,unverified
+2016,m01,,,SAVE ME DJ,mina f,39,2,,,,page,0,"pagescrape:seasons[4].standings[6] (moves, trades from the Teams page)",2026-09-14,unverified
+2016,m09,,,Eastbound & Brown,Randy,19,1,,,,page,0,"pagescrape:seasons[4].standings[7] (moves, trades from the Teams page)",2026-09-14,unverified
+2016,m03,,,Cal Naughton Jr.,Armand,33,0,,,,page,0,"pagescrape:seasons[4].standings[8] (moves, trades from the Teams page)",2026-09-14,unverified
+2016,m11,,,PACKin and RAMin,Bobby,17,0,,,,page,0,"pagescrape:seasons[4].standings[9] (moves, trades from the Teams page)",2026-09-14,unverified
+2016,m12,,,🏆😎🏆,C. Aquino,29,1,,,,page,0,"pagescrape:seasons[4].standings[10] (moves, trades from the Teams page)",2026-09-14,unverified
+2016,m07,,,UberMcfly's,Javier,9,1,,,,page,0,"pagescrape:seasons[4].standings[11] (moves, trades from the Teams page)",2026-09-14,unverified
+2017,m05,,,Game of Jones,michael,18,0,,,,page,0,"pagescrape:seasons[5].standings[0] (moves, trades from the Teams page)",2026-09-14,unverified
+2017,m02,,,Delanie White Walker,Brendan Wheeler,40,2,,,,page,0,"pagescrape:seasons[5].standings[1] (moves, trades from the Teams page)",2026-09-14,unverified
+2017,m12,,,🏆😎🏆,C. Aquino,30,0,,,,page,0,"pagescrape:seasons[5].standings[2] (moves, trades from the Teams page)",2026-09-14,unverified
+2017,m09,,,IR,Randy,34,1,,,,page,0,"pagescrape:seasons[5].standings[3] (moves, trades from the Teams page)",2026-09-14,unverified
+2017,m03,,,THE GOLDEN GOD,Armand,26,0,,,,page,0,"pagescrape:seasons[5].standings[4] (moves, trades from the Teams page)",2026-09-14,unverified
+2017,m01,,,OVOBJ,mina f,36,1,,,,page,0,"pagescrape:seasons[5].standings[5] (moves, trades from the Teams page)",2026-09-14,unverified
+2017,m06,,,CRAIG JENNINGS,Greg,18,0,,,,page,0,"pagescrape:seasons[5].standings[6] (moves, trades from the Teams page)",2026-09-14,unverified
+2017,m11,,,PACK- CHARGE - RAM,Bobby,25,1,,,,page,0,"pagescrape:seasons[5].standings[7] (moves, trades from the Teams page)",2026-09-14,unverified
+2017,m10,,,The Commish,ramez,12,0,,,,page,0,"pagescrape:seasons[5].standings[8] (moves, trades from the Teams page)",2026-09-14,unverified
+2017,m07,,,The Browns,Javier,17,1,,,,page,0,"pagescrape:seasons[5].standings[9] (moves, trades from the Teams page)",2026-09-14,unverified
+2017,m04,,,Goon Squad,Daniel,20,0,,,,page,0,"pagescrape:seasons[5].standings[10] (moves, trades from the Teams page)",2026-09-14,unverified
+2017,m08,,,House Slaughter,Jimmy,28,0,,,,page,0,"pagescrape:seasons[5].standings[11] (moves, trades from the Teams page)",2026-09-14,unverified
+2018,m08,,,House Slaughter,Jimmy,40,0,,,,page,0,"pagescrape:seasons[6].standings[0] (moves, trades from the Teams page)",2026-09-14,unverified
+2018,m03,,,ARMAND HAMMER,Armand,28,0,,,,page,0,"pagescrape:seasons[6].standings[1] (moves, trades from the Teams page)",2026-09-14,unverified
+2018,m02,,,Great White Hope,Brendan Wheeler,41,0,,,,page,0,"pagescrape:seasons[6].standings[2] (moves, trades from the Teams page)",2026-09-14,unverified
+2018,m07,,,Thank you- Next,Javier,11,0,,,,page,0,"pagescrape:seasons[6].standings[3] (moves, trades from the Teams page)",2026-09-14,unverified
+2018,m01,,,WENTZ DELI,mina f,37,1,,,,page,0,"pagescrape:seasons[6].standings[4] (moves, trades from the Teams page)",2026-09-14,unverified
+2018,m06,,,CRAIG JENNINGS,Greg,23,1,,,,page,0,"pagescrape:seasons[6].standings[5] (moves, trades from the Teams page)",2026-09-14,unverified
+2018,m09,,,IR,Randy,28,2,,,,page,0,"pagescrape:seasons[6].standings[6] (moves, trades from the Teams page)",2026-09-14,unverified
+2018,m12,,,🏆😎🏆,C. Aquino,42,2,,,,page,0,"pagescrape:seasons[6].standings[7] (moves, trades from the Teams page)",2026-09-14,unverified
+2018,m10,,,The Commish,ramez,10,1,,,,page,0,"pagescrape:seasons[6].standings[8] (moves, trades from the Teams page)",2026-09-14,unverified
+2018,m11,,,Fitztragic,Bobby,25,1,,,,page,0,"pagescrape:seasons[6].standings[9] (moves, trades from the Teams page)",2026-09-14,unverified
+2018,m04,,,Goon Squad,Daniel,22,0,,,,page,0,"pagescrape:seasons[6].standings[10] (moves, trades from the Teams page)",2026-09-14,unverified
+2018,m05,,,Highway to Bell,michael,16,2,,,,page,0,"pagescrape:seasons[6].standings[11] (moves, trades from the Teams page)",2026-09-14,unverified
+2019,m01,,,HIDE N ZEKE,mina f,51,1,,,,page,0,"pagescrape:seasons[7].standings[0] (moves, trades from the Teams page)",2026-09-14,unverified
+2019,m03,,,ARMAND HAMMER,Armand,30,1,,,,page,0,"pagescrape:seasons[7].standings[1] (moves, trades from the Teams page)",2026-09-14,unverified
+2019,m06,,,CRAIG JENNINGS,Greg,25,0,,,,page,0,"pagescrape:seasons[7].standings[2] (moves, trades from the Teams page)",2026-09-14,unverified
+2019,m07,,,Thank you- Next,Javier,9,0,,,,page,0,"pagescrape:seasons[7].standings[3] (moves, trades from the Teams page)",2026-09-14,unverified
+2019,m05,,,Kuppin Season,michael,16,0,,,,page,0,"pagescrape:seasons[7].standings[4] (moves, trades from the Teams page)",2026-09-14,unverified
+2019,m02,,,Rollin Wit Ma'Homies,Brendan Wheeler,39,0,,,,page,0,"pagescrape:seasons[7].standings[5] (moves, trades from the Teams page)",2026-09-14,unverified
+2019,m11,,,The Adams Family,Bobby,32,0,,,,page,0,"pagescrape:seasons[7].standings[6] (moves, trades from the Teams page)",2026-09-14,unverified
+2019,m09,,,Randy Savage,Randy,21,1,,,,page,0,"pagescrape:seasons[7].standings[7] (moves, trades from the Teams page)",2026-09-14,unverified
+2019,m12,,,🏆😎🏆,C. Aquino,32,1,,,,page,0,"pagescrape:seasons[7].standings[8] (moves, trades from the Teams page)",2026-09-14,unverified
+2019,m08,,,House Slaughter,Jimmy,29,0,,,,page,0,"pagescrape:seasons[7].standings[9] (moves, trades from the Teams page)",2026-09-14,unverified
+2019,m04,,,Goon Squad,Daniel,21,0,,,,page,0,"pagescrape:seasons[7].standings[10] (moves, trades from the Teams page)",2026-09-14,unverified
+2019,m10,,,The Commish,ramez,7,0,,,,page,0,"pagescrape:seasons[7].standings[11] (moves, trades from the Teams page)",2026-09-14,unverified
+2020,m07,,,🦁👑🏆,Javier,9,0,,,,page,0,"pagescrape:seasons[8].standings[0] (moves, trades from the Teams page)",2026-09-14,unverified
+2020,m05,,,Kyler the Creator,michael,23,1,,,,page,0,"pagescrape:seasons[8].standings[1] (moves, trades from the Teams page)",2026-09-14,unverified
+2020,m02,,,My Ball Zach Ertz,Brendan Wheeler,53,2,,,,page,0,"pagescrape:seasons[8].standings[2] (moves, trades from the Teams page)",2026-09-14,unverified
+2020,m06,,,CRAIG JENNINGS,Greg,29,1,,,,page,0,"pagescrape:seasons[8].standings[3] (moves, trades from the Teams page)",2026-09-14,unverified
+2020,m03,,,ARMAND HAMMER,Armand,47,0,,,,page,0,"pagescrape:seasons[8].standings[4] (moves, trades from the Teams page)",2026-09-14,unverified
+2020,m09,,,Randy Savage,Randy,19,0,,,,page,0,"pagescrape:seasons[8].standings[5] (moves, trades from the Teams page)",2026-09-14,unverified
+2020,m11,,,The Chatih Team,Bobby,27,0,,,,page,0,"pagescrape:seasons[8].standings[6] (moves, trades from the Teams page)",2026-09-14,unverified
+2020,m01,,,BYE WEEK,mina f,39,0,,,,page,0,"pagescrape:seasons[8].standings[7] (moves, trades from the Teams page)",2026-09-14,unverified
+2020,m08,,,House Slaughter,Jimmy,18,1,,,,page,0,"pagescrape:seasons[8].standings[8] (moves, trades from the Teams page)",2026-09-14,unverified
+2020,m10,,,The Commish,ramez,16,0,,,,page,0,"pagescrape:seasons[8].standings[9] (moves, trades from the Teams page)",2026-09-14,unverified
+2020,m04,,,Goon Squad,Daniel,42,0,,,,page,0,"pagescrape:seasons[8].standings[10] (moves, trades from the Teams page)",2026-09-14,unverified
+2020,m12,,,🏆😎🏆,C. Aquino,26,1,,,,page,0,"pagescrape:seasons[8].standings[11] (moves, trades from the Teams page)",2026-09-14,unverified
+2021,m03,,,ARMAND HAMMER,Armand,50,0,,,,page,0,"pagescrape:seasons[9].standings[0] (moves, trades from the Teams page)",2026-09-14,unverified
+2021,m10,,,The Commish 🏆,ramez,15,0,,,,page,0,"pagescrape:seasons[9].standings[1] (moves, trades from the Teams page)",2026-09-14,unverified
+2021,m05,,,OMICKRON,michael,27,1,,,,page,0,"pagescrape:seasons[9].standings[2] (moves, trades from the Teams page)",2026-09-14,unverified
+2021,m04,,,Goon Squad,Daniel,28,0,,,,page,0,"pagescrape:seasons[9].standings[3] (moves, trades from the Teams page)",2026-09-14,unverified
+2021,m11,,,The Chatih Team 🏆,Bobby,26,1,,,,page,0,"pagescrape:seasons[9].standings[4] (moves, trades from the Teams page)",2026-09-14,unverified
+2021,m01,,,PFIZER GANG,mina f,52,0,,,,page,0,"pagescrape:seasons[9].standings[5] (moves, trades from the Teams page)",2026-09-14,unverified
+2021,m02,,,Hot Chubb Time Machine,Brendan Wheeler,61,2,,,,page,0,"pagescrape:seasons[9].standings[6] (moves, trades from the Teams page)",2026-09-14,unverified
+2021,m08,,,House Slaughter,Jimmy,20,0,,,,page,0,"pagescrape:seasons[9].standings[7] (moves, trades from the Teams page)",2026-09-14,unverified
+2021,m12,,,🏆😎🏆,C. Aquino,27,0,,,,page,0,"pagescrape:seasons[9].standings[8] (moves, trades from the Teams page)",2026-09-14,unverified
+2021,m07,,,🦁👑🏆,Javier,8,0,,,,page,0,"pagescrape:seasons[9].standings[9] (moves, trades from the Teams page)",2026-09-14,unverified
+2021,m09,,,Randy Savage,Randy,17,0,,,,page,0,"pagescrape:seasons[9].standings[10] (moves, trades from the Teams page)",2026-09-14,unverified
+2021,m06,,,CRAIG JENNINGS,Greg,22,0,,,,page,0,"pagescrape:seasons[9].standings[11] (moves, trades from the Teams page)",2026-09-14,unverified
+2022,m12,,,🏆 🏆 🏆,C. Aquino,63,2,,,,page,0,"pagescrape:seasons[10].standings[0] (moves, trades from the Teams page)",2026-09-14,unverified
+2022,m11,,,The Chatih Team 🏆,Bobby,29,0,,,,page,0,"pagescrape:seasons[10].standings[1] (moves, trades from the Teams page)",2026-09-14,unverified
+2022,m10,,,King Ramses,ramez,12,0,,,,page,0,"pagescrape:seasons[10].standings[2] (moves, trades from the Teams page)",2026-09-14,unverified
+2022,m01,,,HASBALLERS,mina f,45,1,,,,page,0,"pagescrape:seasons[10].standings[3] (moves, trades from the Teams page)",2026-09-14,unverified
+2022,m02,,,Najee By Nature,Brendan Wheeler,30,2,,,,page,0,"pagescrape:seasons[10].standings[4] (moves, trades from the Teams page)",2026-09-14,unverified
+2022,m03,,,ARMAND HAMMER,Armand,31,0,,,,page,0,"pagescrape:seasons[10].standings[5] (moves, trades from the Teams page)",2026-09-14,unverified
+2022,m04,,,Goon Squad,Daniel,39,0,,,,page,0,"pagescrape:seasons[10].standings[6] (moves, trades from the Teams page)",2026-09-14,unverified
+2022,m05,,,DIESEL,michael,25,2,,,,page,0,"pagescrape:seasons[10].standings[7] (moves, trades from the Teams page)",2026-09-14,unverified
+2022,m06,,,CRAIG JENNINGS,Greg,28,0,,,,page,0,"pagescrape:seasons[10].standings[8] (moves, trades from the Teams page)",2026-09-14,unverified
+2022,m07,,,🦁👑🏆,Javier,7,1,,,,page,0,"pagescrape:seasons[10].standings[9] (moves, trades from the Teams page)",2026-09-14,unverified
+2022,m08,,,House Slaughter,Jimmy,23,0,,,,page,0,"pagescrape:seasons[10].standings[10] (moves, trades from the Teams page)",2026-09-14,unverified
+2022,m09,,,Randy Savage,Randy,15,2,,,,page,0,"pagescrape:seasons[10].standings[11] (moves, trades from the Teams page)",2026-09-14,unverified
+2023,m12,,,🏆 🏆 🏆 🏆,C. Aquino,60,2,,,,page,0,"pagescrape:seasons[11].standings[0] (moves, trades from the Teams page)",2026-09-14,unverified
+2023,m01,,,HASBALLERS,mina f,61,2,,,,page,0,"pagescrape:seasons[11].standings[1] (moves, trades from the Teams page)",2026-09-14,unverified
+2023,m09,,,Randy Savage 🥈 🥉,Randy,25,1,,,,page,0,"pagescrape:seasons[11].standings[2] (moves, trades from the Teams page)",2026-09-14,unverified
+2023,m06,,,CRAIG JENNINGS,Greg,16,0,,,,page,0,"pagescrape:seasons[11].standings[3] (moves, trades from the Teams page)",2026-09-14,unverified
+2023,m10,,,King Ramses 🏆,ramez,11,0,,,,page,0,"pagescrape:seasons[11].standings[4] (moves, trades from the Teams page)",2026-09-14,unverified
+2023,m07,,,AJ’s Nose Ring,Javier,12,0,,,,page,0,"pagescrape:seasons[11].standings[5] (moves, trades from the Teams page)",2026-09-14,unverified
+2023,m11,,,AJs Invoice,Bobby,34,0,,,,page,0,"pagescrape:seasons[11].standings[6] (moves, trades from the Teams page)",2026-09-14,unverified
+2023,m05,,,DIESEL,michael,20,1,,,,page,0,"pagescrape:seasons[11].standings[7] (moves, trades from the Teams page)",2026-09-14,unverified
+2023,m02,,,Gus Bus,Brendan Wheeler,23,1,,,,page,0,"pagescrape:seasons[11].standings[8] (moves, trades from the Teams page)",2026-09-14,unverified
+2023,m03,,,ARMAND HAMMER,Armand,16,0,,,,page,0,"pagescrape:seasons[11].standings[9] (moves, trades from the Teams page)",2026-09-14,unverified
+2023,m08,,,House Slaughter,Jimmy,10,1,,,,page,0,"pagescrape:seasons[11].standings[10] (moves, trades from the Teams page)",2026-09-14,unverified
+2023,m04,,,Goon Squad,Daniel,35,0,,,,page,0,"pagescrape:seasons[11].standings[11] (moves, trades from the Teams page)",2026-09-14,unverified
