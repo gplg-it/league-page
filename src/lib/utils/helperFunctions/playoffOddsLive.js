@@ -7,9 +7,10 @@ import archive from '$lib/data/yahooArchive.json';
 import { simulatePlayoffOdds, estimateVarianceComponents } from './playoffOdds';
 import { predictScores } from './predictOptimalScore';
 
-// Weight on Sleeper's projected optimal lineup for a team-week. Kept at 0 (team model only, the
-// version backtested on 2012-2023) until the 2024-2025 Sleeper backtest sets it.
-export const PROJECTION_WEIGHT = 0;
+// Weight on Sleeper's projected optimal lineup for a team-week (1 = projections only).
+// Set from the 2024-2025 Sleeper backtest (/mnt/project-files/playoff-odds/03-projection-blend-report.md):
+// w = 1 minimised Brier score and log loss for game outcomes and playoff odds in both seasons.
+export const PROJECTION_WEIGHT = 1;
 export const SIMS = 10000;
 
 // Ratio of true-talent spread to weekly noise, from the Yahoo archive (scale-free, so it carries over
@@ -77,12 +78,21 @@ export const computeLivePlayoffOdds = ({ matchupsData, leagueData, nflState, ros
 	let projections = null;
 	if (PROJECTION_WEIGHT > 0 && players && rosters) {
 		projections = new Map();
+		// Same rule as the backtest: the next week uses its own projected optimal lineup; every later
+		// week (including the playoffs) uses the average of the projected lineups for the three weeks
+		// up to and including the next one, so far-off weeks lean on near-term projections only.
+		const next = currentWeek;
+		const recent = [next - 2, next - 1, next].filter((w) => w >= 1);
 		for (const t of teamList) {
 			const roster = rosters[t];
 			if (!roster?.players) continue;
 			const rp = roster.players.filter((id) => players[id]).map((id) => ({ pos: players[id].pos, wi: players[id].wi }));
+			const nextProj = predictScores(rp, next, leagueData);
+			const recentVals = recent.map((w) => predictScores(rp, w, leagueData)).filter((v) => v > 0);
+			const later = recentVals.length ? recentVals.reduce((a, b) => a + b, 0) / recentVals.length : null;
 			const byWeek = {};
-			for (let w = currentWeek; w <= playoffStart + 3; w++) byWeek[w] = predictScores(rp, w, leagueData);
+			if (nextProj > 0) byWeek[next] = nextProj;
+			if (later) for (let w = next + 1; w <= playoffStart + 3; w++) byWeek[w] = later;
 			projections.set(t, byWeek);
 		}
 	}

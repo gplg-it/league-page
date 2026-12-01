@@ -107,8 +107,13 @@
 		</div>
 		<p class="note">
 			Odds from 10,000 simulations of the rest of the season and the playoff bracket, using results through week {odds.currentWeek - 1}.
-			Each team's scoring level is its average shrunk toward the league average; seeds go by record, then points-for.
-			On the 2012–2023 seasons this method beat "current standings plus coin flips" at every checkpoint tested.
+			{#if odds.projectionWeight > 0}
+				Each team's expected score comes from Sleeper's projections for its best possible lineup, scored with this league's settings, so the odds move as projections update.
+				On the 2024–2025 seasons this beat a scoring-average model for both game outcomes and playoff odds.
+			{:else}
+				Each team's scoring level is its average shrunk toward the league average.
+			{/if}
+			Seeds go by record, then points-for.
 			{#if !odds.titleModelled}Title odds are shown only for the six-team, one-week-per-round bracket the league has used.{/if}
 		</p>
 	{:else}
