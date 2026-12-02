@@ -324,7 +324,7 @@
 
 <div class="powerWrapper">
     <h2>Power Index</h2>
-    <p class="description">Composite dominance ranking based on win rate, all-play, consistency, and lineup efficiency</p>
+    <p class="description">Composite dominance ranking: win rate 35%, all-play 30%, consistency 20%, lineup efficiency 15%. Efficiency exists only for Sleeper seasons (2024–); managers without it are scored on the other three, reweighted to 100.</p>
 
     <div class="viewToggle">
         <button class="viewBtn" class:active={!showCompare} onclick={() => showCompare = false}>Rankings</button>
@@ -370,7 +370,7 @@
                     { label: 'Win %', a: a.winPct, b: b.winPct },
                     { label: 'All-Play %', a: a.allPlayPct, b: b.allPlayPct },
                     { label: 'Consistency', a: a.consistency, b: b.consistency },
-                    { label: 'Efficiency', a: a.efficiency, b: b.efficiency },
+                    { label: 'Efficiency', a: a.efficiency ?? '—', b: b.efficiency ?? '—' },
                     { label: 'Avg Pts', a: a.avgPoints, b: b.avgPoints },
                 ]}
                 <div class="compareStats">
@@ -401,7 +401,7 @@
                         <span>Win: {mgr.winPct}%</span>
                         <span>All-Play: {mgr.allPlayPct}%</span>
                         <span>Consistency: {mgr.consistency}%</span>
-                        <span>Efficiency: {mgr.efficiency}%</span>
+                        <span>Efficiency: {mgr.efficiency !== null && mgr.efficiency !== undefined ? `${mgr.efficiency}%` : '—'}</span>
                     </div>
                     <div class="statRow">
                         <span>Avg: {mgr.avgPoints}</span>

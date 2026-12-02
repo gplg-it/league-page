@@ -31,7 +31,7 @@
         { name: "Avg Pts", field: "avgPoints" },
         { name: "Std Dev", field: "stdDev" },
         { name: "Consistency", field: "consistency" },
-        { name: "Efficiency %", field: "efficiency" },
+        { name: "Efficiency % (Sleeper)", field: "efficiency" },
         { name: "Best Week", field: "bestWeek" },
         { name: "Worst Week", field: "worstWeek" },
         { name: "Win %", field: "winRate" },
@@ -85,7 +85,10 @@
 
     let efficiencyGraph = $derived.by(() => {
         if(!managers.length) return null;
-        const sorted = [...managers].sort((a, b) => parseFloat(b.efficiency) - parseFloat(a.efficiency));
+        // Efficiency needs Sleeper's optimal-lineup points, so managers with no Sleeper season are left out.
+        const sorted = managers.filter(m => m.efficiency !== null && m.efficiency !== undefined)
+            .sort((a, b) => parseFloat(b.efficiency) - parseFloat(a.efficiency));
+        if(!sorted.length) return null;
         return {
             stats: sorted.map(m => parseFloat(m.efficiency)),
             labels: sorted.map(m => getName(m.managerID)),
@@ -567,7 +570,7 @@
                         <Cell class="center">{mgr.losses}</Cell>
                         <Cell class="center">{mgr.gamesPlayed}</Cell>
                         {#each columns as col}
-                            <Cell class="center">{mgr[col.field]}</Cell>
+                            <Cell class="center">{mgr[col.field] ?? '—'}</Cell>
                         {/each}
                     </Row>
                 {/each}
@@ -603,7 +606,7 @@
             <div class="graphCard">
                 <div class="graphHeader">
                     <div class="graphDot" style="background: #5bb974"></div>
-                    <div class="graphTitle">Lineup Efficiency (Actual vs Optimal)</div>
+                    <div class="graphTitle">Lineup Efficiency (Actual vs Optimal, Sleeper seasons 2024–)</div>
                 </div>
                 {#each efficiencyGraph.labels as label, i}
                     {@const medal = getMedalColor(i)}
