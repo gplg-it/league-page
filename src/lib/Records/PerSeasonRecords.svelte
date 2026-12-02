@@ -82,7 +82,7 @@
                     rosterID,
                     fpts: round(season.fpts),
                 }
-                if(season.potentialPoints) {
+                if(season.potentialPoints > 0) {
                     lineupIQ.iq = round(season.fpts / season.potentialPoints * 100);
                     lineupIQ.potentialPoints = round(season.potentialPoints);
                 }
