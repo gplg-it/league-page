@@ -1,7 +1,7 @@
 <script>
 	import LinearProgress from '@smui/linear-progress';
 	import { getNflState, leagueName, getAwards, getLeagueTeamManagers, getLeagueData, homepageText, managers, gotoManager, enableBlog, waitForAll, dues } from '$lib/utils/helper';
-	import { Transactions, PowerRankings, HomePost} from '$lib/components';
+	import { Transactions, PowerRankings, PlayoffOdds, HomePost} from '$lib/components';
 	import { getAvatarFromTeamManagers, getTeamFromTeamManagers } from '$lib/utils/helperFunctions/universalFunctions';
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
@@ -754,6 +754,12 @@
 		<div class="contentGrid">
 			<div class="mainContent">
 				<div class="sectionHeader">
+					<h3>Playoff Race</h3>
+					<div class="sectionHeaderLine"></div>
+				</div>
+				<PlayoffOdds />
+
+				<div class="sectionHeader" style="margin-top: 2em;">
 					<h3>Power Rankings</h3>
 					<div class="sectionHeaderLine"></div>
 				</div>
