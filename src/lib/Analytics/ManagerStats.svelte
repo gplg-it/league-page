@@ -40,16 +40,15 @@
 
     let leagueStats = $derived.by(() => {
         if(!managers.length) return null;
-        const avg = (arr) => arr.reduce((s, v) => s + v, 0) / arr.length;
-        const pts = managers.map(m => parseFloat(m.avgPoints));
-        const wins = managers.reduce((s, m) => s + parseInt(m.wins), 0);
+        // Weekly team scores, and the average of every one of them (not an average of managers' averages).
         const games = managers.reduce((s, m) => s + parseInt(m.gamesPlayed), 0);
+        const totalPoints = managers.reduce((s, m) => s + parseFloat(m.totalPoints), 0);
         const topScorer = managers.reduce((best, m) => parseFloat(m.avgPoints) > parseFloat(best.avgPoints) ? m : best, managers[0]);
         const bestWinRate = managers.reduce((best, m) => parseFloat(m.winRate) > parseFloat(best.winRate) ? m : best, managers[0]);
         const mostConsistent = managers.reduce((best, m) => parseFloat(m.consistency) > parseFloat(best.consistency) ? m : best, managers[0]);
         const bestBoom = managers.reduce((best, m) => parseFloat(m.bestWeek) > parseFloat(best.bestWeek) ? m : best, managers[0]);
         return {
-            leagueAvg: avg(pts).toFixed(1),
+            leagueAvg: games ? (totalPoints / games).toFixed(2) : '—',
             totalGames: games,
             topScorer: { name: getName(topScorer.managerID), val: topScorer.avgPoints },
             bestWinRate: { name: getName(bestWinRate.managerID), val: bestWinRate.winRate },
@@ -465,7 +464,7 @@
             <div class="highlightCard">
                 <div class="cardIcon">&#x1F3C8;</div>
                 <div class="cardValue">{leagueStats.totalGames}</div>
-                <div class="cardLabel">Total Games</div>
+                <div class="cardLabel">Weekly Scores</div>
             </div>
             <div class="highlightCard">
                 <div class="cardValue">{leagueStats.leagueAvg}</div>
