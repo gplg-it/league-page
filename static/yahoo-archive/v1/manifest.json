@@ -12,6 +12,7 @@
   "pipeline/import_page_scrape.py",
   "pipeline/yahoo_api_extract.py auth|discover|fetch|parse",
   "pipeline/seed_curated.py (first time only)",
+  "pipeline/derive_missing_weeks.py (rebuilds a fully missing regular-season week from final standings)",
   "pipeline/build_db.py",
   "pipeline/export_site_data.py"
  ],

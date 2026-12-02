@@ -1,7 +1,7 @@
 /*   STEP 1   */
 export const leagueID = "1399924711089033216";
 export const leagueName = "The League 2.0";
-export const dues = 100;
+export const dues = 200;
 export const dynasty = false;
 export const enableBlog = false;
 
