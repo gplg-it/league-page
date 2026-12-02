@@ -6,8 +6,17 @@ export const dynasty = false;
 export const enableBlog = false;
 
 /*   HOMEPAGE HERO   */
-// Optional licensed background video for the landing page: a file in /static, e.g. "/hero-pov.mp4".
-// Left null, the animated first-person helmet scene plays instead.
+// Optional licensed background videos for the landing page: files in /static, e.g. ["/hero/clip-1.mp4", "/hero/clip-2.mp4"].
+// They autoplay muted, one after another, and loop back to the first. Record each clip's source and license in static/hero/LICENSES.md.
+// Left empty, the animated first-person helmet scene plays instead.
+export const heroVideos = [
+	"/hero/mixkit-42561.mp4",
+	"/hero/mixkit-42560.mp4",
+	"/hero/pexels-34396408.mp4",
+	"/hero/mixkit-42563.mp4",
+	"/hero/mixkit-42564.mp4"
+];
+// Older single-video setting, still honored if heroVideos is empty.
 export const heroVideo = null;
 
 /*   PLAYOFF COUNTDOWN   */
