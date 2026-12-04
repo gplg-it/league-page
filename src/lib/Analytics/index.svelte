@@ -9,6 +9,7 @@
     import PowerIndex from './PowerIndex.svelte';
     import MediaWall from './MediaWall.svelte';
     import RulesEvolution from './RulesEvolution.svelte';
+    import Championships from './Championships.svelte';
     import { getLeagueAnalytics } from '$lib/utils/helper';
     import { excludeFormerManagers } from '$lib/stores';
 
@@ -120,6 +121,7 @@
     const tabs = [
         { key: 'rules', label: 'Rules Evolution' },
         { key: 'manager', label: 'Performance' },
+        { key: 'titles', label: 'Championships' },
         { key: 'power', label: 'Power Index' },
         { key: 'h2h', label: 'Head-to-Head' },
         { key: 'streaks', label: 'Records' },
@@ -304,6 +306,8 @@
         <RulesEvolution {allSeasons} />
     {:else if display === "media"}
         <MediaWall />
+    {:else if display === "titles"}
+        <Championships {leagueTeamManagers} {excluded} />
     {:else if filteredManagerAnalytics && Object.keys(filteredManagerAnalytics).length > 0}
         {#if display === "manager"}
             <ManagerStats managerAnalytics={filteredManagerAnalytics} {leagueTeamManagers} luckAnalysis={filteredLuckAnalysis} />
