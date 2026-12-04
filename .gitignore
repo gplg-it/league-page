@@ -11,3 +11,7 @@ static/smui.css
 build
 .vercel_build_output
 scripts/league-data/
+
+# Python bytecode from the yahoo-archive pipeline
+__pycache__/
+*.pyc

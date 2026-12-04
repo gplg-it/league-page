@@ -43,17 +43,16 @@
                 losses: leagueManagerRecord.losses,
             })
 
-            let lineupIQ = {
-                managerID: key,
-                fpts: round(leagueManagerRecord.fptsFor),
+            // Potential points exist only for the Sleeper seasons, so Lineup IQ compares the
+            // points from those seasons only (potentialFptsFor) and skips managers without them.
+            if(leagueManagerRecord.potentialPoints > 0 && leagueManagerRecord.potentialFptsFor > 0) {
+                lineupIQs.push({
+                    managerID: key,
+                    fpts: round(leagueManagerRecord.potentialFptsFor),
+                    iq: round(leagueManagerRecord.potentialFptsFor / leagueManagerRecord.potentialPoints * 100),
+                    potentialPoints: round(leagueManagerRecord.potentialPoints),
+                });
             }
-
-            if(leagueManagerRecord.potentialPoints) {
-                lineupIQ.iq = round(leagueManagerRecord.fptsFor / leagueManagerRecord.potentialPoints * 100);
-                lineupIQ.potentialPoints = round(leagueManagerRecord.potentialPoints);
-            }
-
-            lineupIQs.push(lineupIQ)
         
             fptsHistories.push({
                 managerID: key,
