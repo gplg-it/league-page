@@ -146,7 +146,8 @@ const seedOrder = (teams, rec) =>
  *                     (0 = team model only; the weight must come from a backtest),
  *   playoffWeeks:     optional [quarterfinalWeek, semifinalWeek, finalWeek] so playoff rounds can use projections
  * }
- * Returns Map team -> { pPlayoffs, pBye, pTitle, level, avgSeed }.
+ * Returns Map team -> { pPlayoffs, pBye, pTitle, level, avgSeed, pSeed[], pMiss, record }.
+ * record is the team's actual record from the games already played (before any simulation).
  */
 export const simulatePlayoffOdds = (opts) => {
 	const { teams, played, remaining, playoffTeams = 6, sigma2, tau2, lambda = 1, sims = 10000, seed = 12345,
@@ -171,7 +172,7 @@ export const simulatePlayoffOdds = (opts) => {
 		if (g.pa > g.pb) { A.w++; B.l++; } else if (g.pb > g.pa) { B.w++; A.l++; } else { A.t++; B.t++; }
 	}
 
-	const cnt = new Map(teams.map((t) => [t, { po: 0, bye: 0, title: 0, seedSum: 0 }]));
+	const cnt = new Map(teams.map((t) => [t, { po: 0, bye: 0, title: 0, seedSum: 0, seeds: new Array(playoffTeams).fill(0) }]));
 	const lv = new Map();
 	for (let s = 0; s < sims; s++) {
 		// Parameter uncertainty: draw each team's true level from its posterior.
@@ -199,6 +200,7 @@ export const simulatePlayoffOdds = (opts) => {
 			const c = cnt.get(t);
 			c.po++;
 			c.seedSum += i + 1;
+			c.seeds[i]++;
 		});
 		if (!bracketKnown) continue;
 		const [s1, s2, s3, s4, s5, s6] = field;
@@ -217,6 +219,11 @@ export const simulatePlayoffOdds = (opts) => {
 			pBye: bracketKnown ? c.bye / sims : null,
 			pTitle: bracketKnown ? c.title / sims : null,
 			avgSeed: c.po ? c.seedSum / c.po : null,
+			// pSeed[k] = share of simulations in which the team finished as seed k + 1.
+			// Together with pMiss these sum to 1 for every team.
+			pSeed: c.seeds.map((n) => n / sims),
+			pMiss: 1 - c.po / sims,
+			record: { ...base.get(t) },
 			level: levels.get(t).level,
 			rawMean: levels.get(t).rawMean,
 		});

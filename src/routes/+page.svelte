@@ -2,6 +2,7 @@
 	import LinearProgress from '@smui/linear-progress';
 	import { getNflState, leagueName, getAwards, getLeagueTeamManagers, getLeagueData, homepageText, managers, gotoManager, enableBlog, waitForAll, dues } from '$lib/utils/helper';
 	import { Transactions, PowerRankings, PlayoffOdds, HomePost} from '$lib/components';
+	import ProjectionBoard from '$lib/PlayoffOdds/ProjectionBoard.svelte';
 	import { getAvatarFromTeamManagers, getTeamFromTeamManagers } from '$lib/utils/helperFunctions/universalFunctions';
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
@@ -43,6 +44,15 @@
 		width: 100%;
 		background: #0f1113;
 	}
+
+	/* ── Live projection board ── */
+	.boardSection {
+		position: relative;
+		z-index: 3;
+		padding: 0 1.25em 2.5em;
+		margin-top: -1.5em;
+	}
+	#playoff-race { scroll-margin-top: 80px; }
 
 	/* ── Cinematic Hero ── */
 	.heroWrap {
@@ -453,6 +463,7 @@
 
 	.mainContent {
 		padding: 0 1em 3em;
+		min-width: 0; /* let wide tables scroll inside their own wrapper instead of widening the page */
 	}
 
 	.sideContent {
@@ -598,6 +609,11 @@
 				</a>
 			</div>
 		</div>
+	</div>
+
+	<!-- ═══ LIVE PROJECTION BOARD ═══ -->
+	<div class="boardSection">
+		<ProjectionBoard />
 	</div>
 
 	<!-- ═══ CHAMPION + STATS ═══ -->
@@ -753,7 +769,7 @@
 	<div class="lightSection">
 		<div class="contentGrid">
 			<div class="mainContent">
-				<div class="sectionHeader">
+				<div class="sectionHeader" id="playoff-race">
 					<h3>Playoff Race</h3>
 					<div class="sectionHeaderLine"></div>
 				</div>
