@@ -1,6 +1,6 @@
 {
  "release": "rel. 1.01",
- "generated": "2026-12-01",
+ "generated": "2026-12-02",
  "manifest": "/yahoo-archive/v1/manifest.json",
  "tables": {
   "final_seasons": {
@@ -20,7 +20,7 @@
    "url": "/yahoo-archive/v1/final_standings.json"
   },
   "final_matchups": {
-   "rows": 1026,
+   "rows": 1038,
    "url": "/yahoo-archive/v1/final_matchups.json"
   },
   "final_draft_picks": {

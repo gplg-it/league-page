@@ -16,7 +16,8 @@ export const getNflState = async () => {
 
 	if (res.ok) {
 		nflState.update(() => data);
-		setCached('nflState', data);
+		// The current week drives which results count as final, so re-check it often.
+		setCached('nflState', data, 15 * 60 * 1000);
 		return data;
 	} else {
 		throw new Error(data);

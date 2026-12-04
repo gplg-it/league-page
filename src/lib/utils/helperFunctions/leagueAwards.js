@@ -4,13 +4,13 @@ import { waitForAll } from './multiPromise';
 import { get } from 'svelte/store';
 import { awards } from '$lib/stores';
 import { getCached, setCached } from './cache';
-import { yahooPodiums } from './yahooHistoricalData';
+import { yahooHistoricalSeasons, yahooManagersByYear, yahooSeasonStandings } from './yahooHistoricalData';
 
 export const getAwards = async () => {
 	if(get(awards).length) {
 		return get(awards);
 	}
-	const cached = getCached('awards');
+	const cached = getCached('awards_v2');
 	if(cached) {
 		awards.update(() => cached);
 		return cached;
@@ -19,13 +19,11 @@ export const getAwards = async () => {
 
 	let previousSeasonID = leagueData.status == "complete" ? leagueData.league_id : leagueData.previous_league_id;
 
-	const sleeperPodiums = await getPodiums(previousSeasonID);
-	// Yahoo years (2012-2023) come from the Yahoo archive: champion, runner-up and third only.
-	const sleeperYears = new Set(sleeperPodiums.map(p => parseInt(p.year)));
-	const podiums = [...sleeperPodiums, ...yahooPodiums.filter(p => !sleeperYears.has(p.year))];
+	const podiums = [...await getPodiums(previousSeasonID), ...getYahooPodiums()]
+		.sort((a, b) => b.year - a.year);
 
 	awards.update(() => podiums);
-	setCached('awards', podiums);
+	setCached('awards_v2', podiums);
 
 	return podiums;
 }
@@ -74,13 +72,42 @@ const getPodiums = async (previousSeasonID) => {
 
 		const podium = {
 			year,
+			platform: 'sleeper',
 			champion,
 			second,
 			third,
 			divisions: divisionArr,
-			toilet
+			toilet,
+			toiletRecorded: true,
 		}
 		podiums.push(podium);
+	}
+	return podiums;
+}
+
+// Yahoo seasons (2012-2023) from the Yahoo archive. Champion, runner-up and third come from the
+// archive's season records; the regular-season champion is the archive's #1 playoff seed. The
+// archive has no toilet bowl results, so none is shown.
+const getYahooPodiums = () => {
+	const podiums = [];
+	for (const season of yahooHistoricalSeasons) {
+		const year = String(season.year);
+		const members = yahooManagersByYear[year] || [];
+		const rosterOf = (managerID) => members.find(m => m.managerID === managerID)?.rosterID ?? null;
+		const standings = yahooSeasonStandings[year] || [];
+		const teamNames = Object.fromEntries(standings.map(r => [rosterOf(r.managerID), r.teamName]));
+		const topSeed = standings.find(r => r.playoffSeed === 1);
+		podiums.push({
+			year,
+			platform: 'yahoo',
+			champion: rosterOf(season.champion),
+			second: rosterOf(season.runnerUp),
+			third: rosterOf(season.third),
+			divisions: topSeed ? [{ name: null, wins: topSeed.wins, points: topSeed.fpts, rosterID: rosterOf(topSeed.managerID) }] : [],
+			toilet: null,
+			toiletRecorded: false,
+			teamNames,
+		});
 	}
 	return podiums;
 }
@@ -147,8 +174,10 @@ const buildDivisionsAndManagers = ({previousRosters, leagueMetadata, numDivision
 	for(const rosterID in previousRosters) {
 		const rSettings = previousRosters[rosterID].settings;
         const div = !rSettings.division || rSettings.division > numDivisions ? 1 : rSettings.division;
-		if(rSettings.wins > divisions[div].wins || (rSettings.wins == divisions[div].wins && (rSettings.fpts  + rSettings.fpts_decimal / 100)  == divisions[div].points)) {
-			divisions[div].points = rSettings.fpts  + rSettings.fpts_decimal / 100;
+		const points = rSettings.fpts + (rSettings.fpts_decimal || 0) / 100;
+		// best record wins the division; points for breaks a tie in wins
+		if(rSettings.wins > divisions[div].wins || (rSettings.wins == divisions[div].wins && points > divisions[div].points)) {
+			divisions[div].points = points;
 			divisions[div].wins = rSettings.wins;
 			divisions[div].rosterID = rosterID;
 		}

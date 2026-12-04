@@ -3,7 +3,6 @@
     import { getLeagueRecords, getLeagueTransactions } from '$lib/utils/helper';
     import AllTimeRecords from './AllTimeRecords.svelte';
     import PerSeasonRecords from './PerSeasonRecords.svelte';
-    import { YAHOO_FIRST_SEASON, YAHOO_LAST_SEASON } from '$lib/utils/helperFunctions/yahooHistoricalData';
 
     let {leagueData, totals, stale, leagueTeamManagers} = $props();;
 
@@ -75,14 +74,6 @@
         text-align: center;
     }
 
-    .historyNote {
-        text-align: center;
-        font-size: 0.8em;
-        color: var(--g999);
-        max-width: 640px;
-        margin: 0.8em auto 0;
-    }
-
     /* Button Styling */
     .buttonHolder {
         text-align: center;
@@ -136,10 +127,6 @@
         </Group>
     </div>
 
-    <p class="historyNote">
-        Includes the Yahoo years {YAHOO_FIRST_SEASON}–{YAHOO_LAST_SEASON} from the league archive. Yahoo week 10 of 2018 and 2022 was not captured,
-        and Yahoo lineups were not captured, so Lineup IQ and transactions cover Sleeper seasons only.
-    </p>
     {#if display == "allTime"}
         {#if leagueWeekHighs?.length}
             <AllTimeRecords transactionTotals={totals} {allTimeClosestMatchups} {allTimeBiggestBlowouts} {leagueManagerRecords} {leagueWeekHighs} {leagueWeekLows} {leagueTeamManagers} {mostSeasonLongPoints} {leastSeasonLongPoints} {key} />

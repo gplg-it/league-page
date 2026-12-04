@@ -1,7 +1,7 @@
 <script>
 	import LinearProgress from '@smui/linear-progress';
-	import { getNflState, leagueName, getAwards, getLeagueTeamManagers, homepageText, managers, gotoManager, enableBlog, waitForAll, dues } from '$lib/utils/helper';
-	import { Transactions, PowerRankings, HomePost} from '$lib/components';
+	import { getNflState, leagueName, getAwards, getLeagueTeamManagers, getLeagueData, homepageText, managers, gotoManager, enableBlog, waitForAll, dues } from '$lib/utils/helper';
+	import { Transactions, PowerRankings, PlayoffOdds, HomePost} from '$lib/components';
 	import { getAvatarFromTeamManagers, getTeamFromTeamManagers } from '$lib/utils/helperFunctions/universalFunctions';
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
@@ -19,6 +19,10 @@
 	const nflState = getNflState();
 	const podiumsData = getAwards();
 	const leagueTeamManagersData = getLeagueTeamManagers();
+	const leagueData = getLeagueData();
+
+	// Points per reception in the current league's scoring settings
+	const pprLabel = (rec) => rec == 0.5 ? '½' : rec == 1 ? 'Full' : rec == 0 ? 'No' : String(rec);
 
 	const featureCards = [
 		{ href: '/analytics', icon: 'chart', title: 'Analytics', desc: 'Advanced stats, trends, and power rankings' },
@@ -635,7 +639,7 @@
 					<div class="statLabel">Managers</div>
 				</div>
 				<div class="statCard">
-					<div class="statNum">15+</div>
+					<div class="statNum">{#await leagueTeamManagersData}…{:then ltm}{Object.keys(ltm.teamManagersMap).length}{:catch}–{/await}</div>
 					<div class="statLabel">Seasons</div>
 				</div>
 				<div class="statCard">
@@ -643,7 +647,7 @@
 					<div class="statLabel">Buy-In</div>
 				</div>
 				<div class="statCard">
-					<div class="statNum">&frac12;</div>
+					<div class="statNum">{#await leagueData}…{:then ld}{pprLabel(ld?.scoring_settings?.rec)}{:catch}–{/await}</div>
 					<div class="statLabel">PPR</div>
 				</div>
 			</div>
@@ -750,6 +754,12 @@
 		<div class="contentGrid">
 			<div class="mainContent">
 				<div class="sectionHeader">
+					<h3>Playoff Race</h3>
+					<div class="sectionHeaderLine"></div>
+				</div>
+				<PlayoffOdds />
+
+				<div class="sectionHeader" style="margin-top: 2em;">
 					<h3>Power Rankings</h3>
 					<div class="sectionHeaderLine"></div>
 				</div>

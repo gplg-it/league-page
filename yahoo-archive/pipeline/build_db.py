@@ -263,15 +263,12 @@ def coverage_counts(merged):
 
 SITE_CONSUMERS = {
     "final_seasons": ["src/lib/data/yahooArchive.json#seasons", "yahooHistoricalData.js: yahooHistoricalSeasons, getYahooLeagueSettings, getYahooScoringSettings",
-                      "leagueAnalytics.js: allSeasons -> Analytics tabs incl. Rules Evolution",
-                      "yahooHistoricalData.js: yahooPodiums -> leagueAwards.js (Awards page, manager trophy cases)"],
+                      "leagueAnalytics.js: allSeasons -> Analytics tabs incl. Rules Evolution"],
     "managers": ["src/lib/data/yahooArchive.json#managers", "yahooHistoricalData.js: yahooManagersByYear -> leagueTeamManagers.js teamManagersMap"],
     "final_standings": ["src/lib/data/yahooArchive.json#standings", "yahooHistoricalData.js: yahooSeasonStandings",
-                        "leagueAnalytics.js: managerSeasonMap", "weeklyRoastEngine.js: buildHistory (Roast Report history grid)",
-                        "leagueRecords.js: processYahooRegularSeason (Records page, Rivalry career bars, manager record awards)"],
+                        "leagueAnalytics.js: managerSeasonMap", "weeklyRoastEngine.js: buildHistory (Roast Report history grid)"],
     "final_matchups": ["src/lib/data/yahooArchive.json#games", "yahooHistoricalData.js: yahooMatchups (regular season) -> luck, head-to-head, streaks, close games",
-                       "yahooHistoricalData.js: yahooPlayoffGames -> leagueRecords.js processYahooPlayoffs (Records page, playoffs)",
-                       "rivalryMatchups.js: addYahooRivalryGames (Rivalry page, regular season)"],
+                       "yahooHistoricalData.js: yahooPlayoffGames (not rendered yet)"],
 }
 NOT_ON_SITE_YET = ["final_draft_picks", "record_book", "transactions", "transaction_players", "weekly_lineups",
                    "league_settings", "scoring_rules", "roster_positions", "final_teams"]
@@ -307,7 +304,9 @@ def write_manifest():
         "pipeline_order": [
             "pipeline/page_capture/*.py (browser capture, optional; produces data/source/yahooHistory.page-scrape.json)",
             "pipeline/import_page_scrape.py", "pipeline/yahoo_api_extract.py auth|discover|fetch|parse",
-            "pipeline/seed_curated.py (first time only)", "pipeline/build_db.py", "pipeline/export_site_data.py"],
+            "pipeline/seed_curated.py (first time only)",
+            "pipeline/derive_missing_weeks.py (rebuilds a fully missing regular-season week from final standings)",
+            "pipeline/build_db.py", "pipeline/export_site_data.py"],
         "source_tiers": {"api": "Yahoo Fantasy Sports API v2; authoritative once captured",
                          "page": "Yahoo league pages captured with a signed-in browser",
                          "derived": "computed by the pipeline; formula in source_ref",

@@ -2,7 +2,7 @@
 	import Matchup from "$lib/Matchups/Matchup.svelte";
 	import TradeTransaction from "$lib/Transactions/TradeTransaction.svelte";
 	import { getLeagueRecords, getLeagueTransactions, getRivalryMatchups, loadPlayers, round } from "$lib/utils/helper";
-	import { getRosterIDFromManagerIDAndYear, getAvatarFromTeamManagers, getTeamNameFromTeamManagers } from "$lib/utils/helperFunctions/universalFunctions";
+	import { getRosterIDFromManagerIDAndYear, getTeamFromManagerID } from "$lib/utils/helperFunctions/universalFunctions";
 	import LinearProgress from '@smui/linear-progress';
 	import { onMount } from "svelte";
 	import ComparissonBar from "./ComparissonBar.svelte";
@@ -43,7 +43,9 @@
     $: matchup = rivalry?.matchups[selected]?.matchup;
     $: displayWeek = rivalry?.matchups[selected]?.week;
     $: year = rivalry?.matchups[selected]?.year;
-    $: yahooScore = rivalry?.matchups[selected]?.score;
+    $: meeting = rivalry?.matchups[selected];
+    $: nameOne = playerOne ? getTeamFromManagerID(leagueTeamManagers, playerOne).name : '';
+    $: nameTwo = playerTwo ? getTeamFromManagerID(leagueTeamManagers, playerTwo).name : '';
     
     const setTradeHistory = (p1, p2) => {
         if(!p1 || !p2) {
@@ -113,39 +115,6 @@
         padding: 2em 0;
         max-width: 1000px;
     }
-    .yahooGame {
-        max-width: 520px;
-        margin: 0.5em auto 0;
-        padding: 0 1em;
-    }
-    .yahooSide {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 0.6em 0.8em;
-        border-bottom: 1px solid var(--aaa);
-    }
-    .yahooWinner .yahooPoints {
-        font-weight: 700;
-    }
-    .yahooAvatar {
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-    }
-    .yahooName {
-        flex: 1;
-        text-align: left;
-    }
-    .yahooPoints {
-        font-size: 1.3em;
-    }
-    .yahooNote {
-        font-size: 0.75em;
-        color: var(--g999);
-        text-align: center;
-        margin-top: 0.8em;
-    }
     h2 {
         text-align: center;
         font-size: 2.4em;
@@ -188,6 +157,37 @@
             font-size: 1.3em;
         }
     }
+    .scope {
+        text-align: center;
+        font-size: 0.85em;
+        color: var(--g999);
+        margin: -0.5em 0 1em;
+    }
+    .scoreOnly {
+        max-width: 420px;
+        margin: 0 auto 1.5em;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+    .scoreOnly .side {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 14px;
+        border: 1px solid var(--ddd);
+        border-radius: 6px;
+        background: var(--fff);
+    }
+    .scoreOnly .side.won {
+        border-color: var(--accent);
+        font-weight: 700;
+    }
+    .scoreOnly .pts {
+        font-variant-numeric: tabular-nums;
+    }
+    .scoreOnly .scope {
+        margin: 6px 0 0;
+    }
 </style>
 
 <h2>Rivalry</h2>
@@ -212,27 +212,23 @@
     {#if rivalry?.matchups.length > 0 }
         <div class="scoreBoard">
             <h3>Head to Head</h3>
+            <p class="scope">Regular season, 2012 to the present{rivalry.ties ? ` · ${rivalry.ties} tie${rivalry.ties == 1 ? '' : 's'}` : ''}</p>
             <!-- wins -->
-            <ComparissonBar sideOne={rivalry.wins.one} sideTwo={rivalry.wins.two} label="Wins" unit="wins" />
+            <ComparissonBar sideOne={rivalry.wins.one} sideTwo={rivalry.wins.two} label="Regular-season wins" unit="wins" />
             <!-- points -->
-            <ComparissonBar sideOne={parseFloat(round(rivalry.points.one))} sideTwo={parseFloat(round(rivalry.points.two))} label="Points" unit="pts" />
+            <ComparissonBar sideOne={parseFloat(round(rivalry.points.one))} sideTwo={parseFloat(round(rivalry.points.two))} label="Regular-season points" unit="pts" />
+            {#if rivalry.postseason?.games}
+                <ComparissonBar sideOne={rivalry.postseason.wins.one} sideTwo={rivalry.postseason.wins.two} label="Playoff and placement wins" unit="wins" />
+            {/if}
             <h3>Matchups</h3>
-            <RivalryControls bind:selected={selected} {year} {displayWeek} length={rivalry.matchups.length} />
+            <RivalryControls bind:selected={selected} {year} {displayWeek} type={meeting?.type} length={rivalry.matchups.length} />
             {#if matchup}
                 <Matchup key={`${playerOne}-${playerTwo}`} ix={selected} active={selected} {year} {matchup} players={playersInfo.players} {displayWeek} expandOverride={true} {leagueTeamManagers} />
-            {:else if yahooScore}
-                <div class="yahooGame">
-                    <div class="yahooSide" class:yahooWinner={yahooScore.one.points > yahooScore.two.points}>
-                        <img class="yahooAvatar" src={getAvatarFromTeamManagers(leagueTeamManagers, yahooScore.one.rosterID, year)} alt="" />
-                        <span class="yahooName">{getTeamNameFromTeamManagers(leagueTeamManagers, yahooScore.one.rosterID, year)}</span>
-                        <span class="yahooPoints">{round(yahooScore.one.points)}</span>
-                    </div>
-                    <div class="yahooSide" class:yahooWinner={yahooScore.two.points > yahooScore.one.points}>
-                        <img class="yahooAvatar" src={getAvatarFromTeamManagers(leagueTeamManagers, yahooScore.two.rosterID, year)} alt="" />
-                        <span class="yahooName">{getTeamNameFromTeamManagers(leagueTeamManagers, yahooScore.two.rosterID, year)}</span>
-                        <span class="yahooPoints">{round(yahooScore.two.points)}</span>
-                    </div>
-                    <p class="yahooNote">Yahoo season: final score only. Lineups from the Yahoo years were not captured.</p>
+            {:else if meeting}
+                <div class="scoreOnly">
+                    <div class="side" class:won={meeting.scores.one > meeting.scores.two}><span class="who">{nameOne}</span><span class="pts">{round(meeting.scores.one)}</span></div>
+                    <div class="side" class:won={meeting.scores.two > meeting.scores.one}><span class="who">{nameTwo}</span><span class="pts">{round(meeting.scores.two)}</span></div>
+                    <p class="scope">Yahoo season: final scores only; lineups are not in the archive.</p>
                 </div>
             {/if}
         </div>
@@ -291,13 +287,13 @@
                 />
             {/each}
             {#if playerOneRecords.potentialPoints > 0 && playerTwoRecords.potentialPoints > 0}
-                <!-- Lineup IQ: Sleeper seasons only (no optimal-lineup data for the Yahoo years) -->
+                <!-- Lineup IQ only covers seasons that recorded potential points (Sleeper) -->
                 <ComparissonBar
                     sideOne={parseFloat(round(
-                        (playerOneRecords.fptsForWithPotential ?? playerOneRecords.fptsFor)/playerOneRecords.potentialPoints * 100
+                        playerOneRecords.potentialFptsFor/playerOneRecords.potentialPoints * 100
                         ))}
                     sideTwo={parseFloat(round(
-                        (playerTwoRecords.fptsForWithPotential ?? playerTwoRecords.fptsFor)/playerTwoRecords.potentialPoints * 100
+                        playerTwoRecords.potentialFptsFor/playerTwoRecords.potentialPoints * 100
                         ))}
                     label="Lineup IQ (Sleeper seasons)"
                     unit="%"

@@ -31,7 +31,7 @@
         { name: "Avg Pts", field: "avgPoints" },
         { name: "Std Dev", field: "stdDev" },
         { name: "Consistency", field: "consistency" },
-        { name: "Efficiency %", field: "efficiency" },
+        { name: "Efficiency % (Sleeper)", field: "efficiency" },
         { name: "Best Week", field: "bestWeek" },
         { name: "Worst Week", field: "worstWeek" },
         { name: "Win %", field: "winRate" },
@@ -40,16 +40,15 @@
 
     let leagueStats = $derived.by(() => {
         if(!managers.length) return null;
-        const avg = (arr) => arr.reduce((s, v) => s + v, 0) / arr.length;
-        const pts = managers.map(m => parseFloat(m.avgPoints));
-        const wins = managers.reduce((s, m) => s + parseInt(m.wins), 0);
+        // Weekly team scores, and the average of every one of them (not an average of managers' averages).
         const games = managers.reduce((s, m) => s + parseInt(m.gamesPlayed), 0);
+        const totalPoints = managers.reduce((s, m) => s + parseFloat(m.totalPoints), 0);
         const topScorer = managers.reduce((best, m) => parseFloat(m.avgPoints) > parseFloat(best.avgPoints) ? m : best, managers[0]);
         const bestWinRate = managers.reduce((best, m) => parseFloat(m.winRate) > parseFloat(best.winRate) ? m : best, managers[0]);
         const mostConsistent = managers.reduce((best, m) => parseFloat(m.consistency) > parseFloat(best.consistency) ? m : best, managers[0]);
         const bestBoom = managers.reduce((best, m) => parseFloat(m.bestWeek) > parseFloat(best.bestWeek) ? m : best, managers[0]);
         return {
-            leagueAvg: avg(pts).toFixed(1),
+            leagueAvg: games ? (totalPoints / games).toFixed(2) : '—',
             totalGames: games,
             topScorer: { name: getName(topScorer.managerID), val: topScorer.avgPoints },
             bestWinRate: { name: getName(bestWinRate.managerID), val: bestWinRate.winRate },
@@ -85,7 +84,10 @@
 
     let efficiencyGraph = $derived.by(() => {
         if(!managers.length) return null;
-        const sorted = [...managers].sort((a, b) => parseFloat(b.efficiency) - parseFloat(a.efficiency));
+        // Efficiency needs Sleeper's optimal-lineup points, so managers with no Sleeper season are left out.
+        const sorted = managers.filter(m => m.efficiency !== null && m.efficiency !== undefined)
+            .sort((a, b) => parseFloat(b.efficiency) - parseFloat(a.efficiency));
+        if(!sorted.length) return null;
         return {
             stats: sorted.map(m => parseFloat(m.efficiency)),
             labels: sorted.map(m => getName(m.managerID)),
@@ -462,7 +464,7 @@
             <div class="highlightCard">
                 <div class="cardIcon">&#x1F3C8;</div>
                 <div class="cardValue">{leagueStats.totalGames}</div>
-                <div class="cardLabel">Total Games</div>
+                <div class="cardLabel">Weekly Scores</div>
             </div>
             <div class="highlightCard">
                 <div class="cardValue">{leagueStats.leagueAvg}</div>
@@ -567,7 +569,7 @@
                         <Cell class="center">{mgr.losses}</Cell>
                         <Cell class="center">{mgr.gamesPlayed}</Cell>
                         {#each columns as col}
-                            <Cell class="center">{mgr[col.field]}</Cell>
+                            <Cell class="center">{mgr[col.field] ?? '—'}</Cell>
                         {/each}
                     </Row>
                 {/each}
@@ -603,7 +605,7 @@
             <div class="graphCard">
                 <div class="graphHeader">
                     <div class="graphDot" style="background: #5bb974"></div>
-                    <div class="graphTitle">Lineup Efficiency (Actual vs Optimal)</div>
+                    <div class="graphTitle">Lineup Efficiency (Actual vs Optimal, Sleeper seasons 2024–)</div>
                 </div>
                 {#each efficiencyGraph.labels as label, i}
                     {@const medal = getMedalColor(i)}

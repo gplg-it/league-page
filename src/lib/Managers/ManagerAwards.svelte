@@ -39,43 +39,35 @@
 
         // first look through annual awards (champion, second, etc)
         for(const podium of awards) {
-            for(const award in podium) {
-                if(award == 'year') continue;
-                if(award == 'divisions') {
-                    for(const division of podium[award]) {
-                        if(checkIfDeserves(division.rosterID, cRosterID, podium.year)) {
-                            const former = tookOver && tookOver > podium.year;
-                            if(former) {
-                                formerGlobal = true;
-                            }
-                            let awardTitle = 'Regular Season Champion';
-                            if(division.name) {
-                                awardTitle = `${division.name} Division Champion`;
-                            }
-                            displayAwards.push({
-                                award: awardTitle,
-                                icon: '/awards/division.png',
-                                type: 'award',
-                                originalName: getTeamNameFromTeamManagers(leagueTeamManagers, cRosterID, podium.year),
-                                year: podium.year,
-                                former
-                            })
-                        }
-                    }
-                } else if(checkIfDeserves(podium[award], cRosterID, podium.year)) {
-                    const former = tookOver && tookOver > podium.year;
-                    if(former) {
-                        formerGlobal = true;
-                    }
-                    displayAwards.push({
-                        award: capitalizeFirstLetter(award),
-                        icon: '/awards/' + award + '.png',
-                        type: 'award',
-                        originalName: getTeamNameFromTeamManagers(leagueTeamManagers, cRosterID, podium.year),
-                        year: podium.year,
-                        former
-                    })
+            // the team name the winner used that season (Yahoo roster slots are per season)
+            const seasonName = (awardRosterID) => podium.teamNames?.[awardRosterID]
+                || leagueTeamManagers.teamManagersMap[podium.year]?.[awardRosterID]?.team?.name || '';
+            const pushAward = (awardRosterID, award, icon) => {
+                const former = tookOver && tookOver > podium.year;
+                if(former) {
+                    formerGlobal = true;
                 }
+                displayAwards.push({
+                    award,
+                    icon,
+                    type: 'award',
+                    originalName: seasonName(awardRosterID),
+                    year: podium.year,
+                    former
+                })
+            }
+            for(const award of ['champion', 'second', 'third']) {
+                if(podium[award] != null && checkIfDeserves(podium[award], cRosterID, podium.year)) {
+                    pushAward(podium[award], capitalizeFirstLetter(award), '/awards/' + award + '.png');
+                }
+            }
+            for(const division of podium.divisions || []) {
+                if(division.rosterID != null && checkIfDeserves(division.rosterID, cRosterID, podium.year)) {
+                    pushAward(division.rosterID, division.name ? `${division.name} Division Champion` : 'Regular Season Champion', '/awards/division.png');
+                }
+            }
+            if(podium.toilet != null && checkIfDeserves(podium.toilet, cRosterID, podium.year)) {
+                pushAward(podium.toilet, 'Toilet', '/awards/toilet.png');
             }
         }
 
@@ -88,9 +80,12 @@
         }
         const winRecords = [...leagueManagerRecords].sort((a, b) => b.wins - a.wins);
         const pointsRecords = [...leagueManagerRecords].sort((a, b) => b.fptsFor - a.fptsFor);
-        // Lineup IQ only counts seasons with optimal-lineup data (Sleeper); managers without any are left out
-        const iqPoints = (r) => r.fptsForWithPotential ?? r.fptsFor;
-        const iqRecords = leagueManagerRecords.filter(r => r.potentialPoints > 0).sort((a, b) => (iqPoints(b)/b.potentialPoints) - (iqPoints(a)/a.potentialPoints));
+        // Lineup IQ uses only seasons that recorded potential points (the Sleeper seasons), so
+        // managers without any (the Yahoo-only managers) are not ranked.
+        const iqOf = (r) => r.potentialFptsFor / r.potentialPoints;
+        const iqRecords = leagueManagerRecords
+            .filter(r => r.potentialPoints > 0 && r.potentialFptsFor > 0)
+            .sort((a, b) => iqOf(b) - iqOf(a));
 
         for(let i = 0; i < records.regularSeasonData.leagueWeekHighs.length; i++) {
             const leagueWeekRecord = records.regularSeasonData.leagueWeekHighs[i];
@@ -123,12 +118,12 @@
                     award: i + 1,
                     icon: '/awards/record-' + (i+1) + '.png',
                     type: 'All-Time Lineup IQ Record',
-                    extraInfo: round(iqPoints(iqRecord) * 100 / iqRecord.potentialPoints),
+                    extraInfo: round(iqOf(iqRecord) * 100),
                     iq: true
                 })
             }
 
-            if(checkIfDeserves(leagueWeekRecord.rosterID, cRosterID, leagueWeekRecord.year)) {
+            if(leagueWeekRecord && checkIfDeserves(leagueWeekRecord.rosterID, cRosterID, leagueWeekRecord.year)) {
                 const former = tookOver && tookOver > leagueWeekRecord.year;
                 if(former) {
                     formerGlobal = true;
@@ -137,7 +132,7 @@
                     award: i + 1,
                     icon: '/awards/' + (i < 3 ? `record-${i+1}` : 'generic') + '.png',
                     type: 'All-Time Single Week Record',
-                    originalName: getTeamNameFromTeamManagers(leagueTeamManagers, cRosterID, leagueWeekRecord.year),
+                    originalName: getTeamNameFromTeamManagers(leagueTeamManagers, leagueWeekRecord.rosterID, leagueWeekRecord.year),
                     year: leagueWeekRecord.year,
                     week: leagueWeekRecord.week,
                     extraInfo: leagueWeekRecord.fpts,
@@ -145,7 +140,7 @@
                 })
             }
 
-            if(checkIfDeserves(seasonLongRecord.rosterID, cRosterID, seasonLongRecord.year)) {
+            if(seasonLongRecord && checkIfDeserves(seasonLongRecord.rosterID, cRosterID, seasonLongRecord.year)) {
                 const former = tookOver && tookOver > seasonLongRecord.year;
                 if(former) {
                     formerGlobal = true;
@@ -154,7 +149,7 @@
                     award: i + 1,
                     icon: '/awards/' + (i < 3 ? `record-${i+1}` : 'generic') + '.png',
                     type: 'All-Time Season Long Points',
-                    originalName: getTeamNameFromTeamManagers(leagueTeamManagers, cRosterID, seasonLongRecord.year),
+                    originalName: getTeamNameFromTeamManagers(leagueTeamManagers, seasonLongRecord.rosterID, seasonLongRecord.year),
                     year: seasonLongRecord.year,
                     extraInfo: seasonLongRecord.fpts,
                     former
@@ -164,7 +159,7 @@
         for(const yearRecords of records.regularSeasonData.seasonWeekRecords) {
             for(let i = 0; i < 3; i++) {
                 const seasonPointsRecord = yearRecords.seasonPointsHighs[i];
-                if(checkIfDeserves(seasonPointsRecord.rosterID, cRosterID, yearRecords.year)) {
+                if(seasonPointsRecord && checkIfDeserves(seasonPointsRecord.rosterID, cRosterID, yearRecords.year)) {
                     const former = tookOver && tookOver > yearRecords.year;
                     if(former) {
                         formerGlobal = true;
@@ -173,7 +168,7 @@
                         award: i + 1,
                         icon: '/awards/' + (i < 3 ? `record-${i+1}` : 'generic') + '.png',
                         type: `${yearRecords.year} Single Week Record`,
-                        originalName: getTeamNameFromTeamManagers(leagueTeamManagers, cRosterID, seasonPointsRecord.year),
+                        originalName: getTeamNameFromTeamManagers(leagueTeamManagers, seasonPointsRecord.rosterID, yearRecords.year),
                         year: null,
                         week: seasonPointsRecord.week,
                         extraInfo: seasonPointsRecord.fpts,

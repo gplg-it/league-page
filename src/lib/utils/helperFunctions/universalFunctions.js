@@ -1,7 +1,6 @@
 import { managers as managersObj } from '$lib/utils/leagueInfo';
 import { goto } from "$app/navigation";
 import { stringDate } from './news';
-import { isYahooYear } from './yahooHistoricalData';
 
 const QUESTION = 'managers/question.jpg';
 
@@ -253,15 +252,7 @@ export const getTeamFromTeamManagers = (teamManagers, rosterID, year) => {
 
 export const getNestedTeamNamesFromTeamManagers = (teamManagers, year, rosterID) => {
     const originalName = teamManagers.teamManagersMap[year][rosterID]['team']['name'];
-    let currentRosterID = rosterID;
-    if(isYahooYear(year)) {
-        // Yahoo roster numbers are per-season indexes, not Sleeper rosters: follow the manager instead.
-        const managerID = teamManagers.teamManagersMap[year][rosterID].managers?.[0];
-        currentRosterID = getRosterIDFromManagerIDAndYear(teamManagers, managerID, teamManagers.currentSeason);
-        if(currentRosterID == null) return originalName;
-    }
-    const currentName = teamManagers.teamManagersMap[teamManagers.currentSeason][currentRosterID]?.['team']?.['name'];
-    if(!currentName) return originalName;
+    const currentName = teamManagers.teamManagersMap[teamManagers.currentSeason][rosterID]['team']['name'];
     if(cleanName(originalName) != cleanName(currentName)) {
         return `${originalName}<div class="curOwner">(${currentName})</div>`;
     }

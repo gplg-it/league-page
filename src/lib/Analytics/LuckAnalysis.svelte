@@ -38,6 +38,7 @@
     const luckColumns = [
         { name: "Actual W", field: "actualWins" },
         { name: "Actual L", field: "actualLosses" },
+        { name: "Actual T", field: "actualTies" },
         { name: "Expected W", field: "expectedWins" },
         { name: "Expected L", field: "expectedLosses" },
         { name: "Lucky W", field: "luckyWins" },
@@ -456,7 +457,7 @@
         {#each teams as team}
             {@const actual = parseInt(team.actualWins)}
             {@const expected = parseFloat(team.expectedWins)}
-            {@const total = actual + parseInt(team.actualLosses)}
+            {@const total = actual + parseInt(team.actualLosses) + (parseInt(team.actualTies) || 0)}
             {@const actualPct = total > 0 ? (actual / total * 100) : 0}
             {@const expectedPct = total > 0 ? (expected / total * 100) : 0}
             <div class="diffBar">

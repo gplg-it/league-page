@@ -43,8 +43,6 @@ Records.prototype.confirmManagerRecord = function(managerID) {
             fptsFor: 0,
             fptsAgainst: 0,
             potentialPoints: 0,
-            // points scored in seasons that have optimal-lineup data (Sleeper only); Lineup IQ uses this
-            fptsForWithPotential: 0,
             pOGames: 0,
             byes: 0,
             playoffAppearances: 0,
@@ -93,10 +91,7 @@ Records.prototype.updateManagerRecord = function(managers, {rosterID, year, wins
         this.leagueManagerRecords[managerID].ties += ties;
         this.leagueManagerRecords[managerID].fptsFor += fptsFor;
         this.leagueManagerRecords[managerID].fptsAgainst += fptsAgainst;
-        this.leagueManagerRecords[managerID].potentialPoints += potentialPoints || 0;
-        if(potentialPoints > 0) {
-            this.leagueManagerRecords[managerID].fptsForWithPotential += fptsFor;
-        }
+        this.leagueManagerRecords[managerID].potentialPoints += potentialPoints;
         this.leagueManagerRecords[managerID].pOGames += pOGames;
         this.leagueManagerRecords[managerID].byes += byes;
         this.leagueManagerRecords[managerID].playoffAppearances ++;

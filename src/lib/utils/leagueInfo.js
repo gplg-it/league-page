@@ -1,7 +1,7 @@
 /*   STEP 1   */
 export const leagueID = "1399924711089033216";
 export const leagueName = "The League 2.0";
-export const dues = 100;
+export const dues = 200;
 export const dynasty = false;
 export const enableBlog = false;
 
@@ -19,10 +19,20 @@ export const heroVideos = [
 // Older single-video setting, still honored if heroVideos is empty.
 export const heroVideo = null;
 
+/*   PLAYOFF COUNTDOWN   */
+// Exact moments the homepage countdowns point to, as ISO 8601 strings with the Pacific offset,
+// e.g. "2026-12-20T10:00:00-08:00". Leave null until the commissioner confirms the date and time;
+// the countdown then shows the playoff week from Sleeper settings and "time to be confirmed".
+export const playoffCountdown = {
+	playoffsStart: null,
+	championship: null,
+};
+
 /*   STEP 2   */
 export const homepageText = `
   <p>Welcome to the official home of <strong>The League 2.0</strong> — a 12-team Redraft Half PPR fantasy football league on Sleeper.</p>
   <p>Roster format: 1 QB, 2 RB, 2 WR, 1 TE, 1 FLEX — 6 bench, 0 IR. Full redraft each season.</p>
+  <p>The League began on Yahoo in 2012 and played there through the 2023 season, then moved to Sleeper as The League 2.0 in 2024. The records, rivalries, awards and analytics on this site cover every season since 2012.</p>
   <p>Use the navigation above to explore matchups, standings, records, analytics, and detailed manager profiles. The Analytics tab provides advanced statistical breakdowns including luck analysis, scoring trends, and season-over-season comparisons.</p>
 `;
 

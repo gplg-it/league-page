@@ -1,8 +1,24 @@
 import { browser } from '$app/environment';
 
-// Bump the suffix when the shape or scope of cached data changes (v2: Yahoo years on every page).
+// Standings, scores and records change every week, so cached copies live at most an hour.
+// The prefix changed from 'lp_cache_' (7-day entries); those old entries are purged once below.
 const CACHE_PREFIX = 'lp_cache_v2_';
-const DEFAULT_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
+const LEGACY_PREFIX = 'lp_cache_';
+const DEFAULT_TTL_MS = 60 * 60 * 1000;
+
+const purgeLegacy = () => {
+    try {
+        const stale = [];
+        for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith(LEGACY_PREFIX) && !k.startsWith(CACHE_PREFIX)) stale.push(k);
+        }
+        stale.forEach(k => localStorage.removeItem(k));
+    } catch {
+        // storage unavailable
+    }
+};
+if (browser) purgeLegacy();
 
 export const getCached = (key) => {
     if (!browser) return null;
