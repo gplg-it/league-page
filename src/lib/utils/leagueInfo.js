@@ -32,6 +32,7 @@ export const playoffCountdown = {
 export const homepageText = `
   <p>Welcome to the official home of <strong>The League 2.0</strong> — a 12-team Redraft Half PPR fantasy football league on Sleeper.</p>
   <p>Roster format: 1 QB, 2 RB, 2 WR, 1 TE, 1 FLEX — 6 bench, 0 IR. Full redraft each season.</p>
+  <p>The League began on Yahoo in 2012 and played there through the 2023 season, then moved to Sleeper as The League 2.0 in 2024. The records, rivalries, awards and analytics on this site cover every season since 2012.</p>
   <p>Use the navigation above to explore matchups, standings, records, analytics, and detailed manager profiles. The Analytics tab provides advanced statistical breakdowns including luck analysis, scoring trends, and season-over-season comparisons.</p>
 `;
 
