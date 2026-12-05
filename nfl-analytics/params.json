@@ -1,0 +1,18 @@
+{
+ "chosen_by": "backtest.py, lowest game log loss, REG seasons 2006-2025, week-13 snapshot",
+ "backtest_best": {
+  "market_weight": 0.5,
+  "half_life_weeks": 8,
+  "ridge": 1,
+  "tau": 3,
+  "games": 1348,
+  "log_loss": 0.6277767848611338,
+  "brier": 0.21877893187904762
+ },
+ "params": {
+  "market_weight": 0.5,
+  "half_life_weeks": 8,
+  "ridge": 1,
+  "tau": 3
+ }
+}
