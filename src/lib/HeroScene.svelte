@@ -1,6 +1,20 @@
 <script>
 	import { onMount, onDestroy } from 'svelte';
-	import { heroVideo } from '$lib/utils/leagueInfo';
+	import { heroVideo, heroVideos } from '$lib/utils/leagueInfo';
+
+	const clips = (heroVideos?.length ? heroVideos : heroVideo ? [heroVideo] : []).filter(Boolean);
+	let clipIndex = $state(0);
+	let videoEl = $state();
+	let failures = 0;
+	const skipBroken = () => {
+		// Skip a clip that fails to load, but stop once every clip has failed so we never spin.
+		if (reducedMotion || ++failures >= clips.length) return;
+		nextClip();
+	};
+	const nextClip = () => {
+		if (clips.length > 1) clipIndex = (clipIndex + 1) % clips.length;
+		else videoEl?.play?.();
+	};
 
 	let canvas = $state();
 	let fade = $state();
@@ -17,7 +31,7 @@
 	const EYE = 1.85;
 
 	onMount(async () => {
-		if (heroVideo) return;
+		if (clips.length) return;
 
 		const THREE = await import('three');
 		if (!canvas) return;
@@ -406,9 +420,23 @@
 </style>
 
 <div class="scene" aria-hidden="true">
-	{#if heroVideo}
+	{#if clips.length}
 		<!-- Reduced motion: no autoplay, and the #t fragment makes iOS paint a still frame instead of black. -->
-		<video class="bgVideo" src={reducedMotion ? `${heroVideo}#t=0.1` : heroVideo} autoplay={!reducedMotion} muted loop playsinline preload="metadata"></video>
+		<!-- Clips play in sequence; ended advances to the next (a single clip just restarts). -->
+		{#key clipIndex}
+			<video
+				class="bgVideo"
+				bind:this={videoEl}
+				src={reducedMotion ? `${clips[clipIndex]}#t=0.1` : clips[clipIndex]}
+				autoplay={!reducedMotion}
+				muted
+				playsinline
+				preload={reducedMotion ? 'metadata' : 'auto'}
+				onended={nextClip}
+				onplaying={() => (failures = 0)}
+				onerror={skipBroken}
+			></video>
+		{/key}
 	{:else}
 		<canvas bind:this={canvas}></canvas>
 		<div class="breath"></div>

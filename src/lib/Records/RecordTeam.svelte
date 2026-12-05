@@ -1,6 +1,8 @@
 <script>
 	import { getAvatarFromTeamManagers, getTeamNameFromTeamManagers, renderManagerNames } from "$lib/utils/helperFunctions/universalFunctions";
 
+    const DEFAULT_AVATAR = 'managers/question.jpg';
+
     export let leagueTeamManagers, managerID = null, rosterID = null, year, compressed = false, points = null;
 
     let user = null;
@@ -8,6 +10,15 @@
     if(managerID) {
         user = leagueTeamManagers.users[managerID];
     }
+
+    // Yahoo-era teams carry no avatar: use the manager's Sleeper avatar when there is one.
+    const rosterAvatar = () => {
+        const avatar = getAvatarFromTeamManagers(leagueTeamManagers, rosterID, year);
+        if(avatar) return avatar;
+        const mID = leagueTeamManagers.teamManagersMap?.[year]?.[rosterID]?.managers?.[0];
+        const u = mID ? leagueTeamManagers.users[mID] : null;
+        return u?.avatar ? `https://sleepercdn.com/avatars/thumbs/${u.avatar}` : DEFAULT_AVATAR;
+    };
 </script>
 
 <style>
@@ -63,9 +74,9 @@
 
 <div class="recordTeam">
     {#if user}
-        <img alt="team avatar" class="teamAvatar{compressed ? " compressed" : ""}" src="{`https://sleepercdn.com/avatars/thumbs/${user.avatar}`}" />
+        <img alt="team avatar" class="teamAvatar{compressed ? " compressed" : ""}" src="{user.avatar ? `https://sleepercdn.com/avatars/thumbs/${user.avatar}` : DEFAULT_AVATAR}" />
     {:else if rosterID}
-        <img alt="team avatar" class="teamAvatar{compressed ? " compressed" : ""}" src="{getAvatarFromTeamManagers(leagueTeamManagers, rosterID, year)}" />
+        <img alt="team avatar" class="teamAvatar{compressed ? " compressed" : ""}" src="{rosterAvatar()}" />
     {/if}
     <span class="name">
         <div class="teamName">

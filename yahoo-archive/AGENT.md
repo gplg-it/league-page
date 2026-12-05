@@ -62,6 +62,7 @@ League members' statements ─────────────────�
 | `pipeline/yahoo_api_extract.py` | Yahoo API: `auth`, `discover`, `fetch` (cached), `parse` → CSV, `source_tier=api` |
 | `pipeline/page_capture/` | Browser capture scripts (Playwright) that produced the page snapshot |
 | `pipeline/seed_curated.py` | Baseline for coverage, attested_facts and manual findings (rel. 1.01) |
+| `pipeline/derive_missing_weeks.py` | Rebuilds a fully missing regular-season week from final standings (derived rows; only when every pairing is unique) |
 | `pipeline/build_db.py` | Schema, reconciliation, automatic checks (A-###), SQLite + D1 seed, manifest |
 | `pipeline/export_site_data.py` | Database → app JSON and the static JSON API |
 | `pipeline/tests/` | Normalizer, parser and reconciliation tests (no network) |
@@ -90,6 +91,7 @@ python3 yahoo-archive/pipeline/yahoo_api_extract.py auth
 python3 yahoo-archive/pipeline/yahoo_api_extract.py discover
 python3 yahoo-archive/pipeline/yahoo_api_extract.py fetch          # resumable, ~2,700 requests
 python3 yahoo-archive/pipeline/yahoo_api_extract.py parse
+python3 yahoo-archive/pipeline/derive_missing_weeks.py   # no-op once the API supplies the missing weeks
 python3 yahoo-archive/pipeline/build_db.py
 python3 yahoo-archive/pipeline/export_site_data.py
 ```

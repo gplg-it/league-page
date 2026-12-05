@@ -304,7 +304,9 @@ def write_manifest():
         "pipeline_order": [
             "pipeline/page_capture/*.py (browser capture, optional; produces data/source/yahooHistory.page-scrape.json)",
             "pipeline/import_page_scrape.py", "pipeline/yahoo_api_extract.py auth|discover|fetch|parse",
-            "pipeline/seed_curated.py (first time only)", "pipeline/build_db.py", "pipeline/export_site_data.py"],
+            "pipeline/seed_curated.py (first time only)",
+            "pipeline/derive_missing_weeks.py (rebuilds a fully missing regular-season week from final standings)",
+            "pipeline/build_db.py", "pipeline/export_site_data.py"],
         "source_tiers": {"api": "Yahoo Fantasy Sports API v2; authoritative once captured",
                          "page": "Yahoo league pages captured with a signed-in browser",
                          "derived": "computed by the pipeline; formula in source_ref",

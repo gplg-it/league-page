@@ -1,9 +1,35 @@
 <script>
-    import { gotoManager } from '$lib/utils/helper';
-	import { getAvatarFromTeamManagers, getNestedTeamNamesFromTeamManagers } from '$lib/utils/helperFunctions/universalFunctions';
+    import { gotoManager, managers } from '$lib/utils/helper';
+	import { cleanName, getTeamFromManagerID } from '$lib/utils/helperFunctions/universalFunctions';
 	export let podium, leagueTeamManagers;
 
-	const { year, champion, second, third, divisions, toilet } = podium;
+	const { year, champion, second, third, divisions, toilet, toiletRecorded, teamNames } = podium;
+
+	const QUESTION = '/managers/question.jpg';
+	const managerOf = (rosterID) => leagueTeamManagers.teamManagersMap[year]?.[rosterID]?.managers?.[0];
+
+	// Name the team as it was that season, and the manager's current team when it differs.
+	// Yahoo roster slots are per season, so identity goes through the manager, not the slot.
+	const teamLabel = (rosterID) => {
+		const seasonTeam = leagueTeamManagers.teamManagersMap[year]?.[rosterID]?.team;
+		const original = teamNames?.[rosterID] || seasonTeam?.name || 'Unknown';
+		const current = getTeamFromManagerID(leagueTeamManagers, managerOf(rosterID))?.name;
+		if (current && cleanName(original) != cleanName(current)) {
+			return `${original}<div class="curOwner">(${current})</div>`;
+		}
+		return original;
+	};
+
+	const avatarOf = (rosterID) =>
+		leagueTeamManagers.teamManagersMap[year]?.[rosterID]?.team?.avatar
+		|| getTeamFromManagerID(leagueTeamManagers, managerOf(rosterID))?.avatar
+		|| QUESTION;
+
+	// Only current managers have a profile page; former Yahoo managers are not linked.
+	const open = (rosterID) => {
+		const managerID = managerOf(rosterID);
+		if (managers.some(m => m.managerID === managerID)) gotoManager({ year, leagueTeamManagers, managerID });
+	};
 </script>
 
 <style>
@@ -216,6 +242,12 @@
 		cursor: pointer;
 	}
 
+	.notRecorded {
+		text-align: center;
+		font-style: italic;
+		color: var(--g999);
+		margin: 30px 0 10px;
+	}
 	:global(.curOwner) {
 		font-size: 0.75em;
 		color: var(--bbb);
@@ -335,15 +367,15 @@
 		<img src="/podium.png" class="podiumImage" alt="podium" />
 
 		<!-- champs -->
-		<img src="{getAvatarFromTeamManagers(leagueTeamManagers, champion, year)}" class="first champ clickable" onclick={() => gotoManager({year, leagueTeamManagers, rosterID: champion})} alt="champion" />
+		<img src="{avatarOf(champion)}" class="first champ clickable" onclick={() => open(champion)} alt="champion" />
 		<img src="/laurel.png" class="laurel" alt="laurel" />
-		<span class="label firstLabel clickable" onclick={() => gotoManager({year, leagueTeamManagers, rosterID: champion})}>{@html getNestedTeamNamesFromTeamManagers(leagueTeamManagers, year, champion)}</span>
+		<span class="label firstLabel clickable" onclick={() => open(champion)}>{@html teamLabel(champion)}</span>
 
-		<img src="{getAvatarFromTeamManagers(leagueTeamManagers, second, year)}" class="second champ clickable" onclick={() => gotoManager({year, leagueTeamManagers, rosterID: second})} alt="2nd" />
-		<span class="label secondLabel clickable" onclick={() => gotoManager({year, leagueTeamManagers, rosterID: second})}>{@html getNestedTeamNamesFromTeamManagers(leagueTeamManagers, year, second)}</span>
+		<img src="{avatarOf(second)}" class="second champ clickable" onclick={() => open(second)} alt="2nd" />
+		<span class="label secondLabel clickable" onclick={() => open(second)}>{@html teamLabel(second)}</span>
 
-		<img src="{getAvatarFromTeamManagers(leagueTeamManagers, third, year)}" class="third champ clickable" onclick={() => gotoManager({year, leagueTeamManagers, rosterID: third})} alt="3rd" />
-		<span class="label thirdLabel clickable" onclick={() => gotoManager({year, leagueTeamManagers, rosterID: third})}>{@html getNestedTeamNamesFromTeamManagers(leagueTeamManagers, year, third)}</span>
+		<img src="{avatarOf(third)}" class="third champ clickable" onclick={() => open(third)} alt="3rd" />
+		<span class="label thirdLabel clickable" onclick={() => open(third)}>{@html teamLabel(third)}</span>
 	</div>
 	<div class="divisions">
 		{#each divisions as division}
@@ -355,26 +387,28 @@
 						<h6>Regular Season Champion</h6>
 					{/if}
 					<div class="leaderBlock">
-						<img src="{getAvatarFromTeamManagers(leagueTeamManagers, division.rosterID, year)}" class="divisionLeader clickable" onclick={() => gotoManager({year, leagueTeamManagers, rosterID: division.rosterID})} alt="{division.name} champion" />
+						<img src="{avatarOf(division.rosterID)}" class="divisionLeader clickable" onclick={() => open(division.rosterID)} alt="{division.name} champion" />
 						<img src="/medal.png" class="medal" alt="champion" />
 					</div>
-					<span class="genLabel clickable" onclick={() => gotoManager({year, leagueTeamManagers, rosterID: division.rosterID})}>{@html getNestedTeamNamesFromTeamManagers(leagueTeamManagers, year, division.rosterID)}</span>
+					<span class="genLabel clickable" onclick={() => open(division.rosterID)}>{@html teamLabel(division.rosterID)}</span>
 				</div>
 			{/if}
 		{/each}
 	</div>
 
 		<!-- Toilet Bowl -->
-	{#if toilet}
+	{#if !toiletRecorded}
+		<p class="notRecorded">Toilet Bowl result not recorded in the Yahoo archive.</p>
+	{:else if toilet}
 		<div class="toiletParent">
 			
 			<img src="/toilet-banner.png" class="toilet-banner" alt="The Toilet Bowl" />
 
 			<div class="toiletBowl">
-				<img src="{getAvatarFromTeamManagers(leagueTeamManagers, toilet, year)}" class="toiletWinner clickable" onclick={() => gotoManager({year, leagueTeamManagers, rosterID: toilet})} alt="toilet bowl winner" />
+				<img src="{avatarOf(toilet)}" class="toiletWinner clickable" onclick={() => open(toilet)} alt="toilet bowl winner" />
 				<img src="/toilet-bowl-2.png" class="toilet" alt="toilet bowl" />
 			</div>
-			<span class="genLabel clickable" onclick={() => gotoManager({year, leagueTeamManagers, rosterID: toilet})}>{@html getNestedTeamNamesFromTeamManagers(leagueTeamManagers, year, toilet)}</span>
+			<span class="genLabel clickable" onclick={() => open(toilet)}>{@html teamLabel(toilet)}</span>
 		</div>
 	{/if}
 </div>

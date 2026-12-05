@@ -87,7 +87,7 @@ const fetchScoredWeeks = async (season, maxWeek) => {
 };
 
 /**
- * Everything the weekly roast needs: the Sleeper season chain (for 2011-present history)
+ * Everything the weekly roast needs: the Sleeper season chain (the Sleeper years of the 2012-present history)
  * plus every completed week of the season being roasted.
  */
 export const loadWeeklyRoastData = async () => {

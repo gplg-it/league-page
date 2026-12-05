@@ -59,6 +59,10 @@ export const computePlayers = (playerData, weeklyData, scoringSettings) => {
             player.t = projPlayer.team;
             player.wi = {};
         }
+        // NFL gsis_id, used to join the official injury report (playoff odds).
+        if(projPlayer.team && projPlayer.gsis_id) {
+            player.gs = String(projPlayer.gsis_id).trim();
+        }
         if(projPlayer.team && projPlayer.injury_status) {
             player.is = projPlayer.injury_status;
         }

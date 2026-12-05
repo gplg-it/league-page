@@ -296,7 +296,8 @@ const computeManagerAnalytics = (allMatchups, allSeasons, managerSeasonMap) => {
 			}
 		}
 
-		const efficiency = totalPotential > 0 ? round((totalActual / totalPotential) * 100) : 0;
+		// Optimal-lineup (potential) points exist only for Sleeper seasons; with none, efficiency is unknown.
+		const efficiency = totalPotential > 0 ? round((totalActual / totalPotential) * 100) : null;
 
 		const bestWeek = Math.max(...scores);
 		const worstWeek = Math.min(...scores);
@@ -390,24 +391,26 @@ const computeMatchupInsights = (allMatchups, allSeasons) => {
 
 	const allPlayRecords = {};
 
-	for(const weekKey in weeklyMedians) {
-		const weekScores = weeklyMedians[weekKey].scores;
+	// Each team plays every other team that week; equal scores are ties.
+	const teamsByWeek = {};
+	for(const matchup of allMatchups) {
+		if(!matchup.points || matchup.points <= 0) continue;
+		const key = `${matchup.year}-${matchup.week}`;
+		(teamsByWeek[key] ||= []).push(matchup);
+	}
 
-		for(const matchup of allMatchups) {
-			const mKey = `${matchup.year}-${matchup.week}`;
-			if(mKey !== weekKey) continue;
-			if(!matchup.points || matchup.points <= 0) continue;
-
-			const mID = matchup.managerID;
+	for(const weekKey in teamsByWeek) {
+		const teams = teamsByWeek[weekKey];
+		for(const team of teams) {
+			const mID = team.managerID;
 			if(!allPlayRecords[mID]) {
 				allPlayRecords[mID] = { wins: 0, losses: 0, ties: 0, totalGames: 0 };
 			}
-
-			for(const score of weekScores) {
-				if(score === matchup.points) continue;
+			for(const other of teams) {
+				if(other === team) continue;
 				allPlayRecords[mID].totalGames++;
-				if(matchup.points > score) allPlayRecords[mID].wins++;
-				else if(matchup.points < score) allPlayRecords[mID].losses++;
+				if(team.points > other.points) allPlayRecords[mID].wins++;
+				else if(team.points < other.points) allPlayRecords[mID].losses++;
 				else allPlayRecords[mID].ties++;
 			}
 		}
@@ -551,6 +554,7 @@ const analyzeLuck = (luckByManager, team, opponent, median) => {
 			belowMedianWeeks: 0,
 			actualWins: 0,
 			actualLosses: 0,
+			actualTies: 0,
 			totalGames: 0,
 			luckIndex: 0,
 		};
@@ -558,18 +562,19 @@ const analyzeLuck = (luckByManager, team, opponent, median) => {
 
 	luckByManager[mID].totalGames++;
 
-	const won = pts > oppPts;
 	const aboveMedian = pts >= median;
 
 	if(aboveMedian) luckByManager[mID].aboveMedianWeeks++;
 	else luckByManager[mID].belowMedianWeeks++;
 
-	if(won) {
+	if(pts > oppPts) {
 		luckByManager[mID].actualWins++;
 		if(!aboveMedian) luckByManager[mID].luckyWins++;
-	} else {
+	} else if(pts < oppPts) {
 		luckByManager[mID].actualLosses++;
 		if(aboveMedian) luckByManager[mID].unluckyLosses++;
+	} else {
+		luckByManager[mID].actualTies++;
 	}
 }
 
@@ -749,14 +754,13 @@ const computePowerIndex = (managerAnalytics, luckAnalysis, matchupInsights, mana
 		const winPct = mgr.gamesPlayed > 0 ? mgr.wins / mgr.gamesPlayed : 0;
 		const allPlayPct = (allPlay.winPct || 0) / 100;
 		const consistencyScore = (mgr.consistency || 0) / 100;
-		const efficiencyScore = (mgr.efficiency || 0) / 100;
-
-		const dominance = round(
-			(winPct * 35) +
-			(allPlayPct * 30) +
-			(consistencyScore * 20) +
-			(efficiencyScore * 15)
-		);
+		// Without Sleeper optimal-lineup data, efficiency is unknown: weight the other three
+		// components to 100 rather than scoring the missing one as zero.
+		const hasEfficiency = mgr.efficiency !== null && mgr.efficiency !== undefined;
+		const base = (winPct * 35) + (allPlayPct * 30) + (consistencyScore * 20);
+		const dominance = round(hasEfficiency
+			? base + (mgr.efficiency / 100) * 15
+			: base * (100 / 85));
 
 		powerIndex[managerID] = {
 			managerID,

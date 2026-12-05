@@ -1,4 +1,4 @@
-import { yahooSeasonStandings, YAHOO_FIRST_SEASON } from './yahooHistoricalData';
+import { yahooHistoricalSeasons, yahooSeasonStandings, YAHOO_FIRST_SEASON } from './yahooHistoricalData';
 
 // First season of The League (the first Yahoo season in the archive).
 export const FIRST_SEASON = YAHOO_FIRST_SEASON;
@@ -798,6 +798,9 @@ export const buildHistory = (data) => {
 		});
 	}
 
+	// Yahoo cells: W-L-T and points from the archive's final standings, rank = Yahoo's final rank,
+	// champion = the archive's season champion.
+	const yahooChampion = Object.fromEntries(yahooHistoricalSeasons.map(s => [s.year, s.champion]));
 	let yahooImported = 0;
 	for (const [yearStr, standings] of Object.entries(yahooSeasonStandings || {})) {
 		for (const st of standings || []) {
@@ -809,7 +812,7 @@ export const buildHistory = (data) => {
 				ties: st.ties ?? 0,
 				fpts: round2(st.fpts ?? 0),
 				rank: st.finish ?? null,
-				champion: st.finish === 1,
+				champion: yahooChampion[parseInt(yearStr)] === st.managerID,
 				inProgress: false,
 			};
 		}

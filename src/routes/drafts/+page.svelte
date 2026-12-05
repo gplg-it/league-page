@@ -1,5 +1,6 @@
 <script>
 	import { Drafts } from '$lib/components';
+	import YahooDrafts from '$lib/Drafts/YahooDrafts.svelte';
 
     export let data;
     const {upcomingDraftData, previousDraftsData, leagueTeamManagersData, playersData} = data;
@@ -14,4 +15,5 @@
 
 <div id="main">
 	<Drafts {upcomingDraftData} {previousDraftsData} {leagueTeamManagersData} {playersData} />
+	<YahooDrafts {leagueTeamManagersData} />
 </div>

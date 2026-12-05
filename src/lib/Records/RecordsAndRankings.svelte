@@ -148,7 +148,7 @@
         if(lineupIQs[0]?.potentialPoints) {
             gs.push(generateGraph(potentialPointsGraph, year, 10, 0));
         }
-        if(key == "regularSeasonData") {
+        if(key == "regularSeasonData" && wD.length) {
             gs.push(generateGraph(tradesGraph, year));
             gs.push(generateGraph(waiversGraph, year));
         }
@@ -158,6 +158,11 @@
     }
 
     const setTransactionsAndGraphs = (wD) => {
+        // Transactions come from Sleeper only; the Yahoo years have none captured.
+        if(!wD.length) {
+            setGraphs(wD);
+            return [];
+        }
         if(wD[0].rosterID) {
             for(let i = 1; i <= waiversData.length; i++) {
                 if(!tradesData.find(t => t.rosterID == i)) {
@@ -205,7 +210,7 @@
             "Win Percentages",
             "Points",
         ]
-        if(key == "regularSeasonData") {
+        if(key == "regularSeasonData" && waiversData.length) {
             t.push("Transactions")
         }
         if(!lIQs[0]?.potentialPoints) {
@@ -673,7 +678,7 @@
                             <Cell class="header headerPrimary" colspan=5>
                                 {prefix} {key == "playoffData" ? "Playoff " : ""}Lineup IQ Rankings
                                 <div class="subTitle">
-                                    The percentage of potential points each manager has captured
+                                    The percentage of potential points each manager has captured{allTime ? " (Sleeper seasons, 2024 onward: Yahoo did not record potential points)" : ""}
                                 </div>
                             </Cell>
                         </Row>
@@ -776,6 +781,9 @@
                     <Row>
                         <Cell class="header headerPrimary" colspan=4>
                             {prefix} Transaction Totals
+                            {#if allTime}
+                                <div class="subTitle">Sleeper seasons, 2024 onward: Yahoo transactions are not yet captured</div>
+                            {/if}
                         </Cell>
                     </Row>
                     <Row>

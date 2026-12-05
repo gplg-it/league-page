@@ -1,7 +1,9 @@
 <script>
 	import IconButton from '@smui/icon-button';
 
-    export let year, displayWeek, selected, length;
+    export let year, displayWeek, selected, length, type = 'regular';
+
+    const TYPE_LABEL = { playoff: 'Playoffs', placement: 'Placement game' };
 
     const nav = (dir) => {
         if(dir === "left") {
@@ -38,7 +40,7 @@
     {#if length > 0}
         <IconButton class="material-icons" onclick={() => nav("left")}>chevron_left</IconButton>
     {/if}
-    <h4>{year} Week {displayWeek}</h4>
+    <h4>{year} Week {displayWeek}{TYPE_LABEL[type] ? ` · ${TYPE_LABEL[type]}` : ''}</h4>
     {#if length > 0}
         <IconButton class="material-icons" onclick={() => nav("right")}>chevron_right</IconButton>
     {/if}
