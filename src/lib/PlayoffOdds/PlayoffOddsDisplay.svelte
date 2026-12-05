@@ -156,6 +156,11 @@
 			{:else}
 				Each team's scoring level is its average shrunk toward the league average.
 			{/if}
+			{#if odds.injuryAdjusted}
+				Projections are adjusted for the official NFL injury report (Questionable and did-not-practice flags), fitted on the 2024–2025 seasons.
+			{:else if odds.projectionWeight > 0}
+				The NFL injury report could not be loaded, so projections are not adjusted for it.
+			{/if}
 			Seeds go by record, then points-for.
 			{#if !odds.titleModelled}Title odds are shown only for the six-team, one-week-per-round bracket the league has used.{/if}
 		</p>

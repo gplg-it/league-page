@@ -6,6 +6,7 @@
 import archive from '$lib/data/yahooArchive.json';
 import { simulatePlayoffOdds, estimateVarianceComponents } from './playoffOdds';
 import { predictScores } from './predictOptimalScore';
+import { adjustWeeklyProjections } from './injuryAdjustment';
 
 // Weight on Sleeper's projected optimal lineup for a team-week; the rest goes to the team's
 // shrunk scoring average. The 2024-2025 Sleeper backtest (/mnt/project-files/playoff-odds/
@@ -34,9 +35,10 @@ const sum = (arr) => (arr || []).reduce((s, x) => s + (Number(x) || 0), 0);
 
 /**
  * matchupsData: result of getLeagueMatchups(); leagueData: Sleeper league object;
- * nflState: Sleeper state; rosters: rostersData.rosters; players: playersInfo.players (optional).
+ * nflState: Sleeper state; rosters: rostersData.rosters; players: playersInfo.players (optional);
+ * injuryReport: response of /api/injury_report (optional; null when unavailable).
  */
-export const computeLivePlayoffOdds = ({ matchupsData, leagueData, nflState, rosters, players }) => {
+export const computeLivePlayoffOdds = ({ matchupsData, leagueData, nflState, rosters, players, injuryReport = null }) => {
 	const settings = leagueData.settings || {};
 	const playoffStart = Number(settings.playoff_week_start);
 	const playoffTeams = Number(settings.playoff_teams);
@@ -88,7 +90,13 @@ export const computeLivePlayoffOdds = ({ matchupsData, leagueData, nflState, ros
 		for (const t of teamList) {
 			const roster = rosters[t];
 			if (!roster?.players) continue;
-			const rp = roster.players.filter((id) => players[id]).map((id) => ({ pos: players[id].pos, wi: players[id].wi }));
+			// Injury-report adjustment (commissioner's choice, 2026-12-04): each week with an official report
+				// shifts the player's projection; gsis_id from Sleeper first, then the ID table, as in the backtest.
+				const rp = roster.players.filter((id) => players[id]).map((id) => {
+					const pl = players[id];
+					const gsis = pl.gs || injuryReport?.sleeperToGsis?.[id];
+					return { pos: pl.pos, wi: injuryReport ? adjustWeeklyProjections(pl.wi, pl.pos, gsis, injuryReport) : pl.wi };
+				});
 			const nextProj = predictScores(rp, next, leagueData);
 			const recentVals = recent.map((w) => predictScores(rp, w, leagueData)).filter((v) => v > 0);
 			const later = recentVals.length ? recentVals.reduce((a, b) => a + b, 0) / recentVals.length : null;
@@ -121,6 +129,7 @@ export const computeLivePlayoffOdds = ({ matchupsData, leagueData, nflState, ros
 		playoffTeams,
 		titleModelled: modelledPlayoffs,
 		projectionWeight: PROJECTION_WEIGHT,
+		injuryAdjusted: Boolean(projections && injuryReport),
 		gamesPlayed: played.length,
 	};
 };
