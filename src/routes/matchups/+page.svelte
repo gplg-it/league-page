@@ -1,5 +1,6 @@
 <script>
 	import { MatchupsAndBrackets } from '$lib/components';
+	import YahooMatchups from '$lib/Matchups/YahooMatchups.svelte';
 
 	export let data;
 	const {queryWeek, matchupsData, bracketsData, playersData, leagueTeamManagersData} = data;
@@ -14,4 +15,5 @@
 
 <div id="main">
     <MatchupsAndBrackets {queryWeek} {matchupsData} {bracketsData} {playersData} {leagueTeamManagersData} />
+    <YahooMatchups {leagueTeamManagersData} />
 </div>
