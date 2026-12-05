@@ -14,6 +14,18 @@ import { computeLivePlayoffOdds } from './playoffOddsLive';
 
 let pending = null;
 
+// Official NFL injury report for the season (see src/routes/api/injury_report). Optional: if it cannot
+// be loaded, the odds run without the injury adjustment and the method note says so.
+const loadInjuryReport = async (season) => {
+	try {
+		const res = await fetch(`/api/injury_report?season=${encodeURIComponent(season)}`);
+		if (!res.ok) return null;
+		return await res.json();
+	} catch (e) {
+		return null;
+	}
+};
+
 export const loadLivePlayoffOdds = () => {
 	if (pending) return pending;
 	pending = waitForAll(
@@ -23,12 +35,13 @@ export const loadLivePlayoffOdds = () => {
 		getLeagueRosters(),
 		getLeagueTeamManagers(),
 		loadPlayers(null),
-	).then(([nflState, leagueData, matchupsData, rostersData, leagueTeamManagers, playersInfo]) => {
+	).then(async ([nflState, leagueData, matchupsData, rostersData, leagueTeamManagers, playersInfo]) => {
+		const injuryReport = leagueData.status === 'pre_draft' ? null : await loadInjuryReport(leagueData.season);
 		const odds = leagueData.status === 'pre_draft'
 			? { ready: false, reason: 'Odds appear once the season starts.' }
 			: computeLivePlayoffOdds({
 				matchupsData, leagueData, nflState,
-				rosters: rostersData?.rosters, players: playersInfo?.players,
+				rosters: rostersData?.rosters, players: playersInfo?.players, injuryReport,
 			});
 		return { odds, nflState, leagueData, leagueTeamManagers };
 	}).catch((err) => {
