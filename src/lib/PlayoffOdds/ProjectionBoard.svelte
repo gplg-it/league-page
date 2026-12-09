@@ -8,6 +8,7 @@
 	let board = null; // null while loading; { show: false } when there is nothing to project
 	let lit = false;  // switches the bars on after first paint so they sweep up
 
+	const pct0 = (p) => (p == null ? '—' : p >= 0.995 ? '>99%' : p < 0.005 ? '<1%' : `${Math.round(p * 100)}%`);
 	const pct1 = (p) => (p >= 0.9995 ? '>99.9' : p < 0.001 ? '<0.1' : (p * 100).toFixed(1));
 
 	onMount(async () => {
@@ -20,8 +21,21 @@
 				const seeds = r.pSeed || [];
 				let best = -1, bestP = r.pMiss ?? 0; // most likely outcome, "out" included
 				seeds.forEach((p, k) => { if (p > bestP) { best = k; bestP = p; } });
+				const sc = r.scenario;
+				const finalWeek = odds.nextIsFinalRegularWeek;
+				const statusLabel = !sc ? null
+					: sc.status === 'clinched' ? (finalWeek ? 'clinched' : 'top 6 locked this week')
+					: sc.status === 'eliminated' ? (finalWeek ? 'eliminated' : 'not top 6 this week')
+					: sc.status === 'in-with-win' ? 'a win clinches'
+					: sc.loss && sc.loss.out === odds.scenarioCombos / 2 ? 'must win' : null;
 				return {
 					id: r.rosterID,
+					statusLabel,
+					status: sc?.status ?? null,
+					pFinal: r.pFinal,
+					pIfWin: finalWeek ? r.pPlayoffsIfWin : r.pTopNextIfWin,
+					pIfLoss: finalWeek ? r.pPlayoffsIfLoss : r.pTopNextIfLoss,
+					opp: sc?.opponent ? name(sc.opponent) : null,
 					name: name(r.rosterID) ?? `Team ${r.rosterID}`,
 					avatar: avatar(r.rosterID),
 					rec: r.record ? `${r.record.w}-${r.record.l}${r.record.t ? `-${r.record.t}` : ''}` : '',
@@ -35,8 +49,12 @@
 
 			const by = (key) => [...teams].sort((a, b) => (b[key] ?? 0) - (a[key] ?? 0))[0];
 			const bubble = [...teams].sort((a, b) => Math.abs(a.pPlayoffs - 0.5) - Math.abs(b.pPlayoffs - 0.5))[0];
+			const pair = odds.finalPairs?.[0];
 			board = {
 				show: true,
+				nextWeek: odds.nextWeek,
+				finalWeek: odds.nextIsFinalRegularWeek,
+				titleGame: pair ? { a: name(pair.teams[0]) ?? pair.teams[0], b: name(pair.teams[1]) ?? pair.teams[1], p: pair.p } : null,
 				teams,
 				cut: odds.playoffTeams,
 				week: odds.currentWeek,
@@ -82,7 +100,18 @@
 				<div class="rName">{board.bubble.name}</div>
 				<div class="rNum">{pct1(board.bubble.pPlayoffs)}<small>% to make it</small></div>
 			</div>
+			{#if board.titleGame}
+				<div class="readout red">
+					<div class="rLabel">Most likely title game</div>
+					<div class="rName">{board.titleGame.a} vs {board.titleGame.b}</div>
+					<div class="rNum">{pct1(board.titleGame.p)}<small>%</small></div>
+				</div>
+			{/if}
 		</div>
+
+		{#if board.nextWeek != null}
+			<div class="legend">Week {board.nextWeek}{board.finalWeek ? ' decides the playoff field' : ''} · big number = playoff odds · <b>W</b> / <b>L</b> = {board.finalWeek ? 'playoff' : 'top-6-after-this-week'} odds if the team wins / loses this week{board.titleGame ? ' · FINAL = chance to reach the title game' : ''}</div>
+		{/if}
 
 		<ol class="grid">
 			{#each board.teams as t, i}
@@ -94,19 +123,32 @@
 					{#if t.avatar}<img src={t.avatar} alt="" loading="lazy" />{/if}
 					<span class="who">
 						<span class="tName">{t.name}</span>
-						<span class="tSub">{t.rec}{t.rec ? ' · ' : ''}{t.likely === 'Out' ? 'likely out' : `likely ${t.likely.toLowerCase()}`}</span>
+						<span class="tSub">{t.rec}{t.opp ? ` · vs ${t.opp}` : ''}{t.statusLabel ? '' : ` · ${t.likely === 'Out' ? 'likely out' : `likely ${t.likely.toLowerCase()}`}`}</span>
+						{#if t.statusLabel}<span class="tag {t.status}">{t.statusLabel}</span>{/if}
 					</span>
-					<span class="digits">{pct1(t.pPlayoffs)}<small>%</small></span>
+					{#if board.finalWeek && t.status === 'clinched'}
+						<span class="digits">IN</span>
+					{:else if board.finalWeek && t.status === 'eliminated'}
+						<span class="digits">OUT</span>
+					{:else}
+						<span class="digits">{pct1(t.pPlayoffs)}<small>%</small></span>
+					{/if}
+					<span class="cond">
+						{#if t.status !== 'clinched' && t.status !== 'eliminated' && t.pIfWin != null}
+							<span>W {pct0(t.pIfWin)}</span><span>L {pct0(t.pIfLoss)}</span>
+						{/if}
+						{#if t.pFinal != null && t.pFinal > 0}<span class="fin">FINAL {pct0(t.pFinal)}</span>{/if}
+					</span>
 					<span class="segs" role="img" aria-label="{pct1(t.pPlayoffs)}% chance to make the playoffs">
 						{#each Array(SEGMENTS) as _, s}
-							<span class="seg" class:on={lit && t.pPlayoffs > s / SEGMENTS} style="transition-delay:{i * 40 + s * 25}ms"></span>
+							<span class="seg" class:on={lit && (board.finalWeek && t.status === 'clinched' ? true : board.finalWeek && t.status === 'eliminated' ? false : t.pPlayoffs > s / SEGMENTS)} style="transition-delay:{i * 40 + s * 25}ms"></span>
 						{/each}
 					</span>
 				</li>
 			{/each}
 		</ol>
 
-		<p class="fine">Simulated odds, not clinch or elimination math: &gt;99.9% and &lt;0.1% mean nearly every or almost no simulation.</p>
+		<p class="fine">Clinched, eliminated, must-win and IN/OUT come from every win/loss combination of this week's games (exact). Percentages come from 10,000 simulations: &gt;99.9% and &lt;0.1% mean nearly every or almost no simulation, not a mathematical lock.</p>
 		<a class="more" href="#playoff-race">Seed-by-seed odds and title chances ↓</a>
 	</section>
 {:else if board === null}
@@ -160,11 +202,11 @@
 
 	.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
 	.team {
-		display: grid; grid-template-columns: 2.2em 26px minmax(0, 1fr) auto; grid-template-rows: auto auto;
+		display: grid; grid-template-columns: 2.2em 26px minmax(0, 1fr) auto; grid-template-rows: auto auto auto;
 		column-gap: 10px; align-items: center; padding: 8px 2px; border-bottom: 1px solid var(--line);
 	}
-	.rank { grid-row: 1 / 3; color: var(--muted); font-size: 0.8em; }
-	.team img { grid-row: 1 / 3; width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
+	.rank { grid-row: 1 / 4; color: var(--muted); font-size: 0.8em; }
+	.team img { grid-row: 1 / 4; width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
 	.who { min-width: 0; display: flex; flex-direction: column; }
 	.tName { font-family: Roboto, system-ui, sans-serif; font-weight: 600; font-size: 0.9em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 	.tSub { font-size: 0.68em; color: var(--muted); letter-spacing: 0.04em; }
@@ -181,6 +223,16 @@
 	.team.dim .digits { color: var(--red); opacity: 0.85; }
 	.team.dim .seg.on { background: var(--red); }
 
+	.readout.red .rNum { color: var(--red); text-shadow: 0 0 14px rgba(224, 50, 47, 0.4); }
+	.legend { font-size: 0.64em; letter-spacing: 0.06em; color: var(--muted); margin: -4px 0 8px; }
+	.legend b { color: var(--text); }
+	.tag { align-self: flex-start; margin-top: 3px; font-size: 0.6em; letter-spacing: 0.12em; text-transform: uppercase; padding: 1px 6px; border-radius: 3px; border: 1px solid currentColor; color: var(--gold); }
+	.tag.clinched { color: var(--green); }
+	.tag.eliminated { color: var(--muted); }
+	.tag.in-with-win { color: var(--gold); }
+	.tag.alive { color: var(--amber); }
+	.cond { grid-column: 3 / 5; display: flex; gap: 10px; font-size: 0.66em; color: var(--muted); letter-spacing: 0.04em; margin-top: 3px; }
+	.cond .fin { margin-left: auto; color: var(--gold); }
 	.cutline { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin: 6px 0; color: var(--red); font-size: 0.62em; letter-spacing: 0.2em; text-transform: uppercase; }
 	.cutline::before, .cutline::after { content: ''; flex: 1; border-top: 1px dashed rgba(224, 50, 47, 0.6); }
 

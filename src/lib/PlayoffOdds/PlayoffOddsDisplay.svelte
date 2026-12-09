@@ -14,6 +14,36 @@
 	const cell = (p) => (p <= 0 ? '·' : p >= 0.9995 ? '>99%' : p < 0.005 ? '<1%' : `${Math.round(p * 100)}%`);
 	const recordText = (rec) => rec ? `${rec.w}-${rec.l}${rec.t ? `-${rec.t}` : ''}` : '';
 
+	// Next-week scenarios: exact counts from known facts (records + schedule) and simulated odds.
+	const pfText = (pf) => (pf ?? 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+	const nextRows = odds.ready ? [...odds.rows].sort((a, b) => b.pTopNext - a.pTopNext || (b.record?.pf ?? 0) - (a.record?.pf ?? 0)) : [];
+	const half = odds.scenarioCombos ? odds.scenarioCombos / 2 : 0;
+	const outcomeText = (o) => {
+		if (!o || !half) return '—';
+		if (o.in === half) return 'in';
+		if (o.out === half) return 'out';
+		const parts = [];
+		if (o.in) parts.push(`in ${o.in}`);
+		if (o.pf) parts.push(`points ${o.pf}`);
+		if (o.out) parts.push(`out ${o.out}`);
+		return `${parts.join(' · ')} of ${half}`;
+	};
+	// Where the exact scenarios settle it, show the certainty instead of a simulated estimate.
+	const exactText = (r) => (r.scenario?.status === 'clinched' ? 'In' : r.scenario?.status === 'eliminated' ? 'Out' : null);
+	const exactTop = (r) => (r.scenario?.status === 'clinched' ? 1 : r.scenario?.status === 'eliminated' ? 0 : r.pTopNext);
+	const outcomeTone = (o) => (!o || !half ? '' : o.in === half ? 'in' : o.out === half ? 'out' : 'mixed');
+	const statusText = (s) => {
+		if (!s) return '';
+		const what = odds.nextIsFinalRegularWeek ? 'playoff spot' : 'top-6 place';
+		if (s.status === 'clinched') return `Clinched ${odds.nextIsFinalRegularWeek ? 'a playoff spot' : 'a top-6 place after this week'}`;
+		if (s.status === 'eliminated') return odds.nextIsFinalRegularWeek ? 'Eliminated' : 'Cannot be top 6 after this week';
+		if (s.status === 'in-with-win') return `A win clinches a ${what}`;
+		if (s.win && s.win.out === half && s.loss?.out === half) return 'Out either way';
+		if (s.loss && s.loss.out === half) return `Must win${s.win?.pf ? ', then points-for decides' : ''}`;
+		return 'Depends on other results';
+	};
+	const champRows = odds.ready && odds.titleModelled ? [...odds.rows].filter((r) => (r.pFinal ?? 0) > 0).sort((a, b) => b.pFinal - a.pFinal || b.pTitle - a.pTitle) : [];
+
 	const teamOf = (rosterID) => {
 		try { return getTeamFromTeamManagers(leagueTeamManagers, rosterID); } catch (e) { return { name: `Team ${rosterID}` }; }
 	};
@@ -60,6 +90,31 @@
 	.bar { position: relative; display: inline-block; min-width: 64px; }
 	.bar span.fill { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(146, 5, 5, 0.15); border-radius: 3px; }
 	.bar span.val { position: relative; padding: 0 4px; font-variant-numeric: tabular-nums; }
+	h4.first { margin-top: 0.4em; }
+	td.num { font-variant-numeric: tabular-nums; }
+	table.next td, table.next th { padding: 7px 6px; }
+	table.next th.scen, table.next td.scen { text-align: left; white-space: normal; min-width: 200px; }
+	table.next td.opp { white-space: normal; max-width: 120px; text-align: right; }
+	.tn { font-weight: 600; }
+	.tm { font-size: 0.78em; opacity: 0.7; font-variant-numeric: tabular-nums; }
+	.status { font-weight: 600; font-size: 0.92em; }
+	.status.clinched { color: #15803d; }
+	.status.eliminated { opacity: 0.55; }
+	.status.in-with-win { color: #920505; }
+	.chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+	.chip { font-size: 0.76em; padding: 2px 7px; border-radius: 10px; border: 1px solid var(--eee); white-space: nowrap; }
+	.chip.in { background: rgba(21, 128, 61, 0.12); border-color: rgba(21, 128, 61, 0.35); }
+	.chip.out { background: rgba(0, 0, 0, 0.05); opacity: 0.75; }
+	.chip.mixed { background: rgba(208, 166, 74, 0.16); border-color: rgba(208, 166, 74, 0.45); }
+	.champGrid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; align-items: start; }
+	.bar span.fill.gold { background: rgba(208, 166, 74, 0.3); }
+	.pairs { border: 1px solid var(--eee); border-left: 3px solid #d0a64a; border-radius: 8px; padding: 10px 12px; text-align: left; }
+	.pairsTitle { font-size: 0.78em; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.75; margin-bottom: 6px; }
+	.pairs ol { margin: 0; padding: 0; list-style: none; }
+	.pairs li { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px dashed var(--eee); font-size: 0.9em; }
+	.pairs li:last-child { border-bottom: none; }
+	.pairs em { font-style: normal; opacity: 0.6; font-size: 0.85em; }
+	@media (max-width: 720px) { .champGrid { grid-template-columns: minmax(0, 1fr); } }
 	h4 { margin: 1.6em 0 0.3em; font-size: 0.95em; text-transform: uppercase; letter-spacing: 0.06em; text-align: left; }
 	.sub { margin: 0 0 0.7em; font-size: 0.8em; opacity: 0.75; text-align: left; }
 	table.seeds th, table.seeds td { text-align: center; padding: 6px 4px; }
@@ -93,6 +148,92 @@
 	</div>
 
 	{#if odds.ready}
+		{#if odds.nextWeek != null}
+			<h4 class="first">Week {odds.nextWeek}: {odds.nextIsFinalRegularWeek ? 'final regular-season week, race for the top 6' : 'who is top 6 after this week'}</h4>
+			<p class="sub">
+				{#if odds.scenarioCombos}
+					Exact scenarios: all {odds.scenarioCombos} win/loss combinations of the {odds.scenarioGames} week-{odds.nextWeek} games are worked through from current records, so "Win: in 32 of 32" means in under every result elsewhere.
+					"Points" means the place goes to the points-for tiebreak, which this week's scores decide. "In" and "Out" in the odds columns are exact; percentages are simulated.
+				{/if}
+				Percentages are from the 10,000 simulations; "If win" and "If loss" are the odds given that result.
+			</p>
+			<div class="tableWrap">
+				<table class="next">
+					<thead>
+						<tr>
+							<th class="scen">Team · exact scenarios</th>
+							<th>Wk {odds.nextWeek} vs</th>
+							<th>Win game</th>
+							<th>Top 6</th>
+							<th>If win</th>
+							<th>If loss</th>
+						</tr>
+					</thead>
+					<tbody>
+						{#each nextRows as r}
+							{@const s = r.scenario}
+							<tr>
+								<td class="scen">
+									<div class="tn">{teamOf(r.rosterID)?.name ?? `Team ${r.rosterID}`}</div>
+									<div class="tm">{recordText(r.record)} · {pfText(r.record?.pf)} pts</div>
+									{#if s}
+										<div class="status {s.status}">{statusText(s)}</div>
+										{#if s.status !== 'clinched' && s.status !== 'eliminated'}
+											<div class="chips">
+												<span class="chip {outcomeTone(s.win)}">Win: {outcomeText(s.win)}</span>
+												<span class="chip {outcomeTone(s.loss)}">Loss: {outcomeText(s.loss)}</span>
+											</div>
+										{/if}
+									{/if}
+								</td>
+								<td class="opp">{s?.opponent ? (teamOf(s.opponent)?.name ?? `Team ${s.opponent}`) : '—'}</td>
+								<td class="num">{pct(r.pNextWin)}</td>
+								<td><span class="bar"><span class="fill" style="width:{Math.round(exactTop(r) * 100)}%"></span><span class="val">{exactText(r) ?? pct(r.pTopNext)}</span></span></td>
+								<td class="num">{exactText(r) ?? pct(odds.nextIsFinalRegularWeek ? r.pPlayoffsIfWin : r.pTopNextIfWin)}</td>
+								<td class="num">{exactText(r) ?? pct(odds.nextIsFinalRegularWeek ? r.pPlayoffsIfLoss : r.pTopNextIfLoss)}</td>
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			</div>
+		{/if}
+
+		{#if champRows.length}
+			<h4>Championship game, week {odds.championshipWeek}</h4>
+			<p class="sub">Chance to reach the final and to win it, from the same 10,000 simulations (season plus bracket). Only teams that reached the final in at least one simulation are listed.</p>
+			<div class="champGrid">
+				<div class="tableWrap">
+					<table class="champ">
+						<thead><tr><th>Team</th><th>Bye</th><th>Reach final</th><th>Win title</th></tr></thead>
+						<tbody>
+							{#each champRows as r}
+								<tr>
+									<td>{teamOf(r.rosterID)?.name ?? `Team ${r.rosterID}`}</td>
+									<td class="num">{pct(r.pBye)}</td>
+									<td><span class="bar"><span class="fill" style="width:{Math.round(r.pFinal * 100)}%"></span><span class="val">{pct(r.pFinal)}</span></span></td>
+									<td><span class="bar"><span class="fill gold" style="width:{Math.round(r.pTitle * 100)}%"></span><span class="val">{pct(r.pTitle)}</span></span></td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
+				{#if odds.finalPairs?.length}
+					<div class="pairs">
+						<div class="pairsTitle">Most likely title games</div>
+						<ol>
+							{#each odds.finalPairs.slice(0, 6) as fp, i}
+								<li>
+									<span class="vs">{i + 1}. {teamOf(fp.teams[0])?.name ?? fp.teams[0]} <em>vs</em> {teamOf(fp.teams[1])?.name ?? fp.teams[1]}</span>
+									<span class="num">{pct(fp.p)}</span>
+								</li>
+							{/each}
+						</ol>
+					</div>
+				{/if}
+			</div>
+		{/if}
+
+		<h4>Full-season odds</h4>
 		<div class="tableWrap">
 			<table>
 				<thead>

@@ -146,7 +146,9 @@ const seedOrder = (teams, rec) =>
  *                     (0 = team model only; the weight must come from a backtest),
  *   playoffWeeks:     optional [quarterfinalWeek, semifinalWeek, finalWeek] so playoff rounds can use projections
  * }
- * Returns Map team -> { pPlayoffs, pBye, pTitle, level, avgSeed, pSeed[], pMiss, record }.
+ * Returns Map team -> { pPlayoffs, pBye, pTitle, pFinal, level, avgSeed, pSeed[], pMiss, record,
+ *   pNextWin, pTopNext, pTopNextIfWin, pTopNextIfLoss, pPlayoffsIfWin, pPlayoffsIfLoss },
+ * with .nextWeek and .finalPairs ([{ teams: [a, b], p }]) attached to the Map.
  * record is the team's actual record from the games already played (before any simulation).
  */
 export const simulatePlayoffOdds = (opts) => {
@@ -172,7 +174,16 @@ export const simulatePlayoffOdds = (opts) => {
 		if (g.pa > g.pb) { A.w++; B.l++; } else if (g.pb > g.pa) { B.w++; A.l++; } else { A.t++; B.t++; }
 	}
 
-	const cnt = new Map(teams.map((t) => [t, { po: 0, bye: 0, title: 0, seedSum: 0, seeds: new Array(playoffTeams).fill(0) }]));
+	const cnt = new Map(teams.map((t) => [t, {
+		po: 0, bye: 0, title: 0, final: 0, seedSum: 0, seeds: new Array(playoffTeams).fill(0),
+		// Next week (the first week still to play): own result, top-`playoffTeams` standing right after
+		// it, and playoff qualification, each split by that result.
+		nextGames: 0, nextWins: 0, topNext: 0, topNextW: 0, topNextL: 0, poW: 0, poL: 0,
+	}]));
+	// Remaining games in week order, so the standings can be read right after next week.
+	const ordered = [...remaining].sort((x, y) => x.week - y.week);
+	const nextWeek = ordered.length ? ordered[0].week : null;
+	const finalPairs = new Map(); // "a|b" (sorted) -> times that pair met in the championship game
 	const lv = new Map();
 	for (let s = 0; s < sims; s++) {
 		// Parameter uncertainty: draw each team's true level from its posterior.
@@ -187,13 +198,28 @@ export const simulatePlayoffOdds = (opts) => {
 		};
 		const rec = new Map();
 		for (const [t, r] of base) rec.set(t, { ...r });
-		for (const g of remaining) {
+		const nextResult = new Map(); // team -> true (won) / false (lost) in next week's game
+		let snapped = false;
+		const snapshot = () => {
+			snapped = true;
+			seedOrder(teams, rec).slice(0, playoffTeams).forEach((t) => {
+				const c = cnt.get(t);
+				c.topNext++;
+				if (nextResult.get(t) === true) c.topNextW++;
+				else if (nextResult.get(t) === false) c.topNextL++;
+			});
+		};
+		for (const g of ordered) {
+			if (!snapped && g.week !== nextWeek) snapshot();
 			const A = rec.get(g.a), B = rec.get(g.b);
 			if (!A || !B) continue;
 			const pa = draw(g.a, g.week), pb = draw(g.b, g.week);
 			A.g++; B.g++; A.pf += pa; B.pf += pb;
 			if (pa > pb) A.w++; else B.w++;
+			if (g.week === nextWeek) { nextResult.set(g.a, pa > pb); nextResult.set(g.b, pb >= pa); }
 		}
+		if (!snapped) snapshot();
+		for (const [t, won] of nextResult) { const c = cnt.get(t); c.nextGames++; if (won) c.nextWins++; }
 		const order = seedOrder(teams, rec);
 		const field = order.slice(0, playoffTeams);
 		field.forEach((t, i) => {
@@ -201,6 +227,8 @@ export const simulatePlayoffOdds = (opts) => {
 			c.po++;
 			c.seedSum += i + 1;
 			c.seeds[i]++;
+			if (nextResult.get(t) === true) c.poW++;
+			else if (nextResult.get(t) === false) c.poL++;
 		});
 		if (!bracketKnown) continue;
 		const [s1, s2, s3, s4, s5, s6] = field;
@@ -209,6 +237,9 @@ export const simulatePlayoffOdds = (opts) => {
 		const play = (x, y, wk) => (draw(x, wk) > draw(y, wk) ? x : y);
 		const q45 = play(s4, s5, wQ), q36 = play(s3, s6, wQ);
 		const f1 = play(s1, q45, wS), f2 = play(s2, q36, wS);
+		cnt.get(f1).final++; cnt.get(f2).final++;
+		const pairKey = [f1, f2].sort().join('|');
+		finalPairs.set(pairKey, (finalPairs.get(pairKey) || 0) + 1);
 		cnt.get(play(f1, f2, wF)).title++;
 	}
 	const res = new Map();
@@ -224,10 +255,23 @@ export const simulatePlayoffOdds = (opts) => {
 			pSeed: c.seeds.map((n) => n / sims),
 			pMiss: 1 - c.po / sims,
 			record: { ...base.get(t) },
+			pFinal: bracketKnown ? c.final / sims : null,
+			// Next week. Conditional odds are null when the team has no game that week.
+			pNextWin: c.nextGames ? c.nextWins / sims : null,
+			pTopNext: c.topNext / sims,
+			pTopNextIfWin: c.nextWins ? c.topNextW / c.nextWins : null,
+			pTopNextIfLoss: c.nextGames - c.nextWins > 0 ? c.topNextL / (c.nextGames - c.nextWins) : null,
+			pPlayoffsIfWin: c.nextWins ? c.poW / c.nextWins : null,
+			pPlayoffsIfLoss: c.nextGames - c.nextWins > 0 ? c.poL / (c.nextGames - c.nextWins) : null,
 			level: levels.get(t).level,
 			rawMean: levels.get(t).rawMean,
 		});
 	}
+	// Championship-game pairings, most likely first (attached to the Map so existing callers are unaffected).
+	res.nextWeek = nextWeek;
+	res.finalPairs = bracketKnown
+		? [...finalPairs].map(([k, n]) => ({ teams: k.split('|'), p: n / sims })).sort((x, y) => y.p - x.p)
+		: [];
 	return res;
 };
 
