@@ -6,6 +6,7 @@
 import archive from '$lib/data/yahooArchive.json';
 import { simulatePlayoffOdds, estimateVarianceComponents } from './playoffOdds';
 import { predictScores } from './predictOptimalScore';
+import { enumerateNextWeekScenarios } from './playoffScenarios';
 import { adjustWeeklyProjections } from './injuryAdjustment';
 
 // Weight on Sleeper's projected optimal lineup for a team-week; the rest goes to the team's
@@ -117,7 +118,16 @@ export const computeLivePlayoffOdds = ({ matchupsData, leagueData, nflState, ros
 		playoffWeeks: [playoffStart, playoffStart + 1, playoffStart + 2],
 	});
 
-	const rows = teamList.map((t) => ({ rosterID: t, ...res.get(t) }));
+	// Exact next-week scenarios from known facts: current records and next week's actual schedule.
+	const nextWeek = res.nextWeek;
+	const records = new Map(teamList.map((t) => [t, { ...res.get(t).record }]));
+	const scenarios = nextWeek == null ? null : enumerateNextWeekScenarios(
+		records,
+		remaining.filter((g) => g.week === nextWeek).map(({ a, b }) => ({ a, b })),
+		modelledPlayoffs ? 6 : playoffTeams,
+	);
+
+	const rows = teamList.map((t) => ({ rosterID: t, ...res.get(t), scenario: scenarios?.perTeam.get(t) ?? null }));
 	rows.sort((x, y) => (y.pTitle ?? 0) - (x.pTitle ?? 0) || y.pPlayoffs - x.pPlayoffs);
 	return {
 		ready: true,
@@ -131,5 +141,11 @@ export const computeLivePlayoffOdds = ({ matchupsData, leagueData, nflState, ros
 		projectionWeight: PROJECTION_WEIGHT,
 		injuryAdjusted: Boolean(projections && injuryReport),
 		gamesPlayed: played.length,
+		nextWeek,
+		// When next week is the last regular-season week, "top 6 after next week" is the playoff field.
+		nextIsFinalRegularWeek: nextWeek === regularWeeks,
+		scenarioCombos: scenarios?.combos ?? null,
+		scenarioGames: scenarios?.games ?? null,
+		finalPairs: res.finalPairs,
 	};
 };
