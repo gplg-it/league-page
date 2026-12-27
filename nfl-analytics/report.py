@@ -6,6 +6,7 @@ import argparse
 import json
 import os
 
+ROUND = {"WC": "Wild card", "DIV": "Divisional round", "CON": "Conference championship", "SB": "Super Bowl"}
 NFL_TB = "https://operations.nfl.com/the-rules/nfl-tiebreaking-procedures"
 
 
@@ -33,7 +34,7 @@ def main():
     w(f"# NFL {o['season']} playoff and championship odds")
     w("")
     w(f"Run {o['run_id']} at {o['run_at_utc']} UTC. {o['games_played']} regular-season games played, "
-      f"{o['games_remaining']} remaining (current week {o['current_week']}). {o['n_sims']:,} simulated seasons. "
+      f"{o['games_remaining']} remaining, {len(o['playoff_games_played'])} playoff games played{'' if o['current_week'] is None else f" (current week {o['current_week']})"}. {o['n_sims']:,} simulated seasons. "
       f"Code version {o['code_version']}.")
     w("")
     w("Every record, schedule entry and line below comes from the sources listed at the end; "
@@ -48,7 +49,16 @@ def main():
           f"{t['mean_final_wins']} | {pct(t['p_playoffs'])} | {pct(t['p_division'])} | {pct(t['p_top_seed'])} | "
           f"{pct(t['p_super_bowl'])} | {pct(t['p_champion'])} |")
     w("")
-    w("## Seeds if the season ended today (computed with the NFL tiebreakers)")
+    if o["playoff_games_played"]:
+        w("## Playoff results so far")
+        w("")
+        w("The simulation keeps these results.")
+        w("")
+        for g in o["playoff_games_played"]:
+            w(f"- {ROUND[g['game_type']]}, {g['gameday']}: {g['away_team']} {g['away_score']} at {g['home_team']} {g['home_score']}")
+        w("")
+    w("## Final seeds (computed with the NFL tiebreakers)" if not o["games_remaining"] else
+      "## Seeds if the season ended today (computed with the NFL tiebreakers)")
     w("")
     for c, s in o["seeds_if_season_ended_now"].items():
         w(f"- {c}: " + ", ".join(f"{i + 1}. {t}" for i, t in enumerate(s)))
@@ -62,7 +72,7 @@ def main():
         w(f"| {g['week']} | {g['gameday']} | {g['away_team']} | {g['home_team']} | {sl} | {g['prob_source']} | "
           f"{pct(g['home_win_prob'])} | {pct(g['away_win_prob'])} |")
     w("")
-    w("Tie probability per game is fixed at "
+    w("Tie probability per regular-season game is fixed at "
       f"{o['params']['p_tie']:.2%} (share of regular-season games that ended tied, 2017-2025).")
     w("")
     w("## Checks run on this data")
@@ -90,7 +100,7 @@ def main():
             continue
         des = f"{r['starter_designation']} ({r['starter_body_part']})" if r["starter_designation"] else ""
         usual = "" if r["usual_starter_status"] == "same" else f"{r['usual_starter']} ({r['usual_starter_status']})"
-        w(f"| {r['team']} | {r['expected_starter']} | {des} | {usual} | {v[1]:+.1f} | {v[-1]:+.1f} |")
+        w(f"| {r['team']} | {r['expected_starter']} | {des} | {usual} | {v[min(1, len(v) - 1)]:+.1f} | {v[-1]:+.1f} |")
     w("")
     w("Effect on the odds (same simulated seasons with and without the adjustment):")
     w("")
@@ -138,7 +148,7 @@ def main():
     w("## Method")
     w("")
     p = o["params"]
-    w(f"1. Team ratings: two ridge regressions over this season's games, one on final margins and one on posted "
+    w(f"1. Team ratings: two ridge regressions over this season's games (playoffs included once played), one on final margins and one on posted "
       f"point spreads (played games and posted upcoming games). The blend is {p['market_weight']:.0%} spreads, "
       f"recency half-life {p['half_life_weeks']} weeks, shrinkage {p['ridge']}. Home field from the same fit: "
       f"{o['home_field_points']} points.")
@@ -148,7 +158,8 @@ def main():
     w(f"3. Standings and seeds follow the [NFL tiebreaking procedures]({NFL_TB}) through strength of schedule; "
       "the points-based steps are not simulated, so ties that reach them are decided by a random draw.")
     w("4. Playoffs: seven teams per conference, division winners seeded 1-4, the No. 1 seed has a bye, reseeding after "
-      "the wild-card round, the higher seed hosts, the Super Bowl is treated as neutral.")
+      "the wild-card round, the higher seed hosts, the Super Bowl is treated as neutral. Playoff games already played keep their real result; "
+      "a scheduled one uses its posted spread when it has one.")
     if bt:
         b = bt["best"]
         s = bt.get("simulation_summary", {})

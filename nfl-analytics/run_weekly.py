@@ -96,25 +96,30 @@ def main():
         except Exception as e:  # odds do not depend on the forecast; record the failure and carry on
             con.execute("INSERT INTO update_log VALUES(?,?,?,?)", (now_utc(), "weather_forecast", "FETCH_FAILED", str(e)[:500]))
     p = load_params()
-    games = data.season_games(con, a.season)
+    every = data.season_games(con, a.season, include_post=True)
+    games = [g for g in every if g["game_type"] == "REG"]
+    post = [g for g in every if g["game_type"] != "REG"]   # listed once the league sets the pairing
     tdf = data.season_teams(con, a.season, games)
     teams = [t for t, _, _ in tdf]
     played, future = data.split_at(games, lambda g: True)
-    cur_week = min(g["week"] for g in future) if future else None
-    for g in future:
+    post_played, post_future = data.split_at(post, lambda g: True)
+    upcoming = future + post_future
+    cur_week = min(g["week"] for g in upcoming) if upcoming else None
+    for g in upcoming:
         g["use_line"] = g["spread_line"] is not None  # a posted line, for any week, already prices injuries and weather
-    lined = played + [g for g in future if g["use_line"] and g["spread_line"] is not None]
+    # Ratings learn from every game played, playoffs included.
+    lined = played + post_played + [g for g in upcoming if g["use_line"] and g["spread_line"] is not None]
 
-    R = model.build_ratings(played, lined, teams, p)
+    R = model.build_ratings(played + post_played, lined, teams, p)
     season = model.Season(tdf, played + future)
     live = json.load(open(os.path.join(HERE, "availability.json")))
-    c = cur_week or max(g["week"] for g in played)
+    c = cur_week or max(g["week"] for g in played + post_played)
     last_week = max(g["week"] for g in games)
     H = features.History(con, a.season, a.season)
     # Week c itself is included for its unplayed games that have no posted line.
     R["adj"], avail, snap = features.live_adjustments(
         con, H, a.season, c, teams, range(0, last_week + 5 - c), p["half_life_weeks"], live)
-    sim = lambda r: model.simulate(season, [data.outcome(g) for g in played], future, r, p, n_sims=a.sims, seed=a.season)
+    sim = lambda r: model.simulate(season, [data.outcome(g) for g in played], future, r, p, n_sims=a.sims, seed=a.season, post=post)
     res = sim(R)
     base = sim({k: v for k, v in R.items() if k != "adj"})  # same random draws without the availability adjustment
 
@@ -158,14 +163,16 @@ def main():
     venue = {r["game_id"]: (r["stadium"], r["roof"], r["surface"]) for r in con.execute(
         "SELECT game_id, stadium, roof, surface FROM games WHERE season=?", (a.season,))}
     rem = []
-    for g in future:
+    for g in upcoming:
         mu, from_line = model.game_mu(g, R, p)
         ph = model.home_win_prob(mu, p, from_line)
-        rem.append({"game_id": g["game_id"], "week": g["week"], "gameday": g["gameday"],
+        if g["game_type"] != "REG":
+            ph /= 1 - p["p_tie"]   # playoff games cannot end tied
+        rem.append({"game_id": g["game_id"], "game_type": g["game_type"], "week": g["week"], "gameday": g["gameday"],
                     "away_team": g["away_team"], "home_team": g["home_team"], "location": g["location"],
                     "spread_line": g["spread_line"], "prob_source": "posted line" if from_line else "model ratings",
                     "predicted_home_margin": round(mu, 1), "home_win_prob": round(ph, 3),
-                    "away_win_prob": round(1 - ph - p["p_tie"], 3),
+                    "away_win_prob": round(1 - ph - (p["p_tie"] if g["game_type"] == "REG" else 0), 3),
                     "stadium": venue[g["game_id"]][0], "roof": venue[g["game_id"]][1], "surface": venue[g["game_id"]][2],
                     **{k: fc.get(g["game_id"], {}).get(k) for k in ("kickoff_temp_f", "wind_mph", "precip_prob", "conditions", "station", "valid_utc")},
                     "no_forecast_reason": no_forecast.get(g["game_id"])})
@@ -188,7 +195,10 @@ def main():
     conf_sums = {c: round(sum(r["p_playoffs"] for r in odds if r["conference"] == c), 3) for c in ("AFC", "NFC")}
 
     out = {"run_id": run_id, "run_at_utc": run_at, "season": a.season, "games_played": len(played),
-           "games_remaining": len(future), "current_week": cur_week, "n_sims": a.sims, "params": p,
+           "games_remaining": len(future),
+           "playoff_games_played": [{k: g[k] for k in ("game_id", "game_type", "week", "gameday", "away_team", "away_score",
+                                                       "home_team", "home_score")} for g in post_played],
+           "current_week": cur_week, "n_sims": a.sims, "params": p,
            "home_field_points": round(R["hfa"], 2), "code_version": code_version,
            "checks": {"standings_mismatches": issues, "standings_check_error": err,
                       "playoff_prob_sum_by_conference(expect 7)": conf_sums,
@@ -203,10 +213,11 @@ def main():
         w = csv.DictWriter(f, fieldnames=list(odds[0].keys()))
         w.writeheader(); w.writerows(odds)
     with open(os.path.join(a.out_dir, "remaining_games.csv"), "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rem[0].keys()))
-        w.writeheader(); w.writerows(rem)
+        if rem:
+            w = csv.DictWriter(f, fieldnames=list(rem[0].keys()))
+            w.writeheader(); w.writerows(rem)
     print(json.dumps(out["checks"], indent=1, default=str))
-    print("run", run_id, "played", len(played), "remaining", len(future), "hfa", round(R["hfa"], 2))
+    print("run", run_id, "played", len(played), "remaining", len(future), "playoff games played", len(post_played), "hfa", round(R["hfa"], 2))
     for r in odds[:12]:
         print(r["team"], f'{r["wins"]}-{r["losses"]}-{r["ties"]}', r["p_playoffs"], r["p_super_bowl"], r["p_champion"])
 

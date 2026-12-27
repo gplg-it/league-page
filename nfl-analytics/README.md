@@ -24,6 +24,7 @@ Single steps:
 | `run_weekly.py --season 2026` | Runs `build_db.py` and the forecasts, rates teams, simulates the season, writes `reports/odds.json`, `odds.csv`, `remaining_games.csv` and stores the run in the DB |
 | `patterns.py` | Descriptive splits (roof, surface, temperature, wind, division, rest) with 95% intervals |
 | `validate_seeding.py` | Feeds real final results through the tiebreaker code and compares with the actual seeds |
+| `validate_playoffs.py` | Replays finished playoffs round by round and checks that results already played are kept |
 | `backtest.py` | Chooses the model settings on past seasons and scores the simulation against a standings-only baseline |
 | `report.py` | Writes `reports/report.md` |
 
@@ -62,6 +63,10 @@ saves it back at the end, so injury, line and forecast snapshots build up from r
 - **Listed but not used**: other missing regulars, weather and stadium type. None improved held-out predictions
   (`reports/inputs_backtest.json`; summary in `availability.json`). The quarterback input was better in 10 of 17
   seasons, short of the preset two-standard-error rule, and is used because availability was requested.
+
+- **Playoff results**: once a playoff game is played, its real result is kept in every simulation and feeds the team
+  ratings; a scheduled one uses its posted line. If a real result does not fit the simulated bracket, the run stops
+  with an error instead of printing odds.
 
 ## Known gaps
 
