@@ -72,9 +72,11 @@ export const titleGame = readable({ state: 'loading' }, (set) => {
 			if (next.view) {
 				if (memoryWeek !== next.view.week) { memory = new Map(); feed = []; memoryWeek = next.view.week; }
 				const at = Date.now();
-				const fresh = next.view.games
-					.flatMap((g) => scoringEvents([g.a, g.b], memory).map((e) => ({ ...e, gameKey: g.key })))
-					.map((e) => ({ ...e, at, id: ++eventID }));
+				const events = next.view.games.flatMap((g) => scoringEvents([g.a, g.b], memory).map((e) => ({ ...e, gameKey: g.key })));
+				// Stats that arrived after their points complete the play already in the feed.
+				const amended = new Map(events.filter((e) => e.amends).map((e) => [e.amends, e]));
+				feed = feed.map((e) => (amended.has(e.play) ? { ...amended.get(e.play), at: e.at, id: e.id } : e));
+				const fresh = events.filter((e) => !e.amends).map((e) => ({ ...e, at, id: ++eventID }));
 				if (fresh.length) { feed = [...fresh, ...feed].slice(0, FEED_LENGTH); latest = fresh; }
 			}
 			last = { ...next, feed, latest, updatedAt: Date.now(), stale: false };

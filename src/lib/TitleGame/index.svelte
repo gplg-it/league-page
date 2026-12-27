@@ -74,7 +74,7 @@
 		</div>
 	{:else}
 		<div class="empty">
-			{#if $titleGame.state === 'loading'}<h1>Turning on the lights</h1><p>Loading scores from Sleeper.</p>
+			{#if $titleGame.state === 'loading'}<h1>Loading the game</h1><p>Getting scores from Sleeper.</p>
 			{:else if $titleGame.state === 'waiting'}<h1>The bracket isn't set yet</h1><p>This page lights up when the playoffs start. Until then, see <a href="/standings">who's in position</a>.</p>
 			{:else if $titleGame.state === 'unsupported'}<h1>Two-week rounds aren't supported</h1><p>See the scores on the <a href="/matchups">matchups page</a>.</p>
 			{:else}<h1>Scores didn't load</h1><p>Sleeper is not responding. This page tries again every 30 seconds.</p>{/if}
@@ -83,20 +83,20 @@
 </div>
 
 <style>
-	.page { position: relative; z-index: 1; min-height: 70vh; color: #f3f7ff; background: #0a1534; font-family: 'Roboto', sans-serif; }
-	.updated { margin: 0; padding: 10px 16px; text-align: center; font-size: 0.86rem; color: #a9b9de; background: #071026; }
-	.updated.stale { color: #0a1430; background: #ffb52e; }
+	.page { position: relative; z-index: 1; min-height: 70vh; color: #f4f6f5; background: #0a0e0c; font-family: 'Roboto', sans-serif; }
+	.updated { margin: 0; padding: 10px 16px; text-align: center; font-size: 0.86rem; color: #a3afaa; background: #050706; }
+	.updated.stale { color: #0a0e0c; background: #ffb52e; }
 	.below { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 44px; max-width: 1180px; margin: 0 auto; padding: 32px clamp(12px, 3vw, 32px) 56px; }
 	aside { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
 	h3 { margin: 0 0 8px; font: 700 1.45rem / 1.05 'Saira Extra Condensed', 'Roboto', sans-serif; }
-	.feed p { margin: 0; font-size: 0.92rem; line-height: 1.45; color: #bccaeb; }
+	.feed p { margin: 0; font-size: 0.92rem; line-height: 1.45; color: #b8c3be; }
 	.feed ul { list-style: none; margin: 0; padding: 0; max-height: 380px; overflow-y: auto; }
-	.feed li { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 8px; padding: 9px 0; border-bottom: 1px solid #263a6b; font-size: 0.92rem; line-height: 1.35; }
-	.feed strong { font: 700 1.3rem / 1.1 'Saira Extra Condensed', 'Roboto', sans-serif; color: #dbe5fb; }
-	.feed .td strong { color: #ffb52e; }
-	.feed small { display: block; color: #a9b9de; font-size: 0.82rem; }
+	.feed li { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 8px; padding: 9px 0; border-bottom: 1px solid #242d29; font-size: 0.92rem; line-height: 1.35; }
+	.feed strong { font: 700 1.3rem / 1.1 'Saira Extra Condensed', 'Roboto', sans-serif; color: #dfe6e2; }
+	.feed .td strong { color: #ffd84a; }
+	.feed small { display: block; color: #a3afaa; font-size: 0.82rem; }
 	.empty { display: grid; place-content: center; min-height: 60vh; padding: 24px; text-align: center; }
 	.empty h1 { margin: 0; font: 800 clamp(2rem, 6vw, 3.6rem) / 1 'Saira Extra Condensed', 'Roboto', sans-serif; }
-	.empty a { color: #ffb52e; }
+	.empty a { color: #fff; }
 	@media (max-width: 960px) { .below { grid-template-columns: minmax(0, 1fr); } }
 </style>

@@ -182,7 +182,9 @@ export const ballYard = (pointsA, pointsB) => {
 
 /**
  * Scoring changes since the last snapshot. `memory` maps player id to the points and stats he had when
- * his points last changed, so a stat line that reaches Sleeper before the points is not lost.
+ * his points last changed, so a stat line that reaches Sleeper before the points is not lost. When the
+ * points come first, the play is reported without a description and reported again, with `amends` set to
+ * its `play` key, once the stats explain it.
  */
 export const scoringEvents = (sides, memory) => {
 	const events = [];
@@ -191,20 +193,24 @@ export const scoringEvents = (sides, memory) => {
 			if (s.empty) continue;
 			const prev = memory.get(s.id);
 			if (!prev) { memory.set(s.id, { points: s.points, stats: s.stats }); continue; }
-			const delta = cents(s.points - prev.points);
-			if (!delta) continue;
+			const change = cents(s.points - prev.points);
+			if (!change && !prev.pending) continue;
 			const diff = {};
 			for (const k of Object.keys(s.stats || {})) {
 				const d = num(s.stats[k]) - num(prev.stats?.[k]);
 				if (d) diff[k] = d;
 			}
 			if (s.pos === 'DEF') delete diff.pts_allow;
+			const explained = Object.keys(diff).length > 0;
+			if (!change && !explained) continue;
+			const delta = cents(change + (prev.pending?.delta ?? 0));
+			const play = prev.pending?.play ?? Symbol(s.id);
 			events.push({
-				player: s, rosterID: side.rosterID, delta,
+				player: s, rosterID: side.rosterID, delta, play, amends: prev.pending ? play : null,
 				touchdown: delta > 0 && TD_KEYS.some((k) => diff[k] > 0),
 				detail: statLine(diff, s.pos),
 			});
-			memory.set(s.id, { points: s.points, stats: s.stats });
+			memory.set(s.id, { points: s.points, stats: explained ? s.stats : prev.stats, pending: explained ? null : { play, delta } });
 		}
 	});
 	return events.sort((a, b) => Number(b.touchdown) - Number(a.touchdown) || Math.abs(b.delta) - Math.abs(a.delta));

@@ -50,10 +50,10 @@
 <style>
 	h3 { margin: 0 0 8px; font: 700 1.45rem / 1.05 'Saira Extra Condensed', 'Roboto', sans-serif; }
 	table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-	td, th { padding: 7px 2px; border-bottom: 1px solid #263a6b; text-align: left; vertical-align: middle; }
+	td, th { padding: 7px 2px; border-bottom: 1px solid #242d29; text-align: left; vertical-align: middle; }
 	td:last-child, thead th:last-child { text-align: right; }
 	thead th { font-size: 0.88rem; overflow-wrap: anywhere; }
-	tbody th { text-align: center; font-weight: 400; font-size: 0.84rem; color: #bccaeb; width: 46%; }
-	tbody td { font: 700 1.35rem 'Saira Extra Condensed', 'Roboto', sans-serif; font-variant-numeric: tabular-nums; color: #ffb52e; }
-	p { font-size: 0.84rem; line-height: 1.4; color: #a9b9de; margin: 8px 0 0; }
+	tbody th { text-align: center; font-weight: 400; font-size: 0.84rem; color: #b8c3be; width: 46%; }
+	tbody td { font: 700 1.35rem 'Saira Extra Condensed', 'Roboto', sans-serif; font-variant-numeric: tabular-nums; color: #fff; }
+	p { font-size: 0.84rem; line-height: 1.4; color: #a3afaa; margin: 8px 0 0; }
 </style>

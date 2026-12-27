@@ -1,7 +1,7 @@
 // Shared look and lookups for the Title Game boards.
 import { getTeamFromTeamManagers, renderManagerNames } from '$lib/utils/helperFunctions/universalFunctions';
 
-export const SIDE_COLORS = { a: '#d92b3a', b: '#2d6cdf' };
+export const SIDE_COLORS = { a: '#c9293b', b: '#3f7fd8' };
 export const DEFAULT_PLAYER = 'https://sleepercdn.com/images/v2/icons/player_default.webp';
 
 export const teamInfo = (teamManagers, rosterID) => {
