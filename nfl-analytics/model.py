@@ -8,7 +8,8 @@ Rules implemented (NFL tiebreaking procedures, operations.nfl.com/the-rules/nfl-
   wild-card ties: best club per division first; head-to-head (2 clubs) or sweep (3+); conference pct;
                  common games (minimum four); strength of victory; strength of schedule; coin toss.
   playoffs: 7 per conference, division winners seeds 1-4, wild cards 5-7, seed 1 bye, reseeding after
-            the wild-card round, higher seed hosts, Super Bowl at a neutral site.
+            the wild-card round, higher seed hosts, Super Bowl at a neutral site. Playoff games already
+            played keep their real result, and scheduled ones use their posted line and site.
 """
 import math
 import numpy as np
@@ -243,9 +244,30 @@ class Standings:
 
 # ----------------------------------------------------------------------------- simulation
 
-def simulate(season, played_outcomes, future, R, p, n_sims=10000, seed=7, n_seeds=7):
+def seeds_matching_schedule(st, conference, n_seeds, wild_card, idx):
+    """Seeds that agree with the scheduled wild-card games. The model tosses a coin for ties that reach the
+    points-based steps, so the toss is repeated until it gives the pairings the league announced."""
+    games = {(idx[g["home_team"]], idx[g["away_team"]]) for g in wild_card
+             if st.s.conf[g["home_team"]] == conference}
+    for _ in range(200 if games else 1):
+        sd = st.seeds(conference, n_seeds)
+        if games <= {(sd[1], sd[6]), (sd[2], sd[5]), (sd[3], sd[4])}:
+            return sd
+    raise ValueError(f"{conference} seeds do not reproduce the scheduled wild-card games")
+
+
+def simulate(season, played_outcomes, future, R, p, n_sims=10000, seed=7, n_seeds=7, post=()):
     """season.games = played games + future games (same order as played_outcomes + future).
-    future: list of dicts with home_team, away_team, location, spread_line, use_line."""
+    future: list of dicts with home_team, away_team, location, spread_line, use_line.
+    post: this season's playoff games so far, played or scheduled, with the same keys plus result and game_type."""
+    if n_seeds == 7:
+        bracket = {frozenset((season.idx[g["home_team"]], season.idx[g["away_team"]])): g for g in post}
+    else:
+        bracket = {}
+    n_post_played = sum(g["result"] is not None for g in bracket.values())
+    if n_post_played and future:
+        raise ValueError("playoff results are present but regular-season games are still unplayed")
+    wild_card = [g for g in bracket.values() if g["game_type"] == "WC"] if not future else []
     rng = np.random.default_rng(seed)
     teams = season.teams
     n = len(teams)
@@ -271,9 +293,26 @@ def simulate(season, played_outcomes, future, R, p, n_sims=10000, seed=7, n_seed
         Wn, T, G = season.matrices(outs)
         st = Standings(season, Wn, T, G, rng)
         out["wins"] += st.W.sum(1)
-        conf_champs = []
+        conf_champs, real = [], 0
+
+        def play(hi, lo, rnd):
+            nonlocal real
+            g = bracket.get(frozenset((hi, lo)))
+            if g is not None:
+                h, v = season.idx[g["home_team"]], season.idx[g["away_team"]]
+                if g["result"] is not None:
+                    real += 1
+                    return h if g["result"] > 0 else v
+                mu, from_line = game_mu(g, R, p)
+                if not from_line:
+                    mu += shock[h] - shock[v]
+                return h if rng.normal(mu, p["sigma"]) > 0 else v
+            strength = by_round[rnd] + shock
+            mu = strength[hi] - strength[lo] + (hfa if rnd < 3 else 0.0)
+            return hi if rng.normal(mu, p["sigma"]) > 0 else lo
+
         for conf in ("AFC", "NFC"):
-            sd = st.seeds(conf, n_seeds)
+            sd = seeds_matching_schedule(st, conf, n_seeds, wild_card, season.idx)
             for k, i in enumerate(sd):
                 out["playoffs"][i] += 1
                 if k < 4:
@@ -281,11 +320,6 @@ def simulate(season, played_outcomes, future, R, p, n_sims=10000, seed=7, n_seed
             out["top_seed"][sd[0]] += 1
             if n_seeds != 7:
                 continue  # qualification only (historical 6-team format used by the backtest)
-
-            def play(hi, lo, rnd):
-                strength = by_round[rnd] + shock
-                mu = strength[hi] - strength[lo] + hfa
-                return hi if rng.normal(mu, p["sigma"]) > 0 else lo
 
             seed_of = {i: k for k, i in enumerate(sd)}
             alive = [sd[0]] + [play(sd[1], sd[6], 0), play(sd[2], sd[5], 0), play(sd[3], sd[4], 0)]
@@ -301,8 +335,7 @@ def simulate(season, played_outcomes, future, R, p, n_sims=10000, seed=7, n_seed
             conf_champs.append(champ)
         if n_seeds != 7:
             continue
-        a, b = conf_champs
-        strength = by_round[3] + shock
-        w = a if rng.normal(strength[a] - strength[b], p["sigma"]) > 0 else b
-        out["champion"][w] += 1
+        out["champion"][play(*conf_champs, 3)] += 1
+        if real != n_post_played:
+            raise ValueError(f"only {real} of {n_post_played} played playoff games fit the simulated bracket")
     return {k: v / n_sims for k, v in out.items()}
