@@ -49,7 +49,8 @@
 
 	const canPlay = (slot) => {
 		ready[slot] = true;
-		if (slot === front) { failed = 0; if (onScreen) play(videos[slot]); queueNext(); } else if (waiting) swap();
+		failed = 0;
+		if (slot === front) { if (onScreen) play(videos[slot]); queueNext(); } else if (waiting) swap();
 	};
 
 	// Skip a clip that will not load, and stop once every clip has failed.
