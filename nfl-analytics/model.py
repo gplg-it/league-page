@@ -249,7 +249,9 @@ def seeds_matching_schedule(st, conference, n_seeds, wild_card, idx):
     points-based steps, so the toss is repeated until it gives the pairings the league announced."""
     games = {(idx[g["home_team"]], idx[g["away_team"]]) for g in wild_card
              if st.s.conf[g["home_team"]] == conference}
-    for _ in range(200 if games else 1):
+    if not games:
+        return st.seeds(conference, n_seeds)
+    for _ in range(200):
         sd = st.seeds(conference, n_seeds)
         if games <= {(sd[1], sd[6]), (sd[2], sd[5]), (sd[3], sd[4])}:
             return sd
