@@ -68,6 +68,9 @@ export const getLeagueRecords = async (refresh = false) => {
 
 		const rosters = rosterRes.rosters;
 
+		// the last week whose games are over; every week of a finished season is
+		const completedWeek = leagueData.status == 'complete' ? 99 : week;
+
 		// on first run, week is provided above from nflState,
 		// after that get the final week of regular season from leagueData
 		if(leagueData.status == 'complete' || week > leagueData.settings.playoff_week_start - 1) {
@@ -81,7 +84,7 @@ export const getLeagueRecords = async (refresh = false) => {
 		} = await processRegularSeason({leagueData, rosters, curSeason, week, regularSeason})
 
 		// post season data
-		const pS = await processPlayoffs({year, curSeason, week, playoffRecords, rosters})
+		const pS = await processPlayoffs({year, curSeason, week, completedWeek, playoffRoundType: parseInt(leagueData.settings.playoff_round_type) || 0, playoffRecords, rosters})
 
 		if(pS) {
 			playoffRecords = pS; // update the regular season records
@@ -367,7 +370,7 @@ const processMatchups = ({matchupWeek, seasonPointsRecord, record, startWeek, ma
 	}
 }
 
-const processPlayoffs = async ({curSeason, playoffRecords, year, week, rosters}) => {
+const processPlayoffs = async ({curSeason, playoffRecords, year, week, completedWeek, playoffRoundType, rosters}) => {
 	const {
         playoffsStart,
         playoffRounds,
@@ -383,7 +386,7 @@ const processPlayoffs = async ({curSeason, playoffRecords, year, week, rosters})
 	let postSeasonData = {};
 
 	// process all the championship matches
-	const champBracket = digestBracket({bracket: champs.bracket, playoffsStart, matchupDifferentials, postSeasonData, playoffRecords, playoffRounds, consolation: false, seasonPointsRecord, year});
+	const champBracket = digestBracket({bracket: champs.bracket, playoffsStart, matchupDifferentials, postSeasonData, playoffRecords, playoffRounds, consolation: false, seasonPointsRecord, year, completedWeek, playoffRoundType});
 
 	postSeasonData = champBracket.postSeasonData;
 	seasonPointsRecord = champBracket.seasonPointsRecord;
@@ -391,7 +394,7 @@ const processPlayoffs = async ({curSeason, playoffRecords, year, week, rosters})
 	matchupDifferentials = champBracket.matchupDifferentials;
 
 	// process all the consolation matches
-	const consolationBracket = digestBracket({bracket: champs.consolations, playoffsStart, matchupDifferentials, postSeasonData, playoffRecords, playoffRounds, consolation: true, seasonPointsRecord, year});
+	const consolationBracket = digestBracket({bracket: champs.consolations, playoffsStart, matchupDifferentials, postSeasonData, playoffRecords, playoffRounds, consolation: true, seasonPointsRecord, year, completedWeek, playoffRoundType});
 
 	postSeasonData = consolationBracket.postSeasonData;
 	seasonPointsRecord = consolationBracket.seasonPointsRecord;
@@ -405,13 +408,15 @@ const processPlayoffs = async ({curSeason, playoffRecords, year, week, rosters})
 		pSD.year = year;
 		pSD.rosterID = rosterID;
 
-		// add season long points entry
-		playoffRecords.addSeasonLongPoints({
-			fpts: pSD.fptsFor,
-			fptsPerGame,
-			year,
-			rosterID: rosterID,
-		})
+		// add season long points entry (a team that has only had its bye has no score yet)
+		if(pSD.wins + pSD.losses + pSD.ties > 0) {
+			playoffRecords.addSeasonLongPoints({
+				fpts: pSD.fptsFor,
+				fptsPerGame,
+				year,
+				rosterID: rosterID,
+			})
+		}
 
 		// update the manager records for this roster ID
         const managers = getManagers(rosters[rosterID]);
@@ -441,9 +446,13 @@ const processPlayoffs = async ({curSeason, playoffRecords, year, week, rosters})
 	return playoffRecords;
 }
 
-const digestBracket = ({bracket, playoffRecords, playoffRounds, matchupDifferentials, postSeasonData, consolation, seasonPointsRecord, playoffsStart, year}) => {
+const digestBracket = ({bracket, playoffRecords, playoffRounds, matchupDifferentials, postSeasonData, consolation, seasonPointsRecord, playoffsStart, year, completedWeek, playoffRoundType}) => {
 	for(let i = 0; i < bracket.length; i++) {
-		const startWeek = getStartWeek(i + (playoffRounds - bracket.length), playoffRounds, consolation, playoffsStart);
+		const roundIndex = i + (playoffRounds - bracket.length);
+		// live or upcoming games are not results yet, so a round counts only once its last week is over
+		if(getRoundLastWeek(roundIndex, playoffRounds, playoffsStart, playoffRoundType) > completedWeek) continue;
+
+		const startWeek = getStartWeek(roundIndex, playoffRounds, consolation, playoffsStart);
 		const matchupWeek = [];
 
 		for(let matchups of bracket[i]) {
@@ -487,6 +496,13 @@ const meshPostSeasonData = (postSeasonData, pSD) => {
 	}
 
 	return postSeasonData;
+}
+
+// playoffRoundType (Sleeper): 0 = one week per round, 1 = one week per round and a two-week final, 2 = two weeks per round
+const getRoundLastWeek = (roundIndex, playoffRounds, playoffsStart, playoffRoundType) => {
+	if(playoffRoundType == 2) return playoffsStart + roundIndex * 2 + 1;
+	const isTwoWeekFinal = playoffRoundType == 1 && roundIndex == playoffRounds - 1;
+	return playoffsStart + roundIndex + (isTwoWeekFinal ? 1 : 0);
 }
 
 const getStartWeek = (i, playoffRounds, consolation, playoffsStart) => {

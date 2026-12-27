@@ -97,6 +97,9 @@ Records.prototype.updateManagerRecord = function(managers, {rosterID, year, wins
         this.leagueManagerRecords[managerID].playoffAppearances ++;
     }
     
+    // a playoff team that has only had its bye has no games to rank for the season yet
+    if(wins + losses + ties == 0) return;
+
     this.confirmRosterRecord(rosterID);
     // add the single season data
     this.leagueRosterRecords[rosterID].years.push({
