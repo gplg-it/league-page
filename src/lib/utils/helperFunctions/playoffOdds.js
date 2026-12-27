@@ -136,6 +136,42 @@ const seedOrder = (teams, rec) =>
 	});
 
 /**
+ * The games on the path to the title from Sleeper's winners bracket, in playing order, or null when the
+ * bracket is missing or incomplete. Placement games (third, fifth) are left out.
+ * Returns { games: [{ m, r, t1, t2, w }], teams, alive, lostRound }: t1/t2 are team ids, or { from: m }
+ * for the winner of an undecided game; w is the winner's id or null; lostRound maps a beaten team to its round.
+ */
+export const titleBracket = (rows) => {
+	const byId = new Map((rows || []).map((g) => [g.m, g]));
+	const last = (rows || []).find((g) => g.p === 1);
+	if (!last) return null;
+	const games = new Map();
+	let complete = true;
+	const visit = (g) => {
+		if (games.has(g.m)) return;
+		const side = (team, from) => {
+			const source = from?.w != null ? byId.get(from.w) : null;
+			if (source) visit(source);
+			if (team != null) return String(team);
+			if (source) return source.w != null ? String(source.w) : { from: source.m };
+			complete = false;
+			return null;
+		};
+		const t1 = side(g.t1, g.t1_from), t2 = side(g.t2, g.t2_from);
+		games.set(g.m, { m: g.m, r: g.r, t1, t2, w: g.w != null ? String(g.w) : null });
+	};
+	visit(last);
+	if (!complete) return null;
+	const list = [...games.values()].sort((a, b) => a.r - b.r);
+	const teams = new Set(), lostRound = new Map();
+	for (const g of list) {
+		for (const t of [g.t1, g.t2]) if (typeof t === 'string') teams.add(t);
+		if (g.w) lostRound.set(g.w === g.t1 ? g.t2 : g.t1, g.r);
+	}
+	return { games: list, teams: [...teams], alive: [...teams].filter((t) => !lostRound.has(t)), lostRound };
+};
+
+/**
  * Simulate the rest of the season and the playoffs.
  * opts: {
  *   teams: [id], played: [{week,a,b,pa,pb}], remaining: [{week,a,b}],
@@ -145,6 +181,8 @@ const seedOrder = (teams, rec) =>
  *   projectionWeight: 0..1 weight on the projection when one exists for that team and week
  *                     (0 = team model only; the weight must come from a backtest),
  *   playoffWeeks:     optional [quarterfinalWeek, semifinalWeek, finalWeek] so playoff rounds can use projections
+ *   bracket:          optional result of titleBracket() once the real bracket is set. Its pairings are used as they
+ *                     are and its decided games are never replayed, so an eliminated team has no title odds.
  * }
  * Returns Map team -> { pPlayoffs, pBye, pTitle, pFinal, level, avgSeed, pSeed[], pMiss, record,
  *   pNextWin, pTopNext, pTopNextIfWin, pTopNextIfLoss, pPlayoffsIfWin, pPlayoffsIfLoss },
@@ -153,7 +191,7 @@ const seedOrder = (teams, rec) =>
  */
 export const simulatePlayoffOdds = (opts) => {
 	const { teams, played, remaining, playoffTeams = 6, sigma2, tau2, lambda = 1, sims = 10000, seed = 12345,
-		projections = null, projectionWeight = 0, playoffWeeks = [] } = opts;
+		projections = null, projectionWeight = 0, playoffWeeks = [], bracket = null } = opts;
 	const pw = Math.min(1, Math.max(0, projectionWeight || 0));
 	const projFor = (t, week) => {
 		if (!projections || !pw || week == null) return null;
@@ -235,12 +273,24 @@ export const simulatePlayoffOdds = (opts) => {
 		cnt.get(s1).bye++; cnt.get(s2).bye++;
 		const [wQ, wS, wF] = playoffWeeks;
 		const play = (x, y, wk) => (draw(x, wk) > draw(y, wk) ? x : y);
-		const q45 = play(s4, s5, wQ), q36 = play(s3, s6, wQ);
-		const f1 = play(s1, q45, wS), f2 = play(s2, q36, wS);
+		let f1, f2, champion = null;
+		if (bracket) {
+			const won = new Map();
+			const team = (t) => (typeof t === 'string' ? t : won.get(t.from));
+			for (const g of bracket.games) {
+				const x = team(g.t1), y = team(g.t2);
+				const w = g.w ?? play(x, y, playoffWeeks[g.r - 1]);
+				won.set(g.m, w);
+				if (g === bracket.games[bracket.games.length - 1]) { f1 = x; f2 = y; champion = w; }
+			}
+		} else {
+			const q45 = play(s4, s5, wQ), q36 = play(s3, s6, wQ);
+			f1 = play(s1, q45, wS); f2 = play(s2, q36, wS);
+		}
 		cnt.get(f1).final++; cnt.get(f2).final++;
 		const pairKey = [f1, f2].sort().join('|');
 		finalPairs.set(pairKey, (finalPairs.get(pairKey) || 0) + 1);
-		cnt.get(play(f1, f2, wF)).title++;
+		cnt.get(champion ?? play(f1, f2, wF)).title++;
 	}
 	const res = new Map();
 	for (const t of teams) {

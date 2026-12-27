@@ -200,24 +200,27 @@
 
 		{#if champRows.length}
 			<h4>Championship game, week {odds.championshipWeek}</h4>
-			<p class="sub">Chance to reach the final and to win it, from the same 10,000 simulations (season plus bracket). Only teams that reached the final in at least one simulation are listed.</p>
+			<p class="sub">
+				{#if odds.inPlayoffs}Chance to {odds.finalSet ? '' : 'reach the final and to '}win {odds.finalSet ? 'the title' : 'it'}, from 10,000 simulations of the playoff games still to be decided. Teams already knocked out are not listed.
+				{:else}Chance to reach the final and to win it, from the same 10,000 simulations (season plus bracket). Only teams that reached the final in at least one simulation are listed.{/if}
+			</p>
 			<div class="champGrid">
 				<div class="tableWrap">
 					<table class="champ">
-						<thead><tr><th>Team</th><th>Bye</th><th>Reach final</th><th>Win title</th></tr></thead>
+						<thead><tr><th>Team</th>{#if !odds.inPlayoffs}<th>Bye</th>{/if}<th>Reach final</th><th>Win title</th></tr></thead>
 						<tbody>
 							{#each champRows as r}
 								<tr>
 									<td>{teamOf(r.rosterID)?.name ?? `Team ${r.rosterID}`}</td>
-									<td class="num">{pct(r.pBye)}</td>
-									<td><span class="bar"><span class="fill" style="width:{Math.round(r.pFinal * 100)}%"></span><span class="val">{pct(r.pFinal)}</span></span></td>
+									{#if !odds.inPlayoffs}<td class="num">{pct(r.pBye)}</td>{/if}
+									<td><span class="bar"><span class="fill" style="width:{Math.round(r.pFinal * 100)}%"></span><span class="val">{odds.finalSet ? 'In' : pct(r.pFinal)}</span></span></td>
 									<td><span class="bar"><span class="fill gold" style="width:{Math.round(r.pTitle * 100)}%"></span><span class="val">{pct(r.pTitle)}</span></span></td>
 								</tr>
 							{/each}
 						</tbody>
 					</table>
 				</div>
-				{#if odds.finalPairs?.length}
+				{#if odds.finalPairs?.length && !odds.finalSet}
 					<div class="pairs">
 						<div class="pairsTitle">Most likely title games</div>
 						<ol>
@@ -233,6 +236,7 @@
 			</div>
 		{/if}
 
+		{#if !odds.inPlayoffs}
 		<h4>Full-season odds</h4>
 		<div class="tableWrap">
 			<table>
@@ -289,8 +293,10 @@
 			</div>
 		{/if}
 
+		{/if}
+
 		<p class="note">
-			Odds from 10,000 simulations of the rest of the season and the playoff bracket, using results through week {odds.currentWeek - 1}.
+			Odds from 10,000 simulations of {odds.inPlayoffs ? 'the playoff games still to be decided' : 'the rest of the season and the playoff bracket'}, using results through week {odds.currentWeek - 1}.
 			{#if odds.projectionWeight > 0}
 				Each team's expected score is {Math.round(odds.projectionWeight * 100)}% Sleeper's projection for its best possible lineup (scored with this league's settings) and {100 - Math.round(odds.projectionWeight * 100)}% its season scoring level, so the odds move as projections update.
 				On the 2024–2025 seasons this beat a scoring-average model for both game outcomes and playoff odds.

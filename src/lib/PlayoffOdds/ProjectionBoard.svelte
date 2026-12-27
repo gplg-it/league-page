@@ -11,6 +11,9 @@
 	const pct0 = (p) => (p == null ? '—' : p >= 0.995 ? '>99%' : p < 0.005 ? '<1%' : `${Math.round(p * 100)}%`);
 	const pct1 = (p) => (p >= 0.9995 ? '>99.9' : p < 0.001 ? '<0.1' : (p * 100).toFixed(1));
 
+	// Playoff order: still in it, then beaten (latest first), then missed the playoffs.
+	const place = (t) => (t.playoff.status === 'alive' ? 0 : t.playoff.status === 'lost' ? 100 - t.playoff.week : 200);
+
 	onMount(async () => {
 		try {
 			const { odds, leagueData, leagueTeamManagers } = await loadLivePlayoffOdds();
@@ -41,11 +44,17 @@
 					rec: r.record ? `${r.record.w}-${r.record.l}${r.record.t ? `-${r.record.t}` : ''}` : '',
 					pPlayoffs: r.pPlayoffs,
 					pTitle: r.pTitle,
+					playoff: r.playoff,
+					seed: r.avgSeed,
+					wins: r.record.w + r.record.t / 2,
+					pf: r.record.pf,
 					pTop: seeds[0] ?? 0,
 					likely: best >= 0 ? `Seed ${best + 1}` : 'Out',
 					likelyP: bestP,
 				};
-			}).sort((a, b) => b.pPlayoffs - a.pPlayoffs || (b.pTitle ?? 0) - (a.pTitle ?? 0));
+			}).sort((a, b) => odds.inPlayoffs
+				? place(a) - place(b) || b.pTitle - a.pTitle || (a.seed ?? 99) - (b.seed ?? 99) || (b.wins - a.wins) || (b.pf - a.pf)
+				: b.pPlayoffs - a.pPlayoffs || (b.pTitle ?? 0) - (a.pTitle ?? 0));
 
 			const by = (key) => [...teams].sort((a, b) => (b[key] ?? 0) - (a[key] ?? 0))[0];
 			const bubble = [...teams].sort((a, b) => Math.abs(a.pPlayoffs - 0.5) - Math.abs(b.pPlayoffs - 0.5))[0];
@@ -56,7 +65,9 @@
 				finalWeek: odds.nextIsFinalRegularWeek,
 				titleGame: pair ? { a: name(pair.teams[0]) ?? pair.teams[0], b: name(pair.teams[1]) ?? pair.teams[1], p: pair.p } : null,
 				teams,
-				cut: odds.playoffTeams,
+				playoffs: odds.inPlayoffs,
+				finalSet: odds.finalSet,
+				cut: odds.inPlayoffs ? teams.filter((t) => t.playoff.status === 'alive').length : odds.playoffTeams,
 				week: odds.currentWeek,
 				through: odds.currentWeek - 1,
 				titleModelled: odds.titleModelled,
@@ -90,43 +101,53 @@
 					<div class="rNum">{pct1(board.favorite.pTitle)}<small>%</small></div>
 				</div>
 			{/if}
-			<div class="readout">
-				<div class="rLabel">No. 1 seed favorite</div>
-				<div class="rName">{board.topSeed.name}</div>
-				<div class="rNum">{pct1(board.topSeed.pTop)}<small>%</small></div>
-			</div>
-			<div class="readout amber">
-				<div class="rLabel">On the bubble</div>
-				<div class="rName">{board.bubble.name}</div>
-				<div class="rNum">{pct1(board.bubble.pPlayoffs)}<small>% to make it</small></div>
-			</div>
+			{#if !board.playoffs}
+				<div class="readout">
+					<div class="rLabel">No. 1 seed favorite</div>
+					<div class="rName">{board.topSeed.name}</div>
+					<div class="rNum">{pct1(board.topSeed.pTop)}<small>%</small></div>
+				</div>
+				<div class="readout amber">
+					<div class="rLabel">On the bubble</div>
+					<div class="rName">{board.bubble.name}</div>
+					<div class="rNum">{pct1(board.bubble.pPlayoffs)}<small>% to make it</small></div>
+				</div>
+			{/if}
 			{#if board.titleGame}
 				<div class="readout red">
-					<div class="rLabel">Most likely title game</div>
+					<div class="rLabel">{board.finalSet ? 'Title game' : 'Most likely title game'}</div>
 					<div class="rName">{board.titleGame.a} vs {board.titleGame.b}</div>
-					<div class="rNum">{pct1(board.titleGame.p)}<small>%</small></div>
+					{#if !board.finalSet}<div class="rNum">{pct1(board.titleGame.p)}<small>%</small></div>{/if}
 				</div>
 			{/if}
 		</div>
 
-		{#if board.nextWeek != null}
+		{#if board.playoffs}
+			<div class="legend">Big number = chance to win the title{board.finalSet ? '' : ' · FINAL = chance to reach the title game'}</div>
+		{:else if board.nextWeek != null}
 			<div class="legend">Week {board.nextWeek}{board.finalWeek ? ' decides the playoff field' : ''} · big number = playoff odds · <b>W</b> / <b>L</b> = {board.finalWeek ? 'playoff' : 'top-6-after-this-week'} odds if the team wins / loses this week{board.titleGame ? ' · FINAL = chance to reach the title game' : ''}</div>
 		{/if}
 
 		<ol class="grid">
 			{#each board.teams as t, i}
 				{#if i === board.cut}
-					<li class="cutline" aria-hidden="true"><span>Playoff line</span></li>
+					<li class="cutline" aria-hidden="true"><span>{board.playoffs ? 'Eliminated' : 'Playoff line'}</span></li>
 				{/if}
-				<li class="team {tone(t.pPlayoffs)}">
+				<li class="team {board.playoffs ? (t.playoff.status === 'alive' ? 'hi' : 'dim') : tone(t.pPlayoffs)}">
 					<span class="rank">{String(i + 1).padStart(2, '0')}</span>
 					{#if t.avatar}<img src={t.avatar} alt="" loading="lazy" />{/if}
 					<span class="who">
 						<span class="tName">{t.name}</span>
-						<span class="tSub">{t.rec}{t.opp ? ` · vs ${t.opp}` : ''}{t.statusLabel ? '' : ` · ${t.likely === 'Out' ? 'likely out' : `likely ${t.likely.toLowerCase()}`}`}</span>
+						{#if board.playoffs}
+							<span class="tSub">{t.rec}{t.playoff.status === 'missed' ? ' · missed the playoffs' : ` · seed ${t.seed}`}{t.playoff.status === 'lost' ? ` · lost in week ${t.playoff.week}` : ''}</span>
+						{:else}
+							<span class="tSub">{t.rec}{t.opp ? ` · vs ${t.opp}` : ''}{t.statusLabel ? '' : ` · ${t.likely === 'Out' ? 'likely out' : `likely ${t.likely.toLowerCase()}`}`}</span>
+						{/if}
 						{#if t.statusLabel}<span class="tag {t.status}">{t.statusLabel}</span>{/if}
 					</span>
-					{#if board.finalWeek && t.status === 'clinched'}
+					{#if board.playoffs}
+						<span class="digits">{#if t.playoff.status === 'alive'}{pct1(t.pTitle)}<small>%</small>{:else}OUT{/if}</span>
+					{:else if board.finalWeek && t.status === 'clinched'}
 						<span class="digits">IN</span>
 					{:else if board.finalWeek && t.status === 'eliminated'}
 						<span class="digits">OUT</span>
@@ -137,19 +158,19 @@
 						{#if t.status !== 'clinched' && t.status !== 'eliminated' && t.pIfWin != null}
 							<span>W {pct0(t.pIfWin)}</span><span>L {pct0(t.pIfLoss)}</span>
 						{/if}
-						{#if t.pFinal != null && t.pFinal > 0}<span class="fin">FINAL {pct0(t.pFinal)}</span>{/if}
+						{#if t.pFinal != null && t.pFinal > 0 && !board.finalSet}<span class="fin">FINAL {pct0(t.pFinal)}</span>{/if}
 					</span>
-					<span class="segs" role="img" aria-label="{pct1(t.pPlayoffs)}% chance to make the playoffs">
+					<span class="segs" role="img" aria-label={board.playoffs ? (t.playoff.status === 'alive' ? `${pct1(t.pTitle)}% chance to win the title` : 'Eliminated') : `${pct1(t.pPlayoffs)}% chance to make the playoffs`}>
 						{#each Array(SEGMENTS) as _, s}
-							<span class="seg" class:on={lit && (board.finalWeek && t.status === 'clinched' ? true : board.finalWeek && t.status === 'eliminated' ? false : t.pPlayoffs > s / SEGMENTS)} style="transition-delay:{i * 40 + s * 25}ms"></span>
+							<span class="seg" class:on={lit && (board.playoffs ? t.pTitle > s / SEGMENTS : board.finalWeek && t.status === 'clinched' ? true : board.finalWeek && t.status === 'eliminated' ? false : t.pPlayoffs > s / SEGMENTS)} style="transition-delay:{i * 40 + s * 25}ms"></span>
 						{/each}
 					</span>
 				</li>
 			{/each}
 		</ol>
 
-		<p class="fine">Clinched, eliminated, must-win and IN/OUT come from every win/loss combination of this week's games (exact). Percentages come from 10,000 simulations: &gt;99.9% and &lt;0.1% mean nearly every or almost no simulation, not a mathematical lock.</p>
-		<a class="more" href="#playoff-race">Seed-by-seed odds and title chances ↓</a>
+		<p class="fine">{#if board.playoffs}Who is out comes from Sleeper's playoff bracket. Percentages come from 10,000 simulations of the games still to be decided; this week's games count once the week is over.{:else}Clinched, eliminated, must-win and IN/OUT come from every win/loss combination of this week's games (exact). Percentages come from 10,000 simulations: &gt;99.9% and &lt;0.1% mean nearly every or almost no simulation, not a mathematical lock.{/if}</p>
+		<a class="more" href="#playoff-race">{board.playoffs ? 'Title chances ↓' : 'Seed-by-seed odds and title chances ↓'}</a>
 	</section>
 {:else if board === null}
 	<section class="board loading" aria-hidden="true">
