@@ -12,8 +12,9 @@ def connect(path):
     return con
 
 
-def season_games(con, season):
-    q = f"SELECT {','.join(GAME_COLS)} FROM games WHERE season=? AND game_type='REG' ORDER BY gameday, game_id"
+def season_games(con, season, include_post=False):
+    only = "" if include_post else " AND game_type='REG'"
+    q = f"SELECT {','.join(GAME_COLS)} FROM games WHERE season=?{only} ORDER BY gameday, game_id"
     out = []
     for r in con.execute(q, (season,)):
         d = dict(r)

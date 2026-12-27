@@ -1,0 +1,458 @@
+{
+ "note": "Written by backtest_inputs.py. qb_coefficient: points of margin per point of quarterback value. Return rates: share of times a team's usual starter started again, by status and weeks ahead.",
+ "qb_coefficient": 0.504,
+ "qb_return_rates": [
+  {
+   "status": "available",
+   "weeks_ahead": [
+    1,
+    1
+   ],
+   "rate": 0.23097826086956522,
+   "n": 368
+  },
+  {
+   "status": "available",
+   "weeks_ahead": [
+    2,
+    2
+   ],
+   "rate": 0.34328358208955223,
+   "n": 335
+  },
+  {
+   "status": "available",
+   "weeks_ahead": [
+    3,
+    4
+   ],
+   "rate": 0.3520408163265306,
+   "n": 588
+  },
+  {
+   "status": "available",
+   "weeks_ahead": [
+    5,
+    8
+   ],
+   "rate": 0.32727272727272727,
+   "n": 825
+  },
+  {
+   "status": "available",
+   "weeks_ahead": [
+    9,
+    30
+   ],
+   "rate": 0.2832080200501253,
+   "n": 399
+  },
+  {
+   "status": "out",
+   "weeks_ahead": [
+    1,
+    1
+   ],
+   "rate": 0.26288659793814434,
+   "n": 194
+  },
+  {
+   "status": "out",
+   "weeks_ahead": [
+    2,
+    2
+   ],
+   "rate": 0.3812154696132597,
+   "n": 181
+  },
+  {
+   "status": "out",
+   "weeks_ahead": [
+    3,
+    4
+   ],
+   "rate": 0.5114754098360655,
+   "n": 305
+  },
+  {
+   "status": "out",
+   "weeks_ahead": [
+    5,
+    8
+   ],
+   "rate": 0.6246851385390428,
+   "n": 397
+  },
+  {
+   "status": "out",
+   "weeks_ahead": [
+    9,
+    30
+   ],
+   "rate": 0.5969387755102041,
+   "n": 196
+  },
+  {
+   "status": "reserve",
+   "weeks_ahead": [
+    1,
+    1
+   ],
+   "rate": 0.06593406593406594,
+   "n": 182
+  },
+  {
+   "status": "reserve",
+   "weeks_ahead": [
+    2,
+    2
+   ],
+   "rate": 0.10191082802547771,
+   "n": 157
+  },
+  {
+   "status": "reserve",
+   "weeks_ahead": [
+    3,
+    4
+   ],
+   "rate": 0.14173228346456693,
+   "n": 254
+  },
+  {
+   "status": "reserve",
+   "weeks_ahead": [
+    5,
+    8
+   ],
+   "rate": 0.20945945945945946,
+   "n": 296
+  },
+  {
+   "status": "reserve",
+   "weeks_ahead": [
+    9,
+    30
+   ],
+   "rate": 0.3670886075949367,
+   "n": 79
+  },
+  {
+   "status": "same",
+   "weeks_ahead": [
+    1,
+    1
+   ],
+   "rate": 0.922340898976413,
+   "n": 4494
+  },
+  {
+   "status": "same",
+   "weeks_ahead": [
+    2,
+    2
+   ],
+   "rate": 0.8828578056135468,
+   "n": 4311
+  },
+  {
+   "status": "same",
+   "weeks_ahead": [
+    3,
+    4
+   ],
+   "rate": 0.8499428716516441,
+   "n": 7877
+  },
+  {
+   "status": "same",
+   "weeks_ahead": [
+    5,
+    8
+   ],
+   "rate": 0.7992825697048752,
+   "n": 12266
+  },
+  {
+   "status": "same",
+   "weeks_ahead": [
+    9,
+    30
+   ],
+   "rate": 0.7549244159413651,
+   "n": 8732
+  }
+ ],
+ "tests": {
+  "Starting quarterback": {
+   "seasons": 17,
+   "first": 2009,
+   "last": 2025,
+   "games": 3064,
+   "predictions": 20273,
+   "log_loss_base": 0.6304218334597145,
+   "log_loss_new": 0.6298826213226854,
+   "seasons_better": 10,
+   "mean_gain": 0.0005867144309710183,
+   "se_gain": 0.0003727843992790757,
+   "z": 1.57387066654522,
+   "coef": {
+    "qb": 0.5043809536856739
+   },
+   "coef_range": {
+    "qb": [
+     0.43497269842209907,
+     0.5525675867982456
+    ]
+   },
+   "adopted": false
+  },
+  "Other missing regulars": {
+   "seasons": 13,
+   "first": 2013,
+   "last": 2025,
+   "games": 2358,
+   "predictions": 15672,
+   "log_loss_base": 0.63201667716168,
+   "log_loss_new": 0.6323987447675296,
+   "seasons_better": 6,
+   "mean_gain": -0.00043929975158077183,
+   "se_gain": 0.0004859379057153395,
+   "z": -0.9040244574748443,
+   "coef": {
+    "off": 0.6745055157627664,
+    "def": -0.6085251331093271
+   },
+   "coef_range": {
+    "off": [
+     0.3528364939651459,
+     0.8997086970138596
+    ],
+    "def": [
+     -0.7802184610528621,
+     -0.22759338895004202
+    ]
+   },
+   "adopted": false
+  },
+  "Quarterback and missing regulars": {
+   "seasons": 13,
+   "first": 2013,
+   "last": 2025,
+   "games": 2358,
+   "predictions": 15672,
+   "log_loss_base": 0.63201667716168,
+   "log_loss_new": 0.6317339210564982,
+   "seasons_better": 7,
+   "mean_gain": 0.00030398679309067827,
+   "se_gain": 0.00046468063437010314,
+   "z": 0.6541843378146088,
+   "coef": {
+    "qb": 0.5722687658731945,
+    "off": 0.7023507666476312,
+    "def": -0.61847247187747
+   },
+   "coef_range": {
+    "qb": [
+     0.4904077711043178,
+     0.6408957245046184
+    ],
+    "off": [
+     0.3831928844410135,
+     0.9256436057627009
+    ],
+    "def": [
+     -0.7885006748277752,
+     -0.2293525466771936
+    ]
+   },
+   "adopted": false
+  },
+  "Wind 15+ mph (favorite's edge)": {
+   "seasons": 24,
+   "first": 2002,
+   "last": 2025,
+   "games": 4315,
+   "predictions": 28368,
+   "log_loss_base": 0.6313864150024597,
+   "log_loss_new": 0.6316042436584113,
+   "seasons_better": 14,
+   "mean_gain": -0.00022406084946814675,
+   "se_gain": 0.00020522481974716408,
+   "z": -1.0917824157145737,
+   "coef": {
+    "wind_fav": 0.08918027672619361
+   },
+   "coef_range": {
+    "wind_fav": [
+     0.02745709406307877,
+     0.16901556215738653
+    ]
+   },
+   "adopted": false
+  },
+  "Rain or snow (favorite's edge)": {
+   "seasons": 24,
+   "first": 2002,
+   "last": 2025,
+   "games": 4315,
+   "predictions": 28368,
+   "log_loss_base": 0.6313864150024597,
+   "log_loss_new": 0.6315544145192687,
+   "seasons_better": 2,
+   "mean_gain": -0.00016989017681889873,
+   "se_gain": 3.725282005945127e-05,
+   "z": -4.560464860050147,
+   "coef": {
+    "precip_fav": 0.006686613840887342
+   },
+   "coef_range": {
+    "precip_fav": [
+     -0.04108430958280775,
+     0.0596969179762483
+    ]
+   },
+   "adopted": false
+  },
+  "Cold game, visitor from a dome or warm city": {
+   "seasons": 24,
+   "first": 2002,
+   "last": 2025,
+   "games": 4315,
+   "predictions": 28368,
+   "log_loss_base": 0.6313864150024597,
+   "log_loss_new": 0.6314424389056235,
+   "seasons_better": 13,
+   "mean_gain": -4.7825067779417675e-05,
+   "se_gain": 0.0003735045699140153,
+   "z": -0.1280441301974632,
+   "coef": {
+    "cold_visitor": 2.0796803787978853
+   },
+   "coef_range": {
+    "cold_visitor": [
+     1.3047374693931715,
+     2.6198610289421858
+    ]
+   },
+   "adopted": false
+  },
+  "Temperature unlike the visitor's home": {
+   "seasons": 24,
+   "first": 2002,
+   "last": 2025,
+   "games": 4315,
+   "predictions": 28368,
+   "log_loss_base": 0.6313864150024597,
+   "log_loss_new": 0.6313919071398968,
+   "seasons_better": 15,
+   "mean_gain": -1.815638339926669e-05,
+   "se_gain": 0.00041045119719166956,
+   "z": -0.04423518197411458,
+   "coef": {
+    "temp_gap": 0.25292705351864414
+   },
+   "coef_range": {
+    "temp_gap": [
+     0.15303934222461255,
+     0.30886711996804095
+    ]
+   },
+   "adopted": false
+  },
+  "Stadium type (indoor home field)": {
+   "seasons": 24,
+   "first": 2002,
+   "last": 2025,
+   "games": 4315,
+   "predictions": 28368,
+   "log_loss_base": 0.6313864150024597,
+   "log_loss_new": 0.6316018717239887,
+   "seasons_better": 1,
+   "mean_gain": -0.00021957445313366963,
+   "se_gain": 5.3260907497457506e-05,
+   "z": -4.122619449248989,
+   "coef": {
+    "indoor_home": -0.016753496063165587
+   },
+   "coef_range": {
+    "indoor_home": [
+     -0.21419486662498172,
+     0.1981471657208035
+    ]
+   },
+   "adopted": false
+  },
+  "Indoor team playing outdoors": {
+   "seasons": 24,
+   "first": 2002,
+   "last": 2025,
+   "games": 4315,
+   "predictions": 28368,
+   "log_loss_base": 0.6313864150024597,
+   "log_loss_new": 0.6313514345998443,
+   "seasons_better": 12,
+   "mean_gain": 2.088458881272422e-05,
+   "se_gain": 0.0003222278496038571,
+   "z": 0.06481310922814236,
+   "coef": {
+    "dome_team_out": 0.8547430377136834
+   },
+   "coef_range": {
+    "dome_team_out": [
+     0.6380484512358079,
+     1.1437063532313452
+    ]
+   },
+   "adopted": false
+  },
+  "All weather and stadium inputs": {
+   "seasons": 24,
+   "first": 2002,
+   "last": 2025,
+   "games": 4315,
+   "predictions": 28368,
+   "log_loss_base": 0.6313864150024597,
+   "log_loss_new": 0.6323369886032681,
+   "seasons_better": 8,
+   "mean_gain": -0.0009679582628020489,
+   "se_gain": 0.0005005784296120301,
+   "z": -1.9336795306027437,
+   "coef": {
+    "wind_fav": 0.06975867713587222,
+    "precip_fav": -0.03032874814613406,
+    "cold_visitor": 1.061930252979102,
+    "temp_gap": 0.21006669835849545,
+    "indoor_home": -0.3341518275235388,
+    "dome_team_out": 0.4215921700775606
+   },
+   "coef_range": {
+    "wind_fav": [
+     0.003413528005650054,
+     0.15211750756165618
+    ],
+    "precip_fav": [
+     -0.07324788777358535,
+     0.017319431324395316
+    ],
+    "cold_visitor": [
+     0.2485473708749514,
+     1.859503532244463
+    ],
+    "temp_gap": [
+     0.1274055404385338,
+     0.29867895813259054
+    ],
+    "indoor_home": [
+     -0.5710542011990393,
+     -0.09265262452712886
+    ],
+    "dome_team_out": [
+     0.15662396477981747,
+     0.7466466647839899
+    ]
+   },
+   "adopted": false
+  }
+ }
+}

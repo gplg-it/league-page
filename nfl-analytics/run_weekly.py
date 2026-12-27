@@ -15,7 +15,9 @@ import urllib.request
 import numpy as np
 
 import data
+import features
 import model
+import weather
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STANDINGS_URL = "https://raw.githubusercontent.com/nflverse/nfldata/master/data/standings.csv"
@@ -71,21 +73,6 @@ def cross_check_standings(season, rec, raw_dir):
     return issues, None
 
 
-def qb_flags(con, teams):
-    """Starting-QB availability from Sleeper (depth chart order 1) and the official report."""
-    snap = con.execute("SELECT MAX(fetched_at) FROM injury_status_snapshot").fetchone()[0]
-    rows = []
-    for t in teams:
-        q = con.execute(
-            "SELECT full_name, injury_status, injury_body_part, depth_chart_order FROM injury_status_snapshot "
-            "WHERE fetched_at=? AND team=? AND position='QB' AND depth_chart_position='QB' "
-            "ORDER BY depth_chart_order LIMIT 1", (snap, t)).fetchone()
-        if q and q["injury_status"]:
-            rows.append({"team": t, "qb": q["full_name"], "sleeper_status": q["injury_status"],
-                         "body_part": q["injury_body_part"]})
-    return snap, rows
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", default=os.path.join(HERE, "nfl_analytics.sqlite"))
@@ -99,9 +86,15 @@ def main():
 
     if not a.skip_fetch:
         subprocess.run([sys.executable, os.path.join(HERE, "build_db.py"), "--db", a.db,
-                        "--season", str(a.season), "--raw-dir", a.raw_dir], check=True)
+                        "--season", str(a.season), "--raw-dir", a.raw_dir, "--history"], check=True)
 
     con = data.connect(a.db)
+    no_forecast = {}
+    if not a.skip_fetch:
+        try:
+            no_forecast = dict(weather.forecast_games(con, a.season)[1])
+        except Exception as e:  # odds do not depend on the forecast; record the failure and carry on
+            con.execute("INSERT INTO update_log VALUES(?,?,?,?)", (now_utc(), "weather_forecast", "FETCH_FAILED", str(e)[:500]))
     p = load_params()
     games = data.season_games(con, a.season)
     tdf = data.season_teams(con, a.season, games)
@@ -109,12 +102,21 @@ def main():
     played, future = data.split_at(games, lambda g: True)
     cur_week = min(g["week"] for g in future) if future else None
     for g in future:
-        g["use_line"] = g["week"] == cur_week
+        g["use_line"] = g["spread_line"] is not None  # a posted line, for any week, already prices injuries and weather
     lined = played + [g for g in future if g["use_line"] and g["spread_line"] is not None]
 
     R = model.build_ratings(played, lined, teams, p)
     season = model.Season(tdf, played + future)
-    res = model.simulate(season, [data.outcome(g) for g in played], future, R, p, n_sims=a.sims, seed=a.season)
+    live = json.load(open(os.path.join(HERE, "availability.json")))
+    c = cur_week or max(g["week"] for g in played)
+    last_week = max(g["week"] for g in games)
+    H = features.History(con, a.season, a.season)
+    # Week c itself is included for its unplayed games that have no posted line.
+    R["adj"], avail, snap = features.live_adjustments(
+        con, H, a.season, c, teams, range(0, last_week + 5 - c), p["half_life_weeks"], live)
+    sim = lambda r: model.simulate(season, [data.outcome(g) for g in played], future, r, p, n_sims=a.sims, seed=a.season)
+    res = sim(R)
+    base = sim({k: v for k, v in R.items() if k != "adj"})  # same random draws without the availability adjustment
 
     rec = computed_records(teams, played)
     run_at = now_utc()
@@ -136,6 +138,8 @@ def main():
                        ("div_round", "p_div_round"), ("conf_game", "p_conf_champ_game"),
                        ("super_bowl", "p_super_bowl"), ("champion", "p_champion")):
             row[col] = round(float(res[k][i]), 4)
+        row["p_playoffs_no_adj"] = round(float(base["playoffs"][i]), 4)
+        row["p_champion_no_adj"] = round(float(base["champion"][i]), 4)
         odds.append(row)
         con.execute("INSERT INTO team_rating VALUES(?,?,?,?,?)",
                     (run_id, t, R["market"][t], R["results"][t], R["blended"][t]))
@@ -143,8 +147,16 @@ def main():
                     (run_id, t, conf[t], div[t], rec[t][0], rec[t][1], rec[t][2], row["mean_final_wins"],
                      row["p_playoffs"], row["p_division"], row["p_top_seed"], row["p_div_round"],
                      row["p_conf_champ_game"], row["p_super_bowl"], row["p_champion"]))
+    for r in avail:
+        con.executemany("INSERT INTO team_adjustment VALUES(?,?,?,?,?,?)",
+                        [(run_id, r["team"], wk, v, 0.0, json.dumps({k: r[k] for k in ("expected_starter", "usual_starter", "usual_starter_status")}))
+                         for wk, v in r["points_by_week"].items()])
     odds.sort(key=lambda r: (-r["p_champion"], -r["p_playoffs"]))
 
+    fc = {r["game_id"]: dict(r) for r in con.execute(
+        "SELECT * FROM weather_forecast WHERE fetched_at=(SELECT MAX(fetched_at) FROM weather_forecast)")}
+    venue = {r["game_id"]: (r["stadium"], r["roof"], r["surface"]) for r in con.execute(
+        "SELECT game_id, stadium, roof, surface FROM games WHERE season=?", (a.season,))}
     rem = []
     for g in future:
         mu, from_line = model.game_mu(g, R, p)
@@ -153,14 +165,16 @@ def main():
                     "away_team": g["away_team"], "home_team": g["home_team"], "location": g["location"],
                     "spread_line": g["spread_line"], "prob_source": "posted line" if from_line else "model ratings",
                     "predicted_home_margin": round(mu, 1), "home_win_prob": round(ph, 3),
-                    "away_win_prob": round(1 - ph - p["p_tie"], 3)})
+                    "away_win_prob": round(1 - ph - p["p_tie"], 3),
+                    "stadium": venue[g["game_id"]][0], "roof": venue[g["game_id"]][1], "surface": venue[g["game_id"]][2],
+                    **{k: fc.get(g["game_id"], {}).get(k) for k in ("kickoff_temp_f", "wind_mph", "precip_prob", "conditions", "station", "valid_utc")},
+                    "no_forecast_reason": no_forecast.get(g["game_id"])})
         con.execute("INSERT INTO game_probability VALUES(?,?,?,?,?)",
                     (run_id, g["game_id"], ph, mu, g["spread_line"]))
     con.commit()
 
     # ---- audit checks
     issues, err = cross_check_standings(a.season, rec, a.raw_dir)
-    snap, qbs = qb_flags(con, teams)
     failed = [dict(r) for r in con.execute(
         "SELECT * FROM update_log WHERE status!='OK' AND run_at >= (SELECT MAX(fetched_at) FROM source_snapshot "
         "WHERE source_name='nflverse_teams')")]
@@ -171,11 +185,6 @@ def main():
     Wn, T, G = season_now.matrices([data.outcome(g) for g in played])
     st_now = model.Standings(season_now, Wn, T, G, np.random.default_rng(0))
     seeds_now = {c: [season_now.teams[i] for i in st_now.seeds(c)] for c in ("AFC", "NFC")}
-    gaps = [{"game_id": g["game_id"], "posted_line": g["spread_line"], "model_margin": round(model.game_mu(
-        dict(g, use_line=False), R, p)[0], 1)} for g in future if not g["use_line"] and g["spread_line"] is not None]
-    for x in gaps:
-        x["gap_points"] = round(x["model_margin"] - x["posted_line"], 1)
-    gaps.sort(key=lambda x: -abs(x["gap_points"]))
     conf_sums = {c: round(sum(r["p_playoffs"] for r in odds if r["conference"] == c), 3) for c in ("AFC", "NFC")}
 
     out = {"run_id": run_id, "run_at_utc": run_at, "season": a.season, "games_played": len(played),
@@ -186,8 +195,8 @@ def main():
                       "champion_prob_sum(expect 1)": round(sum(r["p_champion"] for r in odds), 3),
                       "fetch_failures": failed},
            "seeds_if_season_ended_now": seeds_now,
-           "lookahead_lines_vs_model (lines posted but NOT used by the model)": gaps,
-           "starting_qb_injury_flags": {"sleeper_snapshot_utc": snap, "rows": qbs},
+           "availability": {"sleeper_snapshot_utc": snap, "week": c, "qb_coefficient": live["qb_coefficient"], "teams": avail},
+           "input_tests": live["tests"],
            "sources": sources, "teams": odds, "remaining_games": rem}
     json.dump(out, open(os.path.join(a.out_dir, "odds.json"), "w"), indent=1, default=str)
     with open(os.path.join(a.out_dir, "odds.csv"), "w", newline="") as f:

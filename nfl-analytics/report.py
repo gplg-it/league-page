@@ -75,35 +75,74 @@ def main():
     w(f"- Championship probabilities sum (should be 1): {ch['champion_prob_sum(expect 1)']}.")
     w(f"- Fetch steps not completed: {[f['step'] + ': ' + f['status'] for f in ch['fetch_failures']] or 'none'}.")
     w("")
-    w("## Flags for review (not applied to the odds)")
+    av = o["availability"]
+    w("## Quarterback availability (applied to games without a posted line, and to the playoffs)")
     w("")
-    q = o["starting_qb_injury_flags"]
-    w(f"Starting quarterbacks (Sleeper depth chart order 1) with an injury designation in the Sleeper snapshot "
-      f"of {q['sleeper_snapshot_utc']} UTC ([source]({src['sleeper_players']['url']})):")
+    w(f"Status: Sleeper snapshot of {av['sleeper_snapshot_utc']} UTC ([source]({src['sleeper_players']['url']})) and the official "
+      f"week {av['week']} injury report. Points are added to the team's rating. A quarterback's value is his expected points added per play, "
+      "through this week, above a replacement-level quarterback. Teams whose largest adjustment is under half a point are left out.")
     w("")
-    for r in q["rows"] or [{"team": "none", "qb": "", "sleeper_status": "", "body_part": ""}]:
-        w(f"- {r['team']}: {r['qb']} {r['sleeper_status']} ({r['body_part']})")
+    w("| Team | Expected starter | Designation | Usual starter, if different | Next week (points) | Super Bowl week (points) |")
+    w("|---|---|---|---|---|---|")
+    for r in av["teams"]:
+        v = list(r["points_by_week"].values())
+        if not v or (max(map(abs, v)) < 0.5 and not r["starter_designation"]):
+            continue
+        des = f"{r['starter_designation']} ({r['starter_body_part']})" if r["starter_designation"] else ""
+        usual = "" if r["usual_starter_status"] == "same" else f"{r['usual_starter']} ({r['usual_starter_status']})"
+        w(f"| {r['team']} | {r['expected_starter']} | {des} | {usual} | {v[1]:+.1f} | {v[-1]:+.1f} |")
     w("")
-    w("These designations reach the odds only through the posted line for the current week. "
-      "Later weeks use team ratings, which do not adjust for injuries.")
+    w("Effect on the odds (same simulated seasons with and without the adjustment):")
     w("")
-    gaps = o["lookahead_lines_vs_model (lines posted but NOT used by the model)"]
-    if gaps:
-        w("Posted lines for later weeks that differ most from the model's margin (the model does not use these lines):")
-        w("")
-        w("| Game | Posted home spread | Model home margin | Gap (points) |")
-        w("|---|---|---|---|")
-        for x in gaps[:8]:
-            w(f"| {x['game_id']} | {x['posted_line']} | {x['model_margin']} | {x['gap_points']} |")
-        w("")
+    w("| Team | Playoffs without | Playoffs with | Title without | Title with |")
+    w("|---|---|---|---|---|")
+    for x in sorted(o["teams"], key=lambda x: -max(abs(x["p_playoffs"] - x["p_playoffs_no_adj"]), abs(x["p_champion"] - x["p_champion_no_adj"])))[:8]:
+        w(f"| {x['team']} | {pct(x['p_playoffs_no_adj'])} | {pct(x['p_playoffs'])} | {pct(x['p_champion_no_adj'])} | {pct(x['p_champion'])} |")
+    w("")
+    w("## Regular players missing (listed only)")
+    w("")
+    w("Players out or on a reserve list who play at least half of their unit's snaps when active, for teams still in the race.")
+    w("")
+    for x in o["teams"]:
+        r = next(r for r in av["teams"] if r["team"] == x["team"])
+        if x["p_playoffs"] > 0 and r["missing_regulars"]:
+            w(f"- {x['team']}: " + ", ".join(f"{q['player']} ({q['status']})" for q in r["missing_regulars"]))
+    w("")
+    w("## Stadium and kickoff weather (listed only)")
+    w("")
+    w("Forecast: NOAA National Blend of Models, at the station and forecast hour shown. Precipitation is the chance over the 6- or 12-hour period that covers kickoff.")
+    w("")
+    w("| Week | Game | Stadium | Roof | Temp (F) | Wind (mph) | Precipitation | Station, forecast hour (UTC) |")
+    w("|---|---|---|---|---|---|---|---|")
+    for g in o["remaining_games"]:
+        if g["kickoff_temp_f"] is None:
+            cells = f"{g['no_forecast_reason'] or 'not loaded'} | | |"
+        else:
+            pp = "" if g["precip_prob"] is None else f"{g['precip_prob']:.0f}%"
+            cells = f"{g['kickoff_temp_f']:.0f} | {g['wind_mph']:.0f} | {pp} | {g['station']}, {g['valid_utc'][:16]}"
+        w(f"| {g['week']} | {g['away_team']} at {g['home_team']} | {g['stadium']} | {g['roof'] or 'retractable, not announced'} | {cells} |")
+    w("")
+    w("## How each input was tested")
+    w("")
+    w("Held-out test on past seasons: each season is predicted with settings fitted on the others. Lower log loss is better.")
+    w("")
+    w("| Input | Seasons | Log loss without | Log loss with | Seasons better | Gain ÷ its standard error | Used |")
+    w("|---|---|---|---|---|---|---|")
+    for n, r in o["input_tests"].items():
+        w(f"| {n} | {r['first']}-{r['last']} | {r['log_loss_base']:.4f} | {r['log_loss_new']:.4f} | {r['seasons_better']} of {r['seasons']} | "
+          f"{r['z']:+.1f} | {'Yes' if n == 'Starting quarterback' else 'No'} |")
+    w("")
+    w("The standard set in advance was a gain in most seasons of at least twice its standard error. The quarterback input falls short of it "
+      "and is used because player availability was requested as an input. Betting lines are used directly for every game that has one.")
+    w("")
     w("## Method")
     w("")
     p = o["params"]
     w(f"1. Team ratings: two ridge regressions over this season's games, one on final margins and one on posted "
-      f"point spreads (played games and the current week). The blend is {p['market_weight']:.0%} spreads, "
+      f"point spreads (played games and posted upcoming games). The blend is {p['market_weight']:.0%} spreads, "
       f"recency half-life {p['half_life_weeks']} weeks, shrinkage {p['ridge']}. Home field from the same fit: "
       f"{o['home_field_points']} points.")
-    w(f"2. Game probabilities: current-week games use the posted spread itself; later games use the rating difference. "
+    w(f"2. Game probabilities: a game with a posted spread uses it; other games use the rating difference plus the quarterback adjustment. "
       f"Margin error sd {p['sigma']} points (sd of margin minus closing spread, 2017-2025); each simulated season "
       f"also draws a team-strength error with sd {p['tau']} points.")
     w(f"3. Standings and seeds follow the [NFL tiebreaking procedures]({NFL_TB}) through strength of schedule; "
