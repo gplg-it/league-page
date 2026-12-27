@@ -1,0 +1,66 @@
+variable|category|description|status|source|panel|note
+Recent fantasy points|Form|Running average of league-scored points over recent games (fast and slow)|in model|nflverse player_stats, league scoring|pts_f|
+Scoring volatility|Form|Game-to-game spread of a player's points|in model|nflverse player_stats|pts_sd|
+Season average|Form|Points per game this season|in model|nflverse player_stats|season_avg|Empty until a player's first game of the season
+Expected points from usage|Usage|Points an average player would score on the same targets, carries and throws|in model|ffopportunity|xfp_s|
+Target share|Usage|Share of team targets|in model|nflverse player_stats|tgt_share_s|
+Air-yards share|Usage|Share of team downfield passing|in model|nflverse player_stats|air_share_s|
+Carries|Usage|Running average of carries|in model|nflverse player_stats|carry_s|
+Snap share|Usage|Share of offensive snaps played|in model|nflverse snap_counts|snap_f|2012 source file is empty
+Pass attempts|Usage|Quarterback throwing volume|in model|nflverse player_stats|att_f|
+Field-goal attempts|Usage|Kicker volume|in model|nflverse player_stats|fga_s|
+Receiver separation|Tracking|Average distance from the nearest defender at the catch point|in model|NFL Next Gen Stats via nflverse|sep_s|Published only for players above a usage minimum
+Cushion|Tracking|Distance defenders give a receiver at the snap|in model|NFL Next Gen Stats via nflverse|cushion_s|
+Rush yards over expected|Tracking|Yards gained beyond what blocking and defenders implied|in model|NFL Next Gen Stats via nflverse|ryoe_s|
+Completion rate over expected|Tracking|Passing accuracy against throw difficulty|in model|NFL Next Gen Stats via nflverse|cpoe_s|
+Yards after contact|Charting|Rushing yards after first contact|in model|Pro Football Reference via nflverse|yac_contact_s|
+Broken tackles|Charting|Tackles broken running or after the catch|in model|Pro Football Reference via nflverse|broken_s|
+Drop rate|Charting|Share of targets dropped|in model|Pro Football Reference via nflverse|drop_s|
+Bad throws|Charting|Share of throws charted as off target|in model|Pro Football Reference via nflverse|bad_throw_s|
+Pressure faced and created|Charting|How often the quarterback is pressured, and how often the opposing defense gets there|in model|Pro Football Reference via nflverse|opp_pressure_s|
+Depth-chart rank|Role|Listed order at the position before the game|in model|nflverse depth_charts|depth_rank|Weekly file to 2024, dated snapshots from 2025
+Expected starting quarterback|Role|Top healthy quarterback on the depth chart|in model|nflverse depth_charts, injuries|is_starter_qb|
+Work left by absent teammates|Role|Targets and carries of teammates who are out this week|in model|derived from injuries, rosters, player_stats|vac_targets|
+Time since last game|Role|Weeks since the player last appeared|in model|nflverse player_stats|weeks_since_played|
+Changed teams|Role|Whether his last game was for another team|in model|nflverse player_stats|same_team|
+Injury designation|Injury|Questionable, Doubtful or Out on the official report|in model|nflverse injuries|report|Out, Doubtful and reserve players are removed before forecasting
+Practice participation|Injury|Full, limited or none on the final practice report|in model|nflverse injuries|practice|Filled only for players on the report
+Soft-tissue injury|Injury|Hamstring, groin, calf, quad or Achilles listed|in model|nflverse injuries|soft_tissue|Filled only for players on the report
+Recurring injury reports|Injury|Appearances on the report in the last four weeks|in model|nflverse injuries|reports_recent|
+Opponent points allowed|Opponent|Points the defense gives up to the position, against league average|in model|derived from player_stats|opp_allowed_s|
+Opponent sacks and turnovers|Opponent|How often the opposing offense gives up sacks and the ball|in model|nflverse team_stats|opp_giveaways_s|
+Opposing quarterback quality|Opponent|Efficiency of the expected opposing starter|in model|nflverse player_stats|opp_qb_epa|
+Implied team points|Betting market|Team points implied by the spread and total|in model|nflverse schedules|implied|Recorded line; the source does not say when it was taken
+Point spread|Betting market|Expected margin|in model|nflverse schedules|spread|
+Game total|Betting market|Expected combined points|in model|nflverse schedules|total|
+Home field|Venue|Home, away or neutral site|in model|nflverse schedules|home|
+Stadium type|Venue|Dome or closed roof against open air|in model|nflverse schedules|dome|
+Playing surface|Venue|Grass or artificial turf|in model|nflverse schedules|turf|Blank for some 2026 games in the source
+Temperature|Weather|Kickoff temperature (indoor games fixed at 70 F)|in model|gamebooks; NOAA forecast for upcoming games|temp|
+Wind|Weather|Kickoff wind speed (indoor games fixed at 0)|in model|gamebooks; NOAA forecast for upcoming games|wind|
+Rain or snow|Weather|Precipitation at the game|in model|gamebooks; NOAA forecast for upcoming games|precip|
+Rest and short weeks|Schedule|Days since the last game|in model|nflverse schedules|rest|
+Kickoff time|Schedule|Hour of kickoff, Eastern|in model|nflverse schedules|kick_hour|
+Division game|Schedule|Opponent is in the same division|in model|nflverse schedules|division|
+Quarterback quality|Supporting cast|Efficiency of the player's own expected quarterback|in model|nflverse player_stats|qb_epa|
+Quarterback change|Supporting cast|Expected starter differs from last game's|in model|nflverse depth_charts, play-by-play|qb_changed|
+Team pass and run volume|Supporting cast|Running averages of team throws, carries and points|in model|nflverse team_stats|team_pass_s|
+Age and experience|Player|Age on game day and seasons in the league|in model|nflverse players|age|
+Draft position and weight|Player|Overall pick and listed weight|in model|nflverse players|draft_pick|Blank for undrafted players
+Expert projection|Projection|Sleeper (Rotowire) weekly projection under league scoring|in model|Sleeper API|sleeper|Begins 2018
+Scoring settings|League|The league's own points for every statistic|in model|Sleeper API||Same in 2024, 2025 and 2026
+Moneyline and line prices|Betting market|Win odds and the price on each side|stored, not in model|nflverse schedules||Mostly missing before 2006; overlaps the spread
+Line movement|Betting market|Change in the line through the week|collecting from now|line_snapshot table||No free history found; history starts with our own snapshots
+Humidity|Weather|Relative humidity in the gamebook|stored, not in model|gamebooks via play-by-play||
+Referee|Schedule|Head referee for the game|stored, not in model|nflverse schedules||
+Head coach|Supporting cast|Coach of each team|stored, not in model|nflverse schedules||
+Current injury status|Injury|Sleeper's status at each update|stored, not in model|Sleeper API||Current status only; no history
+Full officiating crew|Schedule|All officials assigned|available, not loaded|nflverse officials||
+Combine results|Player|Forty time, vertical, bench and shuttle|available, not loaded|nflverse combine||
+Contract status|Player|Contract value and years|available, not loaded|nflverse contracts||
+Play-action, motion and blitz rates|Scheme|Play-by-play charting of formation and calls|available, not loaded|FTN charting via nflverse||File checked for 2022, 2025 and 2026
+Personnel, routes and coverage|Scheme|Who was on the field, route run, man or zone|available, not usable weekly|nflverse participation||Checked 2016 and 2025; no 2026 file exists, so it cannot feed a live forecast
+Expert consensus ranks|Projection|FantasyPros weekly consensus rank|available, not usable weekly|dynastyprocess||Public archive's weekly ranks stop on 2024-12-27
+Player prop lines|Betting market|Bookmaker lines on a player's yards and touchdowns|needs a paid source|The Odds API and similar||The Odds API sells history from May 3, 2023; no free history found
+Play-by-play player grades|Charting|Graded performance on every play|needs a paid source|commercial providers||
+Off-field, motivation and game-plan news|Other|Anything reported only in prose|not measurable|||No structured record exists to test
