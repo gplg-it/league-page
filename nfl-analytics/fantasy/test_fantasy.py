@@ -14,6 +14,7 @@ sys.path[:0] = [HERE, os.path.dirname(HERE)]
 import db  # noqa: E402
 import forecast_model as M  # noqa: E402
 import panel  # noqa: E402
+from run import as_used  # noqa: E402
 from league_test import best_lineup  # noqa: E402
 from scoring import dot, score_nflverse  # noqa: E402
 
@@ -52,6 +53,25 @@ def test_promotion_needs_a_clear_repeated_gain():
     assert not M.promote({"t": -2.0, "seasons_better": 8, "seasons": 8})
     assert not M.promote({"t": -4.0, "seasons_better": 4, "seasons": 8})
     assert M.promote({"t": -3.0, "seasons_better": 6, "seasons": 8})
+
+
+def test_adopted_change_counts_only_after_its_adoption():
+    t = pd.Series([202601, 202602, 202603, 202604])
+    new, mid, old = (pd.Series([float(v)] * 4) for v in (3, 2, 1))
+    assert as_used(t, new, [(202601, old), (202603, mid)]).tolist() == [1, 2, 2, 3]
+    assert as_used(t, new, []).tolist() == [3, 3, 3, 3]
+
+
+def test_projection_dropped_from_the_newest_copy_becomes_zero():
+    pr = pd.DataFrame({"season": 2026, "week": 16, "team": ["KC", "KC", "BUF", "KC"], "player_id": list("abcd"), "sleeper": [9.0, 8.0, 7.0, 6.0],
+                       "fetched_at": ["1", "2", "1", "1"], "pregame": [1, 1, 1, 0]})
+    assert panel.withdraw_dropped(pr).sleeper.tolist() == [0, 8, 7, 6]
+
+
+def test_result_is_unknown_until_the_box_scores_arrive():
+    d = pd.DataFrame({"season": 2026, "week": 16, "team": ["KC", "KC", "BUF", "MIA"], "score": [20, 20, 17, np.nan], "y": [5.0, np.nan, np.nan, np.nan]})
+    y = panel.outcome_or_zero(d, {(2026, 16, "KC")})
+    assert y[:2].tolist() == [5, 0] and np.isnan(y[2:]).all()
 
 
 @pytest.mark.skipif(not (os.path.exists(db.FANTASY_DB) and os.path.exists(db.NFL_DB)), reason="databases not built")

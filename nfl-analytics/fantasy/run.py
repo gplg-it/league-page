@@ -62,6 +62,17 @@ def oos_cached(p, jobs, season, cache, workers):
     return pd.DataFrame({n: pd.concat([*parts[n], now[n].dropna()]) for n in jobs}).reindex(p.index)
 
 
+def as_used(t, current, past):
+    """Each week's forecast from the settings in force that week.
+
+    current: forecasts of today's settings; past: [(last week they were in force, their forecasts)], oldest first.
+    A change is chosen by looking at every week up to its adoption, so those weeks keep the settings it replaced."""
+    f = current.copy()
+    for until, old in reversed(past):
+        f = f.where(t > until, old)
+    return f
+
+
 def learn(con, p, champ, season, week, cache, workers, log_path):
     """Test one-step changes to each model on held-out weeks; promote only a clear, repeated gain."""
     test = p[relevant(p) & p.y.notna()]
@@ -81,6 +92,7 @@ def learn(con, p, champ, season, week, cache, workers, log_path):
             if s["ok"] and (best is None or s["change_mse"] < best[0]):
                 best = (s["change_mse"], n, len(rows) - 1)
         if best:                                 # one change per run, so each is judged against the last
+            champ.setdefault("replaced", []).append({"kind": kind, "until": season * 100 + week, "settings": old})
             champ[kind] = tries[best[1]]
             rows[best[2]][-1] = 1
     cols = [r[1] for r in con.execute("PRAGMA table_info(fantasy_learning)")]
@@ -155,31 +167,40 @@ def main():
         json.dump(champ, open(cpath, "w"), indent=1)
 
     # 3. blend weights and error ranges from past out-of-sample forecasts
-    r = oos_cached(p, {k: (champ[k], k) for k in ("own", "hybrid")}, a.season, cache, a.workers)
-    d = p[["season", "week", "t", "player_id", "position", "y", "sleeper", "pts_s"]].join(r)
-    b = d[(d.season >= HYBRID_FROM) & (d.sleeper > 0)].dropna(subset=["own", "hybrid", "y"])
-    b, _ = M.roll_forward(b)
+    replaced = champ.get("replaced", [])
+    jobs = {**{k: (champ[k], k) for k in ("own", "hybrid")}, **{f"replaced{i}": (x["settings"], x["kind"]) for i, x in enumerate(replaced)}}
+    r = oos_cached(p, jobs, a.season, cache, a.workers)
+    used = pd.DataFrame({k: as_used(p.t, r[k], [(x["until"], r[f"replaced{i}"]) for i, x in enumerate(replaced) if x["kind"] == k])
+                         for k in ("own", "hybrid")})
+    base = p[["season", "week", "t", "player_id", "position", "y", "sleeper", "pts_s"]]
+    blendable = lambda x: x[(x.season >= HYBRID_FROM) & (x.sleeper > 0)].dropna(subset=["own", "hybrid", "y"])
+    d = base.join(used)                         # reported accuracy: the settings in force each week
+    b, _ = M.roll_forward(blendable(d))
     con.execute("DELETE FROM fantasy_backtest")
     full = d[(d.season >= OWN_FROM) & relevant(p) & d.y.notna()].join(b[["blend", "low10", "high90"]])
     full.rename(columns={"y": "actual", "pts_s": "recent_average"})[
         ["season", "week", "player_id", "position", "actual", "recent_average", "sleeper", "own", "hybrid", "blend", "low10", "high90"]
     ].to_sql("fantasy_backtest", con, if_exists="append", index=False)
-    recent = b[b.season >= a.season - 3]
+    now = blendable(base.join(r[["own", "hybrid"]]))      # live weights and ranges: today's settings
+    now = M.roll_forward(now)[0] if replaced else b
+    recent = now[now.season >= a.season - 3]
     weights, ranges = M.blend_weights(recent), M.interval_table(recent)
 
     # 4. forecast every game not yet kicked off in the next unfinished week
-    issued = now_utc()                          # stamped after learning, so a game that began meanwhile is excluded
     kick = kickoffs(con)
     p["kick"] = pd.to_datetime([kick.get(k) for k in zip(p.season, p.week, p.team)], utc=True)
-    up = p[(p.season == a.season) & (p.kick > pd.Timestamp(issued)) & (p.sleeper > 0) & (p.pregame == 1)]
-    if len(up):
-        f = up[up.week == up.week.min()].copy()
+    up = p[(p.season == a.season) & (p.kick > pd.Timestamp(now_utc())) & (p.sleeper > 0) & (p.pregame == 1)]
+    f = up[up.week == up.week.min()].copy()
+    if len(f):
         tr = p[p.y.notna()]
         for kind in ("own", "hybrid"):
             f[kind] = M.predict(M.fit(tr, champ[kind], kind, threads=a.workers), f, champ[kind], kind)
         f["blend"] = M.apply_weights(f, weights)
         f["low10"], f["high90"] = M.intervals(f, ranges)
-        cfg = {"champion": champ, "weights": weights}
+        issued = now_utc()                      # stamped once the forecasts exist; a game that began meanwhile is dropped
+        f = f[f.kick > pd.Timestamp(issued)]
+    if len(f):
+        cfg = {"champion": {k: champ[k] for k in ("own", "hybrid")}, "weights": weights}
         mid = "m-" + hashlib.sha256(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:8]
         con.execute("INSERT OR REPLACE INTO fantasy_model VALUES(?,?,?,?,?,?)",
                     (mid, issued, a.season, int(f.week.iloc[0]), json.dumps({**cfg, "ranges": ranges}), len(tr)))

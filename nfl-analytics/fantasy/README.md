@@ -31,7 +31,8 @@ Every full run:
 3. refits the blend weights and the low-high ranges on past out-of-sample forecasts;
 4. tries 16 single changes per model (leave out each of 12 variable groups, or retune the trees). A change is adopted only
    if its weekly gain has t of -2.7 or lower and it helps in two thirds of tested seasons. At most one per model per run.
-   Every attempt is kept in `learning_log.csv`, adopted or not.
+   Every attempt is kept in `learning_log.csv`, adopted or not. An adopted change counts in the reported accuracy only for
+   weeks after its adoption; earlier weeks keep the settings it replaced (`replaced` in `champion.json`).
 
 State lives in `/mnt/project-files/nfl-analytics/fantasy/`: `ledger/` (append-only), `snapshots/`, `champion.json`,
 `learning_log.csv`, `cache/`, `reports/`, `fantasy.sqlite.gz`.

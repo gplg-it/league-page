@@ -241,6 +241,20 @@ def allowed(con, first):
     return a
 
 
+def withdraw_dropped(pr):
+    """A saved copy lists only positive projections, so a player missing from the team's newest pre-kickoff copy is now at zero."""
+    newest = pr[pr.pregame == 1].groupby(["season", "week", "team"])["fetched_at"].max().rename("newest").reset_index()
+    pr = pr.merge(newest, "left", ["season", "week", "team"])
+    pr.loc[(pr.pregame == 1) & (pr.fetched_at < pr.newest), "sleeper"] = 0.0
+    return pr.drop(columns=["team", "newest"])
+
+
+def outcome_or_zero(d, boxed):
+    """No box-score row means zero points, but only once the team's box scores have arrived; until then the result is unknown."""
+    known = d.score.notna() & np.array([k in boxed for k in zip(d.season, d.week, d.team)], bool)
+    return np.where(known, d.y.fillna(0.0), np.nan)
+
+
 def build(con, first, last):
     start = first - 3                                     # history warm-up
     tg = team_games(con, start, last)
@@ -284,7 +298,8 @@ def build(con, first, last):
     c["name"] = c.display_name.fillna(c.name)
     y = pd.read_sql("SELECT season, week, player_id, points AS y FROM fantasy_outcome", con)
     c = c.merge(y, "left", k)
-    c["y"] = np.where(c.score.isna(), np.nan, c.y.fillna(0.0))   # active list but no box score: zero points
+    boxed = set(con.execute("SELECT DISTINCT season, week, team FROM fantasy_outcome WHERE position<>'DEF'"))
+    c["y"] = outcome_or_zero(c, {(s, w, ALIAS.get(t, t)) for s, w, t in boxed})
 
     # defenses
     d = tg[tg.season >= first].copy()
@@ -316,9 +331,10 @@ def build(con, first, last):
     p["prev_qb"] = past(p, lastqb, ["team"], ["prev_qb"])["prev_qb"]
     p["qb_changed"] = (p.prev_qb != p.qb).astype(float)
 
-    pr = pd.read_sql("SELECT season, week, player_id, projected AS sleeper, updated_at, fetched_at, pregame FROM fantasy_projection "
+    pr = pd.read_sql("SELECT season, week, player_id, team, projected AS sleeper, updated_at, fetched_at, pregame FROM fantasy_projection "
                      "WHERE player_id IS NOT NULL", con)
     pr = pr.sort_values(["pregame", "fetched_at"]).drop_duplicates(k, keep="last")     # a pre-kickoff copy wins
+    pr = withdraw_dropped(pr)
     p = p.merge(pr, "left", k)
     for f in FEATURES:
         p[f] = pd.to_numeric(p[f], errors="coerce").astype("float32")
