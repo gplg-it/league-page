@@ -2,6 +2,7 @@
 	import LinearProgress from '@smui/linear-progress';
 	import { getNflState, leagueName, getAwards, getLeagueTeamManagers, getLeagueData, homepageText, managers, gotoManager, enableBlog, waitForAll, dues } from '$lib/utils/helper';
 	import { Transactions, PowerRankings, PlayoffOdds, HomePost} from '$lib/components';
+	import HomeBoard from '$lib/TitleGame/HomeBoard.svelte';
 	import ProjectionBoard from '$lib/PlayoffOdds/ProjectionBoard.svelte';
 	import { getAvatarFromTeamManagers, getTeamFromTeamManagers } from '$lib/utils/helperFunctions/universalFunctions';
 	import { goto } from '$app/navigation';
@@ -611,8 +612,9 @@
 		</div>
 	</div>
 
-	<!-- ═══ LIVE PROJECTION BOARD ═══ -->
+	<!-- ═══ PLAYOFF GAMES + LIVE PROJECTION BOARD ═══ -->
 	<div class="boardSection">
+		<HomeBoard />
 		<ProjectionBoard />
 	</div>
 
