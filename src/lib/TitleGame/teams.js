@@ -32,3 +32,17 @@ export const leadText = (game, nameA, nameB) => {
 	const verb = game.status === 'final' ? 'won by' : 'by';
 	return `${lead > 0 ? nameA : nameB} ${verb} ${Math.abs(lead).toFixed(2)}`;
 };
+
+/** The picked game, or the title game, or whichever playoff game is being played. */
+export const featuredGame = (view, picked) => view.games.find((g) => g.key === picked)
+	?? (view.stage === 'final' ? null : view.games.find((g) => g.status === 'live'))
+	?? view.games[0];
+
+export const headingText = (view, game) => game.kind === 'title' ? `${view.season} Championship` : KIND_TITLES[game.kind];
+
+export const stakesText = (view, game) => ({
+	title: `Week ${view.week}, for the ${view.season} title.`,
+	third: `Week ${view.week}, for third place.`,
+	semi: `Week ${view.week}. The winner plays for the championship in week ${view.week + 1}; the loser plays for third.`,
+	early: `Week ${view.week}. The winner moves on to the semifinals.`,
+}[game.kind]);

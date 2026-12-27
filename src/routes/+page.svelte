@@ -2,7 +2,9 @@
 	import LinearProgress from '@smui/linear-progress';
 	import { getNflState, leagueName, getAwards, getLeagueTeamManagers, getLeagueData, homepageText, managers, gotoManager, enableBlog, waitForAll, dues } from '$lib/utils/helper';
 	import { Transactions, PowerRankings, PlayoffOdds, HomePost} from '$lib/components';
-	import HomeBoard from '$lib/TitleGame/HomeBoard.svelte';
+	import LandingBoard from '$lib/TitleGame/LandingBoard.svelte';
+	import { titleGame } from '$lib/utils/helperFunctions/titleGameLive';
+	import { titleGameClips } from '$lib/utils/leagueInfo';
 	import ProjectionBoard from '$lib/PlayoffOdds/ProjectionBoard.svelte';
 	import { getAvatarFromTeamManagers, getTeamFromTeamManagers } from '$lib/utils/helperFunctions/universalFunctions';
 	import { goto } from '$app/navigation';
@@ -12,10 +14,15 @@
 	let WeeklyRoast = $state(null);
 
 	onMount(async () => {
-		const heroMod = await import('$lib/HeroScene.svelte');
-		HeroScene = heroMod.default;
 		const roastMod = await import('$lib/WeeklyRoast/index.svelte');
 		WeeklyRoast = roastMod.default;
+	});
+
+	// The scoreboard leads during the playoffs; the rest of the year the page opens on the footage.
+	let scoreboard = $derived(!!$titleGame.view);
+	let waiting = $derived($titleGame.state === 'loading');
+	$effect(() => {
+		if (!scoreboard && !waiting && !HeroScene) import('$lib/HeroScene.svelte').then((m) => (HeroScene = m.default));
 	});
 
 	const nflState = getNflState();
@@ -42,6 +49,8 @@
 
 <style>
 	.homePage {
+		position: relative;
+		z-index: 0; /* keeps the pinned scores under the menu */
 		width: 100%;
 		background: #0f1113;
 	}
@@ -53,6 +62,7 @@
 		padding: 0 1.25em 2.5em;
 		margin-top: -1.5em;
 	}
+	.boardSection.afterIntro { margin-top: 0; }
 	#playoff-race { scroll-margin-top: 80px; }
 
 	/* ── Cinematic Hero ── */
@@ -65,6 +75,9 @@
 		overflow: hidden;
 		background: #0f1113;
 	}
+
+	.heroWaiting { background-size: cover; background-position: 50% 30%; }
+	.introBand { padding: 2.5em 2em; }
 
 	.heroCanvas {
 		position: absolute;
@@ -568,53 +581,64 @@
 	}
 </style>
 
-<div class="homePage">
-	<!-- ═══ CINEMATIC 3D HERO ═══ -->
-	<div class="heroWrap">
-		<div class="heroCanvas">
-			{#if HeroScene}
-				<HeroScene />
+{#snippet intro()}
+	{#await nflState}
+		<div class="leagueBadge">Loading...</div>
+	{:then nflStateData}
+		<div class="leagueBadge">
+			<span class="dot"></span>
+			NFL {nflStateData.season}
+			{#if nflStateData.season_type == 'pre'}
+				Preseason
+			{:else if nflStateData.season_type == 'post'}
+				Postseason
+			{:else}
+				{nflStateData.week > 0 ? `Week ${nflStateData.week}` : "Preseason"}
 			{/if}
 		</div>
-		<div class="heroOverlay"></div>
-		<div class="heroContent" style="transform: translateY({scrollY * 0.3}px); opacity: {Math.max(0, 1 - scrollY / 500)}">
-			<div class="heroInner">
-				{#await nflState}
-					<div class="leagueBadge">Loading...</div>
-				{:then nflStateData}
-					<div class="leagueBadge">
-						<span class="dot"></span>
-						NFL {nflStateData.season}
-						{#if nflStateData.season_type == 'pre'}
-							Preseason
-						{:else if nflStateData.season_type == 'post'}
-							Postseason
-						{:else}
-							{nflStateData.week > 0 ? `Week ${nflStateData.week}` : "Preseason"}
-						{/if}
-					</div>
-				{:catch}
-					<div class="leagueBadge">NFL Season</div>
-				{/await}
+	{:catch}
+		<div class="leagueBadge">NFL Season</div>
+	{/await}
 
-				<h1 class="heroTitle">
-					{leagueName.split(' ').slice(0, -1).join(' ')}
-					<span class="heroTitleAccent">{leagueName.split(' ').pop()}</span>
-				</h1>
-				<p class="heroTagline">Where 12 degenerates have been destroying friendships over fantasy football for over a decade. No mercy. No refunds.</p>
-				<a class="heroCta" href="/analytics">
-					Enter the War Room
-					<svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-						<path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-					</svg>
-				</a>
+	<h1 class="heroTitle">
+		{leagueName.split(' ').slice(0, -1).join(' ')}
+		<span class="heroTitleAccent">{leagueName.split(' ').pop()}</span>
+	</h1>
+	<p class="heroTagline">Where 12 degenerates have been destroying friendships over fantasy football for over a decade. No mercy. No refunds.</p>
+	<a class="heroCta" href="/analytics">
+		Enter the War Room
+		<svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+			<path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+		</svg>
+	</a>
+{/snippet}
+
+<div class="homePage">
+	{#if scoreboard}
+		<!-- ═══ LIVE PLAYOFF SCOREBOARD ═══ -->
+		<LandingBoard />
+		<div class="introBand"><div class="heroInner">{@render intro()}</div></div>
+	{:else if waiting}
+		<div class="heroWrap heroWaiting" style:background-image="url(/clips/{titleGameClips[0]}.jpg)"></div>
+	{:else}
+		<!-- ═══ CINEMATIC 3D HERO ═══ -->
+		<div class="heroWrap">
+			<div class="heroCanvas">
+				{#if HeroScene}
+					<HeroScene />
+				{/if}
+			</div>
+			<div class="heroOverlay"></div>
+			<div class="heroContent" style="transform: translateY({scrollY * 0.3}px); opacity: {Math.max(0, 1 - scrollY / 500)}">
+				<div class="heroInner">
+					{@render intro()}
+				</div>
 			</div>
 		</div>
-	</div>
+	{/if}
 
-	<!-- ═══ PLAYOFF GAMES + LIVE PROJECTION BOARD ═══ -->
-	<div class="boardSection">
-		<HomeBoard />
+	<!-- ═══ LIVE PROJECTION BOARD ═══ -->
+	<div class="boardSection" class:afterIntro={scoreboard}>
 		<ProjectionBoard />
 	</div>
 
