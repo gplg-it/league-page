@@ -6,18 +6,14 @@ export const dynasty = false;
 export const enableBlog = false;
 
 /*   HOMEPAGE HERO   */
-// Optional licensed background videos for the landing page: files in /static, e.g. ["/hero/clip-1.mp4", "/hero/clip-2.mp4"].
-// They autoplay muted, one after another, and loop back to the first. Record each clip's source and license in static/hero/LICENSES.md.
-// Left empty, the animated first-person helmet scene plays instead.
-export const heroVideos = [
-	"/hero/mixkit-42561.mp4",
-	"/hero/mixkit-42560.mp4",
-	"/hero/pexels-34396408.mp4",
-	"/hero/mixkit-42563.mp4",
-	"/hero/mixkit-42564.mp4"
-];
-// Older single-video setting, still honored if heroVideos is empty.
-export const heroVideo = null;
+// Football clips behind the landing page and the championship scoreboard, by name in static/clips.
+// Each needs name.mp4 (1280 wide), name-sm.mp4 (854 wide, for phones) and name.jpg (still picture).
+// Record each clip's source and license in static/clips/LICENSES.md.
+// With heroVideos empty, the landing page plays the animated first-person helmet scene instead.
+export const heroVideos = ["42561", "42558", "2266", "42560", "42554", "34396408", "42559", "42562", "42563", "2258", "42564"];
+export const titleGameClips = ["42564", "42558", "42560", "42554", "42561", "42559", "42563"];
+// Shown when a kicker makes a big play.
+export const fieldGoalClip = "2266";
 
 /*   PLAYOFF COUNTDOWN   */
 // Exact moments the homepage countdowns point to, as ISO 8601 strings with the Pacific offset,

@@ -1,0 +1,4 @@
+# Clip files never change under the same name, so browsers keep them after the first visit.
+/clips/*
+	Cache-Control: public, max-age=2592000, immutable
+

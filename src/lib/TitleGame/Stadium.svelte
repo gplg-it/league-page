@@ -1,6 +1,8 @@
 <script>
 	// The broadcast shot: night-game footage, both scores in frame, and the field below.
-	import { onDestroy, onMount } from 'svelte';
+	import { onDestroy } from 'svelte';
+	import ClipRotation from '$lib/ClipRotation.svelte';
+	import { titleGameClips, fieldGoalClip } from '$lib/utils/leagueInfo';
 	import Field from './Field.svelte';
 	import { teamInfo, statusText, leadText } from './teams';
 
@@ -27,9 +29,8 @@
 	});
 	onDestroy(() => clearTimeout(cutBack));
 
-	// The footage stays a still picture for visitors who ask for reduced motion.
-	let moving = $state(false);
-	onMount(() => { moving = !window.matchMedia('(prefers-reduced-motion: reduce)').matches; });
+	// Stock footage for the mood, not the real play: a field goal for kickers, otherwise the next clip in the list.
+	let replay = $derived(play ? [play.player.pos === 'K' ? fieldGoalClip : titleGameClips[play.id % titleGameClips.length]] : []);
 
 	const sideNote = (s) => {
 		if (!s.live && !s.toPlay) return 'All starters done';
@@ -39,14 +40,6 @@
 		return parts.join(', ');
 	};
 </script>
-
-{#snippet footage(name)}
-	{#if moving}
-		<video src="/title-game/{name}.mp4" poster="/title-game/{name}.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
-	{:else}
-		<img src="/title-game/{name}.jpg" alt="" />
-	{/if}
-{/snippet}
 
 {#snippet team(info, side, other, which)}
 	<div class="team {which}" class:behind={side.points < other.points}>
@@ -64,8 +57,8 @@
 {/snippet}
 
 <section class="stadium" aria-label={heading}>
-	<div class="shot" class:won={champion}>{@render footage('warmup')}</div>
-	{#if play}<div class="shot replay">{@render footage('snap')}</div>{/if}
+	<div class="shot" class:won={champion}><ClipRotation clips={titleGameClips} position="50% 30%" /></div>
+	{#if play}<div class="shot replay"><ClipRotation clips={replay} position="50% 30%" /></div>{/if}
 
 	<header>
 		<div>
@@ -99,14 +92,13 @@
 	.stadium { position: relative; overflow: hidden; isolation: isolate; color: #f4f6f5; background: #050706; --a: #c9293b; --b: #3f7fd8; }
 
 	.shot { position: absolute; inset: 0 0 auto; height: clamp(520px, 56vw, 800px); z-index: -1; }
-	.shot :is(video, img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 	.shot::after {
 		content: ''; position: absolute; inset: 0;
 		background:
 			linear-gradient(180deg, rgba(5, 7, 6, 0.72) 0, transparent 26%, transparent 48%, #050706 97%),
 			linear-gradient(90deg, rgba(5, 7, 6, 0.86) 0, rgba(5, 7, 6, 0.3) 36%, transparent 50%, rgba(5, 7, 6, 0.3) 64%, rgba(5, 7, 6, 0.86) 100%);
 	}
-	.shot.won :is(video, img) { filter: blur(7px) brightness(0.7); transform: scale(1.04); }
+	.shot.won > :global(.clips) { filter: blur(7px) brightness(0.7); transform: scale(1.04); }
 	.replay { animation: cut 0.35s ease-out; }
 	@keyframes cut { from { opacity: 0; filter: brightness(4); } }
 
@@ -151,7 +143,6 @@
 
 	@media (max-width: 680px) {
 		.shot { height: 560px; }
-		.shot :is(video, img) { object-position: 52% 30%; }
 		.shot::after { background: linear-gradient(180deg, rgba(5, 7, 6, 0.75) 0, transparent 30%, rgba(5, 7, 6, 0.25) 52%, #050706 92%); }
 		header { padding-top: 18px; gap: 14px; }
 		header p { font-size: 0.86rem; }

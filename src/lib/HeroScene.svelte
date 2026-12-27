@@ -1,24 +1,13 @@
 <script>
 	import { onMount, onDestroy } from 'svelte';
-	import { heroVideo, heroVideos } from '$lib/utils/leagueInfo';
+	import { heroVideos } from '$lib/utils/leagueInfo';
+	import ClipRotation from './ClipRotation.svelte';
 
-	const clips = (heroVideos?.length ? heroVideos : heroVideo ? [heroVideo] : []).filter(Boolean);
-	let clipIndex = $state(0);
-	let videoEl = $state();
-	let failures = 0;
-	const skipBroken = () => {
-		// Skip a clip that fails to load, but stop once every clip has failed so we never spin.
-		if (reducedMotion || ++failures >= clips.length) return;
-		nextClip();
-	};
-	const nextClip = () => {
-		if (clips.length > 1) clipIndex = (clipIndex + 1) % clips.length;
-		else videoEl?.play?.();
-	};
+	const clips = heroVideos ?? [];
 
 	let canvas = $state();
 	let fade = $state();
-	// Read before the first render so a video never starts autoplaying for reduced-motion visitors.
+	// Read before the first render so nothing moves for reduced-motion visitors.
 	// This component is only imported client-side (see routes/+page.svelte), but guard for SSR anyway.
 	let reducedMotion = $state(typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 	let animId, renderer, observer;
@@ -358,7 +347,6 @@
 <style>
 	.scene,
 	canvas,
-	.bgVideo,
 	.helmet,
 	.breath,
 	.fade {
@@ -370,10 +358,6 @@
 
 	canvas {
 		display: block;
-	}
-
-	.bgVideo {
-		object-fit: cover;
 	}
 
 	.helmet,
@@ -421,22 +405,7 @@
 
 <div class="scene" aria-hidden="true">
 	{#if clips.length}
-		<!-- Reduced motion: no autoplay, and the #t fragment makes iOS paint a still frame instead of black. -->
-		<!-- Clips play in sequence; ended advances to the next (a single clip just restarts). -->
-		{#key clipIndex}
-			<video
-				class="bgVideo"
-				bind:this={videoEl}
-				src={reducedMotion ? `${clips[clipIndex]}#t=0.1` : clips[clipIndex]}
-				autoplay={!reducedMotion}
-				muted
-				playsinline
-				preload={reducedMotion ? 'metadata' : 'auto'}
-				onended={nextClip}
-				onplaying={() => (failures = 0)}
-				onerror={skipBroken}
-			></video>
-		{/key}
+		<ClipRotation {clips} />
 	{:else}
 		<canvas bind:this={canvas}></canvas>
 		<div class="breath"></div>
