@@ -27,6 +27,8 @@ Single steps:
 | `backtest.py` | Chooses the model settings on past seasons and scores the simulation against a standings-only baseline |
 | `report.py` | Writes `reports/report.md` |
 
+Fantasy player forecasts built on this database are in [`fantasy/`](fantasy/README.md).
+
 ## Sources
 
 | Table | Source |

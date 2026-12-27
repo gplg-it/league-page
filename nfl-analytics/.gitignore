@@ -2,3 +2,4 @@ nfl_analytics.sqlite
 raw/
 reports/
 __pycache__/
+fantasy.sqlite
