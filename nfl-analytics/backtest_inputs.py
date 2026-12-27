@@ -141,6 +141,7 @@ def main():
     ap.add_argument("--db", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--last", type=int, default=2025)
+    ap.add_argument("--live", help="write the settings the weekly run uses (availability.json)")
     ap.add_argument("--rows", help="also save the prediction rows (CSV)")
     a = ap.parse_args()
     con = data.connect(a.db)
@@ -165,6 +166,12 @@ def main():
     fmt = lambda R: [{"status": k[0], "weeks_ahead": list(F.HBUCKETS[k[1]]), "rate": v[0], "n": v[1]} for k, v in sorted(R.items())]
     json.dump({"rule": __doc__.split("Rule, ")[1].split("\n\n")[0], "results": results,
                "qb_return_rates": fmt(qrate), "still_missing_rates": fmt(orate)}, open(a.out, "w"), indent=1)
+
+    if a.live:
+        json.dump({"note": "Written by backtest_inputs.py. qb_coefficient: points of margin per point of quarterback value. "
+                           "Return rates: share of times a team's usual starter started again, by status and weeks ahead.",
+                   "qb_coefficient": round(results["Starting quarterback"]["coef"]["qb"], 3), "qb_return_rates": fmt(qrate),
+                   "tests": results}, open(a.live, "w"), indent=1)
 
 
 if __name__ == "__main__":

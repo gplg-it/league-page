@@ -72,12 +72,17 @@ def build_ratings(played, lined, teams, p):
 
 
 def game_mu(g, R, p):
-    """Predicted home margin and whether the posted line was used directly."""
+    """Predicted home margin and whether the posted line was used directly.
+
+    R["adj"], when present, holds points per (team, week) for player availability. It is added only to
+    rating-based games: a posted line already reflects who is expected to play."""
     if p["use_current_lines"] and g.get("use_line") and g["spread_line"] is not None \
             and not (isinstance(g["spread_line"], float) and math.isnan(g["spread_line"])):
         return float(g["spread_line"]), True
     h = 0.0 if g["location"] == "Neutral" else R["hfa"]
-    return R["blended"][g["home_team"]] - R["blended"][g["away_team"]] + h, False
+    adj = R.get("adj", {})
+    d = adj.get((g["home_team"], g.get("week")), 0.0) - adj.get((g["away_team"], g.get("week")), 0.0)
+    return R["blended"][g["home_team"]] - R["blended"][g["away_team"]] + h + d, False
 
 
 def home_win_prob(mu, p, from_line):
@@ -249,6 +254,10 @@ def simulate(season, played_outcomes, future, R, p, n_sims=10000, seed=7, n_seed
     mus = [game_mu(g, R, p) for g in future]
     rating = np.array([R["blended"][t] for t in teams])
     hfa = R["hfa"]
+    adj = R.get("adj", {})
+    last_week = max([g["week"] for g in future] or [0])
+    # strength in each playoff round: wild card, divisional, conference championship, Super Bowl
+    by_round = [rating + np.array([adj.get((t, last_week + k), 0.0) for t in teams]) for k in (1, 2, 3, 4)]
     for _ in range(n_sims):
         shock = rng.normal(0, p["tau"], n) if p["tau"] > 0 else np.zeros(n)
         outs = list(played_outcomes)
@@ -272,28 +281,28 @@ def simulate(season, played_outcomes, future, R, p, n_sims=10000, seed=7, n_seed
             out["top_seed"][sd[0]] += 1
             if n_seeds != 7:
                 continue  # qualification only (historical 6-team format used by the backtest)
-            strength = rating + shock
 
-            def play(hi, lo, neutral=False):
-                mu = strength[hi] - strength[lo] + (0 if neutral else hfa)
+            def play(hi, lo, rnd):
+                strength = by_round[rnd] + shock
+                mu = strength[hi] - strength[lo] + hfa
                 return hi if rng.normal(mu, p["sigma"]) > 0 else lo
 
             seed_of = {i: k for k, i in enumerate(sd)}
-            alive = [sd[0]] + [play(sd[1], sd[6]), play(sd[2], sd[5]), play(sd[3], sd[4])]
+            alive = [sd[0]] + [play(sd[1], sd[6], 0), play(sd[2], sd[5], 0), play(sd[3], sd[4], 0)]
             for i in alive:
                 out["div_round"][i] += 1
             alive.sort(key=lambda i: seed_of[i])
-            semi = [play(alive[0], alive[3]), play(alive[1], alive[2])]
+            semi = [play(alive[0], alive[3], 1), play(alive[1], alive[2], 1)]
             for i in semi:
                 out["conf_game"][i] += 1
             semi.sort(key=lambda i: seed_of[i])
-            champ = play(semi[0], semi[1])
+            champ = play(semi[0], semi[1], 2)
             out["super_bowl"][champ] += 1
-            conf_champs.append((champ, strength))
+            conf_champs.append(champ)
         if n_seeds != 7:
             continue
-        a, b = conf_champs[0][0], conf_champs[1][0]
-        strength = conf_champs[0][1]
+        a, b = conf_champs
+        strength = by_round[3] + shock
         w = a if rng.normal(strength[a] - strength[b], p["sigma"]) > 0 else b
         out["champion"][w] += 1
     return {k: v / n_sims for k, v in out.items()}

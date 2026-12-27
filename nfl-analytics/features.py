@@ -13,6 +13,7 @@ import pandas as pd
 ROSTER_ALIAS = {"ARZ": "ARI", "BLT": "BAL", "CLV": "CLE", "HST": "HOU", "SL": "STL"}  # roster file -> schedule file
 STATS_ALIAS = {"OAK": "LV", "SD": "LAC", "STL": "LA"}                                  # schedule file -> stats file
 RESERVE = {"RES", "PUP", "NFI", "RSN", "RSR", "SUS", "EXE", "NON"}
+GONE = {"CUT", "TRC", "TRD", "TRT", "UFA", "RFA", "RET", "NWT"}   # roster rows for players no longer with the team
 OFFENSE = {"T", "G", "C", "OL", "OT", "OG", "WR", "TE", "RB", "FB", "HB"}
 QB_PLAYS = 37.0          # quarterback plays per team game (dropbacks and carries); scales value to points per game
 QB_PRIOR_PLAYS = 200.0   # shrinkage toward the replacement level, in plays
@@ -61,7 +62,7 @@ class History:
             self.status[(r.season, r.week, r.team)][r.gsis_id] = "reserve"
         for r in inj[inj.report_status.isin(["Out", "Doubtful"])].itertuples():
             self.status[(r.season, r.week, r.team)].setdefault(r.gsis_id, "out")
-        self.on_team = ros.groupby(["season", "week", "team"])["gsis_id"].agg(set).to_dict()
+        self.on_team = ros[~ros.status.isin(GONE)].groupby(["season", "week", "team"])["gsis_id"].agg(set).to_dict()
         ids = pd.read_sql("SELECT pfr_id, gsis_id FROM players WHERE pfr_id IS NOT NULL AND gsis_id IS NOT NULL", con)
         pfr = dict(zip(ids.pfr_id, ids.gsis_id))
         pfr.update({p: i for p, i in zip(ros.pfr_id, ros.gsis_id) if isinstance(p, str)})
@@ -87,8 +88,9 @@ class History:
         w = 0.5 ** (np.maximum(weeks, 0) / QB_HALF_LIFE)
         return float((w * (a[:, 1] - self.replacement * a[:, 2])).sum() / ((w * a[:, 2]).sum() + QB_PRIOR_PLAYS) * QB_PLAYS)
 
-    def qb_state(self, season, c, team, current=None):
-        """(current starter, established starter, established starter's status) at week c."""
+    def qb_state(self, season, c, team, current=None, on_team=None):
+        """(current starter, established starter, established starter's status) at week c.
+        The established starter has the most starts this season among quarterbacks still with the team."""
         weeks = [w for w in self.team_weeks.get((season, team), []) if w <= c and (season, w, team) in self.starters]
         if not weeks:
             return current, current, "same"
@@ -96,7 +98,9 @@ class History:
         counts = defaultdict(int)
         for w in weeks:
             counts[self.starters[(season, w, team)]] += 1
-        est = max(counts, key=lambda q: (counts[q], q == cur))
+        here = on_team if on_team is not None else self.on_team.get((season, c, team))
+        still = [q for q in counts if q == cur or here is None or q in here]
+        est = max(still or [cur], key=lambda q: (counts[q], q == cur))
         if est == cur:
             return cur, est, "same"
         return cur, est, self.status.get((season, c, team), {}).get(est, "available")
@@ -154,10 +158,11 @@ def persistence(H, seasons, cmin=4, cmax=17):
     return rate(q), rate(o)
 
 
-def team_features(H, season, c, team, horizons, qrate, orate, half_life, current_qb=None, status_now=None):
+def team_features(H, season, c, team, horizons, qrate, orate, half_life, current_qb=None, status_now=None,
+                  on_team=None):
     """{h: (qb_delta, off_delta, def_delta)}. Positive qb_delta: better quarterback than the rating reflects.
     Positive off/def_delta: more regular snaps missing than the rating reflects."""
-    cur, est, stt = H.qb_state(season, c, team, current_qb)
+    cur, est, stt = H.qb_state(season, c, team, current_qb, on_team)
     if status_now is not None and est != cur:
         stt = status_now.get(est, "available")
     vc, ve = H.qb_value(cur, season, c), H.qb_value(est, season, c)
@@ -184,3 +189,64 @@ def team_features(H, season, c, team, horizons, qrate, orate, half_life, current
                 for u in past}
         out[h] = (q - emb, *(miss[u] - (past[u][0] / past[u][1] if past[u][1] else 0.0) for u in ("off", "def")))
     return out
+
+
+# ---- live use
+
+SLEEPER_TEAM = {"LAR": "LA"}
+SLEEPER_RESERVE = {"IR", "PUP", "NFI", "Sus", "DNR", "COV"}
+
+
+def live_status(con, H, season, c):
+    """Current status from the newest Sleeper snapshot plus this week's official report.
+    Returns ({team: {gsis: 'reserve'|'out'}}, {team: [(gsis, name, injury_status, body part)] QBs in depth order},
+    {team: gsis ids with the team}, snapshot time)."""
+    snap = con.execute("SELECT MAX(fetched_at) FROM injury_status_snapshot").fetchone()[0]
+    ids = dict(con.execute("SELECT sleeper_id, gsis_id FROM rosters_weekly WHERE season=? AND sleeper_id IS NOT NULL "
+                           "AND gsis_id IS NOT NULL ORDER BY week", (season,)).fetchall())
+    ids = {str(k).split(".")[0]: v for k, v in ids.items()}
+    status, qbs, members = defaultdict(dict), defaultdict(list), defaultdict(set)
+    for r in con.execute("SELECT * FROM injury_status_snapshot WHERE fetched_at=? ORDER BY depth_chart_order", (snap,)):
+        team = SLEEPER_TEAM.get(r["team"], r["team"])
+        gsis = (r["gsis_id"] or "").strip() or ids.get(str(r["sleeper_id"]))
+        s = r["injury_status"]
+        if gsis:
+            members[team].add(gsis)
+        # Sleeper also shows "Out" for healthy players a coach left inactive; that is not an injury absence.
+        if gsis and s in SLEEPER_RESERVE:
+            status[team][gsis] = "reserve"
+        elif gsis and s in ("Out", "Doubtful") and r["injury_body_part"] != "Coach's Decision":
+            status[team][gsis] = "out"
+        if r["position"] == "QB" and r["depth_chart_order"] is not None:
+            qbs[team].append((gsis, r["full_name"], s, r["injury_body_part"]))
+    for (s, w, team), d in list(H.status.items()):
+        if (s, w) == (season, c):
+            for i, v in d.items():
+                status[team].setdefault(i, v)
+    return status, qbs, members, snap
+
+
+def live_adjustments(con, H, season, c, teams, horizons, half_life, live):
+    """Points per (team, week) from quarterback availability, and a row per team explaining them.
+    Missing regulars are listed but carry no points: the backtest found no gain from them."""
+    rates = {(r["status"], HBUCKETS.index(tuple(r["weeks_ahead"]))): (r["rate"], r["n"]) for r in live["qb_return_rates"]}
+    status, qbs, members, snap = live_status(con, H, season, c)
+    names = dict(con.execute("SELECT gsis_id, display_name FROM players").fetchall())
+    adj, rows = {}, []
+    for t in teams:
+        cur = H.starters.get((season, c, t))
+        if cur is None or cur in status[t]:      # this week's game not played, or its starter is now out
+            cur = next((g for g, *_ in qbs[t] if g and g not in status[t]), cur)
+        cur, est, _ = H.qb_state(season, c, t, cur, members[t])
+        tf = team_features(H, season, c, t, horizons, rates, {}, half_life, current_qb=cur, status_now=status[t],
+                           on_team=members[t])
+        for h in horizons:
+            adj[(t, c + h)] = live["qb_coefficient"] * tf[h][0]
+        flag = next(((s, b) for g, _, s, b in qbs[t] if g == cur and s), (None, None))
+        miss = sorted(((sh, u, i) for i, (sh, u) in H.shares(season, c, t).items() if i in status[t]), reverse=True)
+        rows.append({"team": t, "expected_starter": names.get(cur, cur), "starter_designation": flag[0], "starter_body_part": flag[1],
+                     "usual_starter": names.get(est, est), "usual_starter_status": "same" if est == cur else status[t].get(est, "available"),
+                     "points_by_week": {c + h: round(adj[(t, c + h)], 2) for h in horizons},
+                     "missing_regulars": [{"player": names.get(i, i), "unit": u, "usual_snap_share": round(sh, 2), "status": status[t][i]}
+                                          for sh, u, i in miss]})
+    return adj, rows, snap
