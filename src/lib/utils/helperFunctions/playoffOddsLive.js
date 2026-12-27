@@ -4,7 +4,7 @@
  * from leagueData.settings. Where the model does not cover a setting, the value is reported as null.
  */
 import archive from '$lib/data/yahooArchive.json';
-import { simulatePlayoffOdds, estimateVarianceComponents } from './playoffOdds';
+import { simulatePlayoffOdds, estimateVarianceComponents, titleBracket } from './playoffOdds';
 import { predictScores } from './predictOptimalScore';
 import { enumerateNextWeekScenarios } from './playoffScenarios';
 import { adjustWeeklyProjections } from './injuryAdjustment';
@@ -37,9 +37,10 @@ const sum = (arr) => (arr || []).reduce((s, x) => s + (Number(x) || 0), 0);
 /**
  * matchupsData: result of getLeagueMatchups(); leagueData: Sleeper league object;
  * nflState: Sleeper state; rosters: rostersData.rosters; players: playersInfo.players (optional);
- * injuryReport: response of /api/injury_report (optional; null when unavailable).
+ * injuryReport: response of /api/injury_report (optional; null when unavailable);
+ * winnersBracket: Sleeper's winners_bracket, needed once the regular season is over.
  */
-export const computeLivePlayoffOdds = ({ matchupsData, leagueData, nflState, rosters, players, injuryReport = null }) => {
+export const computeLivePlayoffOdds = ({ matchupsData, leagueData, nflState, rosters, players, injuryReport = null, winnersBracket = null }) => {
 	const settings = leagueData.settings || {};
 	const playoffStart = Number(settings.playoff_week_start);
 	const playoffTeams = Number(settings.playoff_teams);
@@ -110,12 +111,20 @@ export const computeLivePlayoffOdds = ({ matchupsData, leagueData, nflState, ros
 
 	// Only single-week rounds are modelled (round type 0). Other formats: playoff odds only.
 	const modelledPlayoffs = playoffTeams === 6 && roundType === 0;
+	// Once the regular season is over the real bracket decides who can still win. Without it the odds
+	// would replay finished playoff games, so show nothing instead.
+	const bracket = modelledPlayoffs && !remaining.length ? titleBracket(winnersBracket) : null;
+	if (modelledPlayoffs && !remaining.length && !bracket) {
+		return { ready: false, reason: 'The playoff bracket is not available from Sleeper right now.' };
+	}
+	if (bracket?.alive.length === 1) return { ready: false, reason: 'The champion has been decided, so there is nothing left to project.' };
 	const res = simulatePlayoffOdds({
 		teams: teamList, played, remaining,
 		playoffTeams: modelledPlayoffs ? 6 : playoffTeams,
 		sigma2, tau2, sims: SIMS, seed: 20261201 + currentWeek,
 		projections, projectionWeight: PROJECTION_WEIGHT,
 		playoffWeeks: [playoffStart, playoffStart + 1, playoffStart + 2],
+		bracket,
 	});
 
 	// Exact next-week scenarios from known facts: current records and next week's actual schedule.
@@ -127,7 +136,11 @@ export const computeLivePlayoffOdds = ({ matchupsData, leagueData, nflState, ros
 		modelledPlayoffs ? 6 : playoffTeams,
 	);
 
-	const rows = teamList.map((t) => ({ rosterID: t, ...res.get(t), scenario: scenarios?.perTeam.get(t) ?? null }));
+	// In the playoffs: 'alive', 'lost' (with the week it lost) or 'missed', straight from the bracket.
+	const playoff = (t) => !bracket ? null
+		: bracket.lostRound.has(t) ? { status: 'lost', week: playoffStart + bracket.lostRound.get(t) - 1 }
+		: { status: bracket.teams.includes(t) ? 'alive' : 'missed' };
+	const rows = teamList.map((t) => ({ rosterID: t, ...res.get(t), scenario: scenarios?.perTeam.get(t) ?? null, playoff: playoff(t) }));
 	rows.sort((x, y) => (y.pTitle ?? 0) - (x.pTitle ?? 0) || y.pPlayoffs - x.pPlayoffs);
 	return {
 		ready: true,
@@ -147,5 +160,7 @@ export const computeLivePlayoffOdds = ({ matchupsData, leagueData, nflState, ros
 		scenarioCombos: scenarios?.combos ?? null,
 		scenarioGames: scenarios?.games ?? null,
 		finalPairs: res.finalPairs,
+		inPlayoffs: Boolean(bracket),
+		finalSet: bracket?.alive.length === 2,
 	};
 };
