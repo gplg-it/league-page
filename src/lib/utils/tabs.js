@@ -44,6 +44,11 @@ export const tabs = [
         key: 'league_info',
         children: [
             {
+                icon: 'stadium',
+                label: 'Title Game',
+                dest: '/championship',
+            },
+            {
                 icon: 'storage',
                 label: 'Rosters',
                 dest: '/rosters',
