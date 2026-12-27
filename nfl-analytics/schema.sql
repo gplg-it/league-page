@@ -51,8 +51,23 @@ CREATE TABLE IF NOT EXISTS rosters_weekly (        -- loaded: nflverse roster_we
   season INTEGER, week INTEGER, game_type TEXT, team TEXT, gsis_id TEXT,
   full_name TEXT, position TEXT, depth_chart_position TEXT, jersey_number TEXT,
   status TEXT, status_description_abbr TEXT, years_exp INTEGER, sleeper_id TEXT,
-  snapshot_id INTEGER,
-  PRIMARY KEY (season, week, team, gsis_id)
+  pfr_id TEXT, snapshot_id INTEGER
+);  -- no primary key: before 2016 a player can have several rows in one week; every published row is kept
+CREATE INDEX IF NOT EXISTS ix_rost ON rosters_weekly(season, week, team);
+
+CREATE TABLE IF NOT EXISTS snap_counts (           -- loaded: nflverse snap_counts_<season>.csv (2013-present)
+  game_id TEXT, season INTEGER, game_type TEXT, week INTEGER, player TEXT, pfr_player_id TEXT,
+  position TEXT, team TEXT, opponent TEXT, offense_snaps REAL, offense_pct REAL,
+  defense_snaps REAL, defense_pct REAL, st_snaps REAL, st_pct REAL, snapshot_id INTEGER
+);
+CREATE INDEX IF NOT EXISTS ix_snap ON snap_counts(season, week, team);
+
+CREATE TABLE IF NOT EXISTS game_weather (          -- loaded: gamebook weather text carried in nflverse play-by-play
+  game_id TEXT PRIMARY KEY, season INTEGER, weather_text TEXT,
+  text_temp_f REAL, text_humidity REAL, text_wind_mph REAL,  -- parsed from weather_text, NULL if absent
+  precipitation INTEGER,                           -- 1 if the text names rain/snow/sleet/drizzle/showers (see weather.py)
+  pbp_temp REAL, pbp_wind REAL, pbp_home_score INTEGER, pbp_away_score INTEGER,
+  snapshot_id INTEGER
 );
 
 CREATE TABLE IF NOT EXISTS injuries (              -- loaded: nflverse injuries_<season>.csv (official weekly reports)
@@ -70,11 +85,34 @@ CREATE TABLE IF NOT EXISTS injury_status_snapshot ( -- loaded: Sleeper /v1/playe
 );
 
 -- depth_charts, team_stats_week, player_stats_week: loaded by build_db.py with every column
--- exactly as nflverse publishes it, plus snapshot_id (column lists in DATA_DICTIONARY.md).
+-- exactly as nflverse publishes it, plus snapshot_id. From 2025 depth charts are timestamped; a team's chart
+-- is stored only when it differs from that team's previous one, so no change is lost.
+
+-- First quarterback to drop back for each team, from play-by-play. The schedule file's starter columns are
+-- wrong in some games (see data_audit), so the model takes the starter from here once a game is played.
+CREATE TABLE IF NOT EXISTS qb_first_dropback (     -- loaded: nflverse play_by_play_<season>.csv.gz
+  game_id TEXT, season INTEGER, team TEXT, qb_id TEXT, qb_name TEXT, snapshot_id INTEGER,
+  PRIMARY KEY (game_id, team)
+);
 
 CREATE TABLE IF NOT EXISTS weather_forecast (      -- loaded when a forecast source is reachable; empty otherwise
   game_id TEXT, fetched_at TEXT, source_url TEXT, kickoff_temp_f REAL,
-  wind_mph REAL, precip_prob REAL, conditions TEXT, snapshot_id INTEGER
+  wind_mph REAL, precip_prob REAL, conditions TEXT, snapshot_id INTEGER,
+  station TEXT, product TEXT, issued_utc TEXT, valid_utc TEXT
+);
+
+-- Betting lines as they stood at each fetch, so line movement is kept (games.spread_line holds only the latest).
+CREATE TABLE IF NOT EXISTS line_snapshot (
+  fetched_at TEXT, game_id TEXT, spread_line REAL, total_line REAL,
+  home_moneyline REAL, away_moneyline REAL, snapshot_id INTEGER, PRIMARY KEY (fetched_at, game_id)
+);
+
+CREATE TABLE IF NOT EXISTS data_audit (            -- derived: accuracy and coverage checks (audit_history.py)
+  run_at TEXT, check_name TEXT, season INTEGER, compared INTEGER, mismatches INTEGER, detail TEXT
+);
+
+CREATE TABLE IF NOT EXISTS team_adjustment (       -- derived: availability adjustment applied per team and week
+  run_id INTEGER, team TEXT, week INTEGER, qb_points REAL, injury_points REAL, detail TEXT
 );
 
 CREATE TABLE IF NOT EXISTS model_run (             -- derived: one row per simulation run

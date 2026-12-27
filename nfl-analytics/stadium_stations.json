@@ -1,0 +1,10 @@
+{
+ "note": "NOAA weather station used for each stadium that is outdoors or has a retractable roof. Chosen as a nearby airport, then checked by weather.py --verify, which compares the station's hourly record at kickoff with the gamebook temperature. Results are in the data_audit table.",
+ "stations": {
+  "ATL97": "KATL", "BAL00": "KBWI", "BOS00": "KOWD", "BUF00": "KBUF", "CAR00": "KCLT", "CHI98": "KMDW",
+  "CIN00": "KLUK", "CLE00": "KBKL", "DAL00": "KGKY", "DEN00": "KDEN", "GNB00": "KGRB", "HOU00": "KHOU",
+  "IND00": "KIND", "JAX00": "KJAX", "KAN00": "KMKC", "MIA00": "KOPF", "NAS00": "KBNA", "NYC01": "KTEB",
+  "PHI00": "KPHL", "PHO00": "KPHX", "PIT00": "KAGC", "SEA00": "KBFI", "SFO01": "KNUQ", "TAM00": "KTPA",
+  "WAS00": "KADW"
+ }
+}
