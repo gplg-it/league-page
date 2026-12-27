@@ -111,8 +111,9 @@ def main():
     c = cur_week or max(g["week"] for g in played)
     last_week = max(g["week"] for g in games)
     H = features.History(con, a.season, a.season)
+    # Week c itself is included for its unplayed games that have no posted line.
     R["adj"], avail, snap = features.live_adjustments(
-        con, H, a.season, c, teams, range(1, last_week + 5 - c), p["half_life_weeks"], live)
+        con, H, a.season, c, teams, range(0, last_week + 5 - c), p["half_life_weeks"], live)
     sim = lambda r: model.simulate(season, [data.outcome(g) for g in played], future, r, p, n_sims=a.sims, seed=a.season)
     res = sim(R)
     base = sim({k: v for k, v in R.items() if k != "adj"})  # same random draws without the availability adjustment

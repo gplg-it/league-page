@@ -90,7 +90,7 @@ def main():
             continue
         des = f"{r['starter_designation']} ({r['starter_body_part']})" if r["starter_designation"] else ""
         usual = "" if r["usual_starter_status"] == "same" else f"{r['usual_starter']} ({r['usual_starter_status']})"
-        w(f"| {r['team']} | {r['expected_starter']} | {des} | {usual} | {v[0]:+.1f} | {v[-1]:+.1f} |")
+        w(f"| {r['team']} | {r['expected_starter']} | {des} | {usual} | {v[1]:+.1f} | {v[-1]:+.1f} |")
     w("")
     w("Effect on the odds (same simulated seasons with and without the adjustment):")
     w("")

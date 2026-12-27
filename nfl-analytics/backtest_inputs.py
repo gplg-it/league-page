@@ -2,8 +2,8 @@
 
 For every season and every snapshot week c (6-16) teams are rated with the live model's settings on games
 through week c. Games of week c+1 and later (playoffs included) are then predicted from the ratings, first
-alone (baseline) and then with each candidate input. Coefficients for a season are fitted only on the other
-seasons. The same game is predicted from several snapshots, so comparisons are made season by season.
+alone (baseline) and then with each candidate input. Coefficients and return rates for a season are fitted only
+on the other seasons. The same game is predicted from several snapshots, so comparisons are made season by season.
 
 Rule, fixed before the results were seen: an input is adopted when its held-out log loss is lower than the
 baseline's over all seasons pooled, lower in more than half of the seasons, and the mean seasonal gain is at
@@ -29,6 +29,8 @@ import run_weekly
 
 SNAPSHOTS = range(6, 17)
 INDOOR = {"dome", "closed"}
+QB_STATUS = ("available", "out", "reserve")
+MISS_STATUS = ("out", "reserve")
 # candidate -> columns added to the baseline
 CANDIDATES = {
     "Starting quarterback": ["qb"],
@@ -77,7 +79,7 @@ def weather_features(g, W, mu):
 
 
 def season_rows(args):
-    db, season, rates_by_season = args
+    db, season = args
     con = data.connect(db)
     H = F.History(con, max(season, 2002), season)
     W = weather_table(con)
@@ -85,21 +87,34 @@ def season_rows(args):
     games = data.season_games(con, season, include_post=True)
     reg = [g for g in games if g["game_type"] == "REG"]
     teams = [t for t, _, _ in data.season_teams(con, season, reg)]
-    qrate, orate = rates_by_season
     rows = []
     for c in SNAPSHOTS:
         played = [g for g in reg if g["week"] <= c and g["result"] is not None]
         R = model.build_ratings(played, played, teams, p)
         fut = [g for g in games if g["week"] > c and g["result"] is not None]
-        hz = sorted({g["week"] - c for g in fut})
-        tf = {t: F.team_features(H, season, c, t, hz, qrate, orate, p["half_life_weeks"]) for t in teams}
+        tc = {t: F.team_components(H, season, c, t, p["half_life_weeks"]) for t in teams}
         for g in fut:
             mu, _ = model.game_mu(dict(g, use_line=False), R, p)
-            h, a = tf[g["home_team"]][g["week"] - c], tf[g["away_team"]][g["week"] - c]
+            h, a = tc[g["home_team"]], tc[g["away_team"]]
+            back = lambda s: sum(k * x["qb_return"][1] for k, x in ((1, h), (-1, a)) if x["qb_return"] and x["qb_return"][0] == s)
             rows.append({"season": season, "c": c, "game_id": g["game_id"], "h": g["week"] - c, "mu": mu,
-                         "y": g["result"], "qb": h[0] - a[0], "off": h[1] - a[1], "def": h[2] - a[2],
+                         "y": g["result"], "bucket": F.bucket(g["week"] - c), "qb_now": h["qb_now"] - a["qb_now"],
+                         **{f"qb_{s}": back(s) for s in QB_STATUS},
+                         **{f"{u}_past": h["past"][u] - a["past"][u] for u in ("off", "def")},
+                         **{f"{u}_{s}": h["miss"][u][s] - a["miss"][u][s] for u in ("off", "def") for s in MISS_STATUS},
                          **weather_features(g, W, mu)})
-    return rows
+    # Injury reports start in 2009 and snap counts in 2013; return rates are counted from 2013.
+    return rows, (F.persistence(H, {season}) if season >= 2013 else None)
+
+
+def apply_rates(d, qrate, orate):
+    """Fill the availability columns using the given return rates."""
+    rate = lambda R, s: d["bucket"].map(lambda b: R.get((s, b), (0.0, 0))[0])
+    d = d.copy()
+    d["qb"] = d.qb_now + sum(rate(qrate, s) * d[f"qb_{s}"] for s in QB_STATUS)
+    for u in ("off", "def"):
+        d[u] = sum(rate(orate, s) * d[f"{u}_{s}"] for s in MISS_STATUS) - d[f"{u}_past"]
+    return d
 
 
 def fit(X, mu, y, s):
@@ -109,12 +124,15 @@ def fit(X, mu, y, s):
     return minimize(f, np.zeros(X.shape[1]), method="BFGS").x
 
 
-def loso(d, cols, s):
-    d = d[d.y != 0]
+def loso(folds, first, cols, s):
+    """folds[z] holds every row with return rates counted without season z; folds[None] uses all seasons."""
+    keep = lambda d: d[(d.y != 0) & (d.season >= first)]
+    d = keep(folds[None])
     seasons = sorted(d.season.unique())
     rows, coefs = [], []
     for z in seasons:
-        tr, te = d[d.season != z], d[d.season == z]
+        dz = keep(folds[z])
+        tr, te = dz[dz.season != z], dz[dz.season == z]
         b = fit(tr[cols].to_numpy(float), tr.mu.to_numpy(), tr.y.to_numpy(), s)
         sg = np.sign(te.y.to_numpy())
         base = -log_ndtr(sg * te.mu.to_numpy() / s)
@@ -144,21 +162,21 @@ def main():
     ap.add_argument("--live", help="write the settings the weekly run uses (availability.json)")
     ap.add_argument("--rows", help="also save the prediction rows (CSV)")
     a = ap.parse_args()
-    con = data.connect(a.db)
-    H = F.History(con, 2009, a.last)
-    # How long absences last, from all seasons with injury reports and snap counts.
-    qrate, orate = F.persistence(H, set(range(2013, a.last + 1)))
+    seasons = range(2002, a.last + 1)
     with ProcessPoolExecutor(4) as ex:
-        rows = [r for part in ex.map(season_rows, [(a.db, s, (qrate, orate)) for s in range(2002, a.last + 1)]) for r in part]
-    d = pd.DataFrame(rows)
+        parts = dict(zip(seasons, ex.map(season_rows, [(a.db, s) for s in seasons])))
+    raw = pd.DataFrame([r for rows, _ in parts.values() for r in rows])
+    rates_without = lambda z: [F.rates([p[i] for y, (_, p) in parts.items() if p and y != z]) for i in (0, 1)]
+    folds = {z: apply_rates(raw, *rates_without(z)) for z in [None, *seasons]}
+    qrate, orate = rates_without(None)   # all seasons: for the live settings only
     if a.rows:
-        d.to_csv(a.rows, index=False)
+        folds[None].to_csv(a.rows, index=False)
     p = run_weekly.load_params()
     s = math.sqrt(p["sigma"] ** 2 + 2 * p["tau"] ** 2)
     results = {}
     for name, cols in CANDIDATES.items():
         first = 2013 if {"off", "def"} & set(cols) else 2009 if "qb" in cols else 2002
-        results[name] = loso(d[d.season >= first], cols, s)
+        results[name] = loso(folds, first, cols, s)
         r = results[name]
         print(f"{name:46s} {r['first']}-{r['last']} {r['log_loss_base']:.4f} -> {r['log_loss_new']:.4f} "
               f"better {r['seasons_better']}/{r['seasons']} z {r['z']:+.2f} {'ADOPT' if r['adopted'] else '-'} "

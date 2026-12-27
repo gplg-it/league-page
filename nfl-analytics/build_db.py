@@ -172,6 +172,20 @@ def load_sleeper(con, url, sha, dest, fetched_at):
     return replace_rows(con, "injury_status_snapshot", df, "fetched_at=?", (fetched_at,))
 
 
+def migrate(con):
+    """Bring a database made with an earlier schema up to date. CREATE TABLE IF NOT EXISTS leaves old tables as they were."""
+    cols = lambda t: {r[1] for r in con.execute(f"PRAGMA table_info({t})")}
+    if cols("rosters_weekly") and "pfr_id" not in cols("rosters_weekly"):
+        # Its primary key had dropped rows, so the table is rebuilt and its files downloaded again.
+        con.execute("DROP TABLE rosters_weekly")
+        con.execute("UPDATE source_snapshot SET note=NULL WHERE source_name='nflverse_rosters_weekly'")
+    if cols("weather_forecast"):
+        for c in ("station", "product", "issued_utc", "valid_utc"):
+            if c not in cols("weather_forecast"):
+                con.execute(f"ALTER TABLE weather_forecast ADD COLUMN {c} TEXT")
+    con.commit()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", default=os.path.join(HERE, "nfl_analytics.sqlite"))
@@ -183,6 +197,7 @@ def main():
     os.makedirs(a.raw_dir, exist_ok=True)
 
     con = sqlite3.connect(a.db)
+    migrate(con)
     con.executescript(open(os.path.join(HERE, "schema.sql")).read())
     have = set() if a.refresh_history else {r[0] for r in con.execute("SELECT url FROM source_snapshot WHERE note='final'")}
     todo = sources(a.season, a.history or a.refresh_history, have)

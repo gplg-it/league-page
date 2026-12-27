@@ -255,7 +255,7 @@ def simulate(season, played_outcomes, future, R, p, n_sims=10000, seed=7, n_seed
     rating = np.array([R["blended"][t] for t in teams])
     hfa = R["hfa"]
     adj = R.get("adj", {})
-    last_week = max([g["week"] for g in future] or [0])
+    last_week = max(g["week"] for g in season.games)
     # strength in each playoff round: wild card, divisional, conference championship, Super Bowl
     by_round = [rating + np.array([adj.get((t, last_week + k), 0.0) for t in teams]) for k in (1, 2, 3, 4)]
     for _ in range(n_sims):

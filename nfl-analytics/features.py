@@ -130,9 +130,8 @@ class History:
 
 
 def persistence(H, seasons, cmin=4, cmax=17):
-    """Observed frequencies, by how many weeks ahead:
-    qb[(status, bucket)]  -> share of times the established starter is back starting
-    out[(status, bucket)] -> share of times a missing regular is still missing."""
+    """Counts [happened, chances] by (status, weeks-ahead bucket): the established quarterback starting again,
+    and a missing regular still missing."""
     q, o = defaultdict(lambda: [0, 0]), defaultdict(lambda: [0, 0])
     for (s, team), weeks in H.team_weeks.items():
         if s not in seasons:
@@ -154,41 +153,54 @@ def persistence(H, seasons, cmin=4, cmax=17):
                         k = (now[i], bucket(w - c))
                         o[k][0] += i in H.missing(s, w, team)
                         o[k][1] += 1
-    rate = lambda d: {k: (a / n, n) for k, (a, n) in d.items() if n}
-    return rate(q), rate(o)
+    return dict(q), dict(o)
 
 
-def team_features(H, season, c, team, horizons, qrate, orate, half_life, current_qb=None, status_now=None,
-                  on_team=None):
-    """{h: (qb_delta, off_delta, def_delta)}. Positive qb_delta: better quarterback than the rating reflects.
-    Positive off/def_delta: more regular snaps missing than the rating reflects."""
+def rates(counts):
+    """Add up count dictionaries from several seasons: {(status, bucket): (rate, n)}."""
+    tot = defaultdict(lambda: [0, 0])
+    for d in counts:
+        for k, (a, n) in d.items():
+            tot[k][0] += a
+            tot[k][1] += n
+    return {k: (a / n, n) for k, (a, n) in tot.items() if n}
+
+
+def team_components(H, season, c, team, half_life, current_qb=None, status_now=None, on_team=None):
+    """What is known at the snapshot, before any return rate is applied:
+    qb_now    current starter's value minus the value the rating already reflects
+    qb_return (status, extra value if the established starter comes back), or None when he is starting
+    past      {unit: average regular snap share missing in the games behind the rating}
+    miss      {unit: {status: regular snap share missing now}}"""
     cur, est, stt = H.qb_state(season, c, team, current_qb, on_team)
     if status_now is not None and est != cur:
         stt = status_now.get(est, "available")
-    vc, ve = H.qb_value(cur, season, c), H.qb_value(est, season, c)
-    emb = H.qb_embedded(season, c, team, half_life)
+    vc = H.qb_value(cur, season, c)
     sh = H.shares(season, c, team)
     now = status_now if status_now is not None else H.missing(season, c, team)
-    past = {"off": [0.0, 0.0], "def": [0.0, 0.0]}
+    past, wt = {"off": 0.0, "def": 0.0}, 0.0
     for w in H.team_weeks.get((season, team), []):
         if w > c:
             continue
         k, m = 0.5 ** ((c - w) / half_life), H.missing(season, w, team)
-        for u in past:
-            past[u][0] += k * sum(s for i, (s, uu) in sh.items() if uu == u and i in m)
-            past[u][1] += k
-    out = {}
-    for h in horizons:
-        b = bucket(h)
-        if est == cur:
-            q = vc
-        else:
-            r = qrate.get((stt, b), (0.0, 0))[0]
-            q = r * ve + (1 - r) * vc
-        miss = {u: sum(s * orate.get((now[i], b), (0.0, 0))[0] for i, (s, uu) in sh.items() if uu == u and i in now)
-                for u in past}
-        out[h] = (q - emb, *(miss[u] - (past[u][0] / past[u][1] if past[u][1] else 0.0) for u in ("off", "def")))
-    return out
+        wt += k
+        for i, (s, u) in sh.items():
+            past[u] += k * s * (i in m)
+    miss = {u: {"out": 0.0, "reserve": 0.0} for u in past}
+    for i, (s, u) in sh.items():
+        if i in now:
+            miss[u][now[i]] += s
+    return {"qb_now": vc - H.qb_embedded(season, c, team, half_life),
+            "qb_return": None if est == cur else (stt, H.qb_value(est, season, c) - vc),
+            "past": {u: v / wt if wt else 0.0 for u, v in past.items()}, "miss": miss}
+
+
+def qb_delta(comp, h, qrate):
+    """Expected quarterback value h weeks ahead, relative to the rating. This week (h = 0) nobody listed returns."""
+    if comp["qb_return"] is None or h == 0:
+        return comp["qb_now"]
+    status, gain = comp["qb_return"]
+    return comp["qb_now"] + qrate.get((status, bucket(h)), (0.0, 0))[0] * gain
 
 
 # ---- live use
@@ -229,7 +241,7 @@ def live_status(con, H, season, c):
 def live_adjustments(con, H, season, c, teams, horizons, half_life, live):
     """Points per (team, week) from quarterback availability, and a row per team explaining them.
     Missing regulars are listed but carry no points: the backtest found no gain from them."""
-    rates = {(r["status"], HBUCKETS.index(tuple(r["weeks_ahead"]))): (r["rate"], r["n"]) for r in live["qb_return_rates"]}
+    qrate = {(r["status"], HBUCKETS.index(tuple(r["weeks_ahead"]))): (r["rate"], r["n"]) for r in live["qb_return_rates"]}
     status, qbs, members, snap = live_status(con, H, season, c)
     names = dict(con.execute("SELECT gsis_id, display_name FROM players").fetchall())
     adj, rows = {}, []
@@ -238,10 +250,9 @@ def live_adjustments(con, H, season, c, teams, horizons, half_life, live):
         if cur is None or cur in status[t]:      # this week's game not played, or its starter is now out
             cur = next((g for g, *_ in qbs[t] if g and g not in status[t]), cur)
         cur, est, _ = H.qb_state(season, c, t, cur, members[t])
-        tf = team_features(H, season, c, t, horizons, rates, {}, half_life, current_qb=cur, status_now=status[t],
-                           on_team=members[t])
+        comp = team_components(H, season, c, t, half_life, cur, status[t], members[t])
         for h in horizons:
-            adj[(t, c + h)] = live["qb_coefficient"] * tf[h][0]
+            adj[(t, c + h)] = live["qb_coefficient"] * qb_delta(comp, h, qrate)
         flag = next(((s, b) for g, _, s, b in qbs[t] if g == cur and s), (None, None))
         miss = sorted(((sh, u, i) for i, (sh, u) in H.shares(season, c, t).items() if i in status[t]), reverse=True)
         rows.append({"team": t, "expected_starter": names.get(cur, cur), "starter_designation": flag[0], "starter_body_part": flag[1],
