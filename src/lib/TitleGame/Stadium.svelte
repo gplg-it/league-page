@@ -1,6 +1,6 @@
 <script>
 	// The broadcast shot: night-game footage, both scores in frame, and the field below.
-	import { onMount } from 'svelte';
+	import { onDestroy, onMount } from 'svelte';
 	import Field from './Field.svelte';
 	import { teamInfo, statusText, leadText } from './teams';
 
@@ -16,14 +16,16 @@
 	/* A big play cuts to game footage for a few seconds. */
 	let play = $state(null);
 	let seen = 0;
+	let cutBack;
 	$effect(() => {
 		const hit = latest?.find((e) => e.gameKey === game.key && e.delta >= 3);
 		if (!hit || hit.id <= seen) return;
 		seen = hit.id;
 		play = hit;
-		const t = setTimeout(() => (play = null), 7000);
-		return () => clearTimeout(t);
+		clearTimeout(cutBack);
+		cutBack = setTimeout(() => (play = null), 7000);
 	});
+	onDestroy(() => clearTimeout(cutBack));
 
 	// The footage stays a still picture for visitors who ask for reduced motion.
 	let moving = $state(false);
@@ -55,7 +57,7 @@
 				{#if info.manager && info.manager !== info.name}<p>{info.manager}</p>{/if}
 			</div>
 		</div>
-		<div class="score" aria-label="{info.name} {side.points.toFixed(2)} points">{Math.trunc(side.points)}<small>.{side.points.toFixed(2).split('.')[1]}</small></div>
+		<div class="score" aria-label="{info.name} {side.points.toFixed(2)} points">{side.points.toFixed(2).split('.')[0]}<small>.{side.points.toFixed(2).split('.')[1]}</small></div>
 		<div class="slots" aria-hidden="true">{#each side.starters as s}<i class={s.phase}></i>{/each}</div>
 		<p class="note">{sideNote(side)}</p>
 	</div>

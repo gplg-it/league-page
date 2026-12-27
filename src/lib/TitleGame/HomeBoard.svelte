@@ -14,6 +14,7 @@
 {#if view}
 	<section class="band" aria-label={title}>
 		<div class="head"><h2>{title}</h2><a href="/championship">Watch live scoring</a></div>
+		{#if $titleGame.stale}<p class="stale">Sleeper is not responding. These scores are from {new Date($titleGame.updatedAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}.</p>{/if}
 		<div class="games" class:final={view.stage === 'final'}>
 			{#each view.games as g (g.key)}<SideField game={g} teamManagers={$titleGame.teamManagers} title={KIND_TITLES[g.kind]} />{/each}
 		</div>
@@ -27,6 +28,7 @@
 	a { padding: 12px 18px; font-weight: 600; color: #0a0e0c; background: #fff; border-radius: 4px; text-decoration: none; }
 	a:hover { background: #dfe6e2; }
 	a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+	.stale { margin: 0 0 14px; padding: 9px 14px; font-size: 0.9rem; color: #0a0e0c; background: #ffb52e; border-radius: 4px; }
 	.games { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; }
 	@media (min-width: 720px) { .games.final { grid-template-columns: 1.7fr 1fr; } }
 </style>
