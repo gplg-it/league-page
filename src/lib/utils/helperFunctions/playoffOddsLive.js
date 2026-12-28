@@ -4,7 +4,7 @@
  * from leagueData.settings. Where the model does not cover a setting, the value is reported as null.
  */
 import archive from '$lib/data/yahooArchive.json';
-import { simulatePlayoffOdds, estimateVarianceComponents, titleBracket } from './playoffOdds';
+import { simulatePlayoffOdds, estimateVarianceComponents, titleBracket, liveLineup } from './playoffOdds';
 import { predictScores } from './predictOptimalScore';
 import { enumerateNextWeekScenarios } from './playoffScenarios';
 import { adjustWeeklyProjections } from './injuryAdjustment';
@@ -38,16 +38,18 @@ const sum = (arr) => (arr || []).reduce((s, x) => s + (Number(x) || 0), 0);
  * matchupsData: result of getLeagueMatchups(); leagueData: Sleeper league object;
  * nflState: Sleeper state; rosters: rostersData.rosters; players: playersInfo.players (optional);
  * injuryReport: response of /api/injury_report (optional; null when unavailable);
- * winnersBracket: Sleeper's winners_bracket, needed once the regular season is over.
+ * winnersBracket: Sleeper's winners_bracket, needed once the regular season is over;
+ * liveView: the scoreboard's view of the playoff week under way (titleGameLive.js), so the odds follow the same scores.
  */
-export const computeLivePlayoffOdds = ({ matchupsData, leagueData, nflState, rosters, players, injuryReport = null, winnersBracket = null }) => {
+export const computeLivePlayoffOdds = ({ matchupsData, leagueData, nflState, rosters, players, injuryReport = null, winnersBracket = null, liveView = null }) => {
 	const settings = leagueData.settings || {};
 	const playoffStart = Number(settings.playoff_week_start);
 	const playoffTeams = Number(settings.playoff_teams);
 	const roundType = Number(settings.playoff_round_type || 0);
 	const regularWeeks = playoffStart - 1;
 
-	// Weeks before the current NFL week are complete; the current week is simulated in full.
+	// Weeks before the current NFL week are complete. A regular-season week under way is simulated in full;
+	// in a playoff week the points already scored count (see liveView below).
 	let currentWeek = Number(nflState.week) || 1;
 	if (nflState.season_type === 'post' || leagueData.status === 'complete') currentWeek = regularWeeks + 1;
 
@@ -118,13 +120,25 @@ export const computeLivePlayoffOdds = ({ matchupsData, leagueData, nflState, ros
 		return { ready: false, reason: 'The playoff bracket is not available from Sleeper right now.' };
 	}
 	if (bracket?.alive.length === 1) return { ready: false, reason: 'The champion has been decided, so there is nothing left to project.' };
+	// Undecided playoff games keep the points on the scoreboard; only what each lineup has left is drawn.
+	// Checked on 2024-2025 by scripts/backtest-live-playoff-odds.mjs.
+	const open = bracket ? (liveView?.games ?? []).filter((g) => g.winner == null && g.a.starters.length && g.b.starters.length) : [];
+	const live = open.length ? {
+		week: liveView.week,
+		teams: new Map(open.flatMap((g) => [g.a, g.b]).map((s) => [String(s.rosterID), liveLineup(s.points, s.starters.map((p) => ({
+			game: p.game,
+			projection: injuryReport && p.projection != null
+				? adjustWeeklyProjections({ [liveView.week]: { p: p.projection } }, p.pos, players?.[p.id]?.gs || injuryReport.sleeperToGsis?.[p.id], injuryReport)[liveView.week].p
+				: p.projection,
+		})))])),
+	} : null;
 	const res = simulatePlayoffOdds({
 		teams: teamList, played, remaining,
 		playoffTeams: modelledPlayoffs ? 6 : playoffTeams,
 		sigma2, tau2, sims: SIMS, seed: 20261201 + currentWeek,
 		projections, projectionWeight: PROJECTION_WEIGHT,
 		playoffWeeks: [playoffStart, playoffStart + 1, playoffStart + 2],
-		bracket,
+		bracket, live,
 	});
 
 	// Exact next-week scenarios from known facts: current records and next week's actual schedule.
@@ -161,6 +175,7 @@ export const computeLivePlayoffOdds = ({ matchupsData, leagueData, nflState, ros
 		scenarioGames: scenarios?.games ?? null,
 		finalPairs: res.finalPairs,
 		inPlayoffs: Boolean(bracket),
+		liveWeek: live?.week ?? null,
 		finalSet: bracket?.alive.length === 2,
 	};
 };

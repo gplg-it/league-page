@@ -42,7 +42,7 @@
 		if (s.loss && s.loss.out === half) return `Must win${s.win?.pf ? ', then points-for decides' : ''}`;
 		return 'Depends on other results';
 	};
-	const champRows = odds.ready && odds.titleModelled ? [...odds.rows].filter((r) => (r.pFinal ?? 0) > 0).sort((a, b) => b.pFinal - a.pFinal || b.pTitle - a.pTitle) : [];
+	const champRows = odds.ready && odds.titleModelled ? [...odds.rows].filter((r) => (odds.inPlayoffs ? r.playoff.status === 'alive' : (r.pFinal ?? 0) > 0)).sort((a, b) => b.pFinal - a.pFinal || b.pTitle - a.pTitle) : [];
 
 	const teamOf = (rosterID) => {
 		try { return getTeamFromTeamManagers(leagueTeamManagers, rosterID); } catch (e) { return { name: `Team ${rosterID}` }; }
@@ -296,12 +296,15 @@
 		{/if}
 
 		<p class="note">
-			Odds from 10,000 simulations of {odds.inPlayoffs ? 'the playoff games still to be decided' : 'the rest of the season and the playoff bracket'}, using results through week {odds.currentWeek - 1}.
+			Odds from 10,000 simulations of {odds.inPlayoffs ? 'the playoff games still to be decided' : 'the rest of the season and the playoff bracket'}, using results through week {(odds.liveWeek ?? odds.currentWeek) - 1}{odds.liveWeek ? ` and the week ${odds.liveWeek} scores so far` : ''}.
 			{#if odds.projectionWeight > 0}
 				Each team's expected score is {Math.round(odds.projectionWeight * 100)}% Sleeper's projection for its best possible lineup (scored with this league's settings) and {100 - Math.round(odds.projectionWeight * 100)}% its season scoring level, so the odds move as projections update.
 				On the 2024–2025 seasons this beat a scoring-average model for both game outcomes and playoff odds.
 			{:else}
 				Each team's scoring level is its average shrunk toward the league average.
+			{/if}
+			{#if odds.liveWeek}
+				In week {odds.liveWeek}, points already scored count in full and only what each lineup has left to play is simulated. Replayed on the 2024–2025 seasons, this called games better than pre-game odds at every stage of the week.
 			{/if}
 			{#if odds.injuryAdjusted}
 				Projections are adjusted for the official NFL injury report (Questionable and did-not-practice flags), fitted on the 2024–2025 seasons.

@@ -1,8 +1,7 @@
 <script>
 	// Scoreboard-style summary of the live playoff projections for the landing page.
-	// Reads the same simulation run as the Playoff Race panel (loadLivePlayoffOdds is shared).
-	import { onMount } from 'svelte';
-	import { loadLivePlayoffOdds } from '$lib/utils/helperFunctions/livePlayoffOddsLoader';
+	// Reads the same simulation run as the Playoff Race panel (livePlayoffOdds is shared).
+	import { livePlayoffOdds } from '$lib/utils/helperFunctions/livePlayoffOddsLoader';
 	import { getTeamFromTeamManagers, getAvatarFromTeamManagers } from '$lib/utils/helperFunctions/universalFunctions';
 
 	let board = null; // null while loading; { show: false } when there is nothing to project
@@ -14,9 +13,9 @@
 	// Playoff order: still in it, then beaten (latest first), then missed the playoffs.
 	const place = (t) => (t.playoff.status === 'alive' ? 0 : t.playoff.status === 'lost' ? 100 - t.playoff.week : 200);
 
-	onMount(async () => {
+	const build = ({ error, odds, leagueData, leagueTeamManagers }) => {
+		if (error) { board = { show: false }; return; }
 		try {
-			const { odds, leagueData, leagueTeamManagers } = await loadLivePlayoffOdds();
 			if (!odds.ready || leagueData.status === 'complete') { board = { show: false }; return; }
 			const name = (id) => { try { return getTeamFromTeamManagers(leagueTeamManagers, id)?.name; } catch (e) { return null; } };
 			const avatar = (id) => { try { return getAvatarFromTeamManagers(leagueTeamManagers, id); } catch (e) { return null; } };
@@ -70,6 +69,7 @@
 				cut: odds.inPlayoffs ? teams.filter((t) => t.playoff.status === 'alive').length : odds.playoffTeams,
 				week: odds.currentWeek,
 				through: odds.currentWeek - 1,
+				liveWeek: odds.liveWeek,
 				titleModelled: odds.titleModelled,
 				favorite: odds.titleModelled ? by('pTitle') : null,
 				topSeed: by('pTop'),
@@ -79,7 +79,9 @@
 		} catch (e) {
 			board = { show: false };
 		}
-	});
+	};
+	$: if ($livePlayoffOdds) build($livePlayoffOdds);
+	$: scoresAt = $livePlayoffOdds?.scoresAt ? new Date($livePlayoffOdds.scoresAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : null;
 
 	const tone = (p) => (p >= 0.9 ? 'hi' : p >= 0.5 ? 'mid' : p >= 0.1 ? 'low' : 'dim');
 	const SEGMENTS = 10;
@@ -90,7 +92,7 @@
 		<div class="scan" aria-hidden="true"></div>
 		<header>
 			<span class="live"><span class="led"></span>LIVE PROJECTIONS</span>
-			<span class="meta">WEEK {board.week} · 10,000 SIMS · RESULTS THROUGH WK {board.through}</span>
+			<span class="meta">WEEK {board.liveWeek ?? board.week} · 10,000 SIMS · {board.liveWeek ? `SCORES AS OF ${scoresAt}` : `RESULTS THROUGH WK ${board.through}`}</span>
 		</header>
 
 		<div class="headlines">
@@ -169,7 +171,7 @@
 			{/each}
 		</ol>
 
-		<p class="fine">{#if board.playoffs}Who is out comes from Sleeper's playoff bracket. Percentages come from 10,000 simulations of the games still to be decided; this week's games count once the week is over.{:else}Clinched, eliminated, must-win and IN/OUT come from every win/loss combination of this week's games (exact). Percentages come from 10,000 simulations: &gt;99.9% and &lt;0.1% mean nearly every or almost no simulation, not a mathematical lock.{/if}</p>
+		<p class="fine">{#if board.playoffs}Who is out comes from Sleeper's playoff bracket. Percentages come from 10,000 simulations of the games still to be decided{board.liveWeek ? ', starting from the points already scored this week' : ''}.{:else}Clinched, eliminated, must-win and IN/OUT come from every win/loss combination of this week's games (exact). Percentages come from 10,000 simulations: &gt;99.9% and &lt;0.1% mean nearly every or almost no simulation, not a mathematical lock.{/if}</p>
 		<a class="more" href="#playoff-race">{board.playoffs ? 'Title chances ↓' : 'Seed-by-seed odds and title chances ↓'}</a>
 	</section>
 {:else if board === null}
