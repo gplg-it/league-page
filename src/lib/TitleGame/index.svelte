@@ -4,26 +4,16 @@
 	import SideField from './SideField.svelte';
 	import LineupDuel from './LineupDuel.svelte';
 	import TaleOfTheTape from './TaleOfTheTape.svelte';
-	import { KIND_TITLES, teamInfo } from './teams';
+	import { KIND_TITLES, teamInfo, featuredGame, headingText, stakesText } from './teams';
 
 	let picked = $state(null);
 	let view = $derived($titleGame.view);
 	// Open on the title game, or on whichever semifinal is being played. Then stay put.
 	$effect(() => {
-		if (view && !view.games.some((g) => g.key === picked)) {
-			picked = (view.stage === 'final' ? null : view.games.find((g) => g.status === 'live')?.key) ?? view.games[0].key;
-		}
+		if (view && !view.games.some((g) => g.key === picked)) picked = featuredGame(view, null).key;
 	});
-	let main = $derived(view?.games.find((g) => g.key === picked) ?? view?.games[0]);
+	let main = $derived(view && featuredGame(view, picked));
 	let others = $derived(view?.games.filter((g) => g !== main) ?? []);
-
-	let heading = $derived(!main ? '' : main.kind === 'title' ? `${view.season} Championship` : KIND_TITLES[main.kind]);
-	let lead = $derived(!main ? '' : {
-		title: `Week ${view.week}, for the ${view.season} title.`,
-		third: `Week ${view.week}, for third place.`,
-		semi: `Week ${view.week}. The winner plays for the championship in week ${view.week + 1}; the loser plays for third.`,
-		early: `Week ${view.week}. The winner moves on to the semifinals.`,
-	}[main.kind]);
 
 	const time = (ms) => new Date(ms).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 	const teamName = (id) => teamInfo($titleGame.teamManagers, id).name;
@@ -42,7 +32,7 @@
 <div class="page">
 	{#if view}
 		{#key main.key}
-			<Stadium game={main} teamManagers={$titleGame.teamManagers} latest={$titleGame.latest} {heading} {lead} />
+			<Stadium game={main} teamManagers={$titleGame.teamManagers} latest={$titleGame.latest} heading={headingText(view, main)} lead={stakesText(view, main)} />
 		{/key}
 		<p class="updated" class:stale={$titleGame.stale}>
 			{#if $titleGame.stale}Sleeper is not responding. These scores are from {time($titleGame.updatedAt)}; trying again every 30 seconds.
