@@ -1,9 +1,7 @@
 <script>
 	import LinearProgress from '@smui/linear-progress';
 	import PlayoffOddsDisplay from './PlayoffOddsDisplay.svelte';
-	import { loadLivePlayoffOdds } from '$lib/utils/helperFunctions/livePlayoffOddsLoader';
-
-	const live = loadLivePlayoffOdds();
+	import { livePlayoffOdds } from '$lib/utils/helperFunctions/livePlayoffOddsLoader';
 </script>
 
 <style>
@@ -15,15 +13,15 @@
 	}
 </style>
 
-{#await live}
+{#if !$livePlayoffOdds}
 	<div class="loading">
 		<p>Simulating the rest of the season...</p>
 		<LinearProgress indeterminate />
 	</div>
-{:then { odds, leagueData, leagueTeamManagers }}
-	{#if leagueData.status != 'pre_draft'}
-		<PlayoffOddsDisplay {odds} {leagueData} {leagueTeamManagers} />
-	{/if}
-{:catch error}
-	<p>Playoff odds are unavailable right now: {error.message}</p>
-{/await}
+{:else if $livePlayoffOdds.error}
+	<p>Playoff odds are unavailable right now: {$livePlayoffOdds.error.message}</p>
+{:else if $livePlayoffOdds.leagueData.status != 'pre_draft'}
+	{#key $livePlayoffOdds.odds}
+		<PlayoffOddsDisplay odds={$livePlayoffOdds.odds} leagueData={$livePlayoffOdds.leagueData} leagueTeamManagers={$livePlayoffOdds.leagueTeamManagers} />
+	{/key}
+{/if}

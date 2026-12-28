@@ -41,10 +41,10 @@ const load = async () => {
 		fetchJSON(`${API}/scores/nfl/regular/${league.season}/${round.week}`),
 		getPlayers(),
 	]);
-	return { state: 'ready', teamManagers, view: buildTitleGame({ round, league, matchups, stats, scores, players }) };
+	return { state: 'ready', teamManagers, bracket, view: buildTitleGame({ round, league, matchups, stats, scores, players }) };
 };
 
-/** { state: 'loading' | 'ready' | 'waiting' | 'unsupported' | 'error', view, teamManagers, feed, latest, updatedAt, stale } */
+/** { state: 'loading' | 'ready' | 'waiting' | 'unsupported' | 'error', view, bracket, teamManagers, feed, latest, updatedAt, stale } */
 export const titleGame = readable({ state: 'loading' }, (set) => {
 	if (!browser) return;
 	let timer = null;

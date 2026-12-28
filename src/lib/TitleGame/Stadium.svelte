@@ -30,7 +30,7 @@
 	onDestroy(() => clearTimeout(cutBack));
 
 	// Stock footage for the mood, not the real play: a field goal for kickers, otherwise the next clip in the list.
-	let replay = $derived(play ? [play.player.pos === 'K' ? fieldGoalClip : heroVideos[play.id % heroVideos.length]] : []);
+	let replay = $derived(play ? [play.player.pos === 'K' || !heroVideos.length ? fieldGoalClip : heroVideos[play.id % heroVideos.length]] : []);
 
 	const sideNote = (s) => {
 		if (!s.live && !s.toPlay) return 'All starters done';
@@ -57,7 +57,7 @@
 {/snippet}
 
 <section class="stadium" aria-label={heading}>
-	<div class="shot" class:won={champion}><ClipRotation clips={heroVideos} position="50% 30%" /></div>
+	<div class="shot" class:won={champion}>{#if heroVideos.length}<ClipRotation clips={heroVideos} position="50% 30%" />{/if}</div>
 	{#if play}<div class="shot replay"><ClipRotation clips={replay} position="50% 30%" /></div>{/if}
 
 	<header>

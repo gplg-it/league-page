@@ -171,6 +171,43 @@ export const titleBracket = (rows) => {
 	return { games: list, teams: [...teams], alive: [...teams].filter((t) => !lostRound.has(t)), lostRound };
 };
 
+/** Share of an NFL game still to play. game: { phase, quarter, clock } as built by titleGame.js. */
+export const gameLeft = (game) => {
+	if (game?.phase === 'pre') return 1;
+	if (game?.phase !== 'live') return 0;
+	const quarter = String(game.quarter ?? '').toUpperCase();
+	if (quarter.includes('OT')) return 0;
+	const q = Number(quarter.match(/[1-4]/)?.[0]);
+	if (!q) return 0.5; // halftime, or in progress with no clock yet
+	const [min, sec] = String(game.clock ?? '').split(':').map(Number);
+	const inQuarter = Number.isFinite(min) ? Math.min(15, min + (sec || 0) / 60) : 7.5;
+	return ((4 - q) * 15 + inQuarter) / 60;
+};
+
+/**
+ * What a lineup can still add this week.
+ * starters: [{ game, projection }]. Returns { points, share, toCome }: share is the part of the lineup's
+ * projection not yet played (1 before the first kickoff, 0 when every starter is done), toCome the
+ * projected points in it. Without projections share counts players and toCome is null.
+ */
+export const liveLineup = (points, starters) => {
+	const left = starters.map((s) => gameLeft(s.game));
+	const proj = starters.map((s) => Math.max(0, Number(s.projection) || 0));
+	const total = proj.reduce((a, b) => a + b, 0);
+	// A starter with a game left but no projection would otherwise count as finished.
+	if (!total || starters.some((s, i) => left[i] > 0 && s.projection == null)) {
+		return { points, toCome: null, share: starters.length ? left.reduce((a, b) => a + b, 0) / starters.length : 0 };
+	}
+	const toCome = proj.reduce((a, p, i) => a + p * left[i], 0);
+	return { points, toCome, share: toCome / total };
+};
+
+/** Mean and spread of a team's final score in a week that has started. */
+export const liveScore = ({ points, toCome, share }, level, pw, sigma) => ({
+	mean: points + (toCome == null ? level * share : pw * toCome + (1 - pw) * level * share),
+	sd: sigma * Math.sqrt(share),
+});
+
 /**
  * Simulate the rest of the season and the playoffs.
  * opts: {
@@ -183,6 +220,8 @@ export const titleBracket = (rows) => {
  *   playoffWeeks:     optional [quarterfinalWeek, semifinalWeek, finalWeek] so playoff rounds can use projections
  *   bracket:          optional result of titleBracket() once the real bracket is set. Its pairings are used as they
  *                     are and its decided games are never replayed, so an eliminated team has no title odds.
+ *   live:             optional { week, teams: Map team -> liveLineup() } for a playoff week under way: points
+ *                     already scored are kept and only the rest of each lineup is drawn.
  * }
  * Returns Map team -> { pPlayoffs, pBye, pTitle, pFinal, level, avgSeed, pSeed[], pMiss, record,
  *   pNextWin, pTopNext, pTopNextIfWin, pTopNextIfLoss, pPlayoffsIfWin, pPlayoffsIfLoss },
@@ -191,7 +230,7 @@ export const titleBracket = (rows) => {
  */
 export const simulatePlayoffOdds = (opts) => {
 	const { teams, played, remaining, playoffTeams = 6, sigma2, tau2, lambda = 1, sims = 10000, seed = 12345,
-		projections = null, projectionWeight = 0, playoffWeeks = [], bracket = null } = opts;
+		projections = null, projectionWeight = 0, playoffWeeks = [], bracket = null, live = null } = opts;
 	const pw = Math.min(1, Math.max(0, projectionWeight || 0));
 	const projFor = (t, week) => {
 		if (!projections || !pw || week == null) return null;
@@ -230,6 +269,11 @@ export const simulatePlayoffOdds = (opts) => {
 			lv.set(t, e.level + Math.sqrt(e.postVar) * normal());
 		}
 		const draw = (t, week) => {
+			const now = live && live.week === week ? live.teams.get(t) : null;
+			if (now) {
+				const { mean, sd } = liveScore(now, lv.get(t), pw, sigma);
+				return mean + sd * normal();
+			}
 			const p = projFor(t, week);
 			const mean = p === null ? lv.get(t) : pw * p + (1 - pw) * lv.get(t);
 			return mean + sigma * normal();
