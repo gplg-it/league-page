@@ -10,8 +10,10 @@ export const enableBlog = false;
 // Each needs name.mp4 (1280 wide), name-sm.mp4 (854 wide, for phones) and name.jpg (still picture).
 // Record each clip's source and license in static/clips/LICENSES.md.
 // With heroVideos empty, the landing page plays the animated first-person helmet scene instead.
-export const heroVideos = ["42561", "42558", "2266", "42560", "42554", "34396408", "42559", "42562", "42563", "2258", "42564"];
-export const titleGameClips = ["42564", "42558", "42560", "42554", "42561", "42559", "42563"];
+// The order keeps shots of the same scene apart. Both pages play the whole list.
+export const heroVideos = ["42564", "2258", "42560", "2266", "42554", "34396408", "42559", "42562", "42561", "42563", "42558"];
+// Filmed in daylight: darkened on screen so the white text over them stays readable.
+export const daytimeClips = ["2258", "2266", "34396408"];
 // Shown when a kicker makes a big play.
 export const fieldGoalClip = "2266";
 

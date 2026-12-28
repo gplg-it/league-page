@@ -4,7 +4,8 @@
 	import { Transactions, PowerRankings, PlayoffOdds, HomePost} from '$lib/components';
 	import LandingBoard from '$lib/TitleGame/LandingBoard.svelte';
 	import { titleGame } from '$lib/utils/helperFunctions/titleGameLive';
-	import { titleGameClips } from '$lib/utils/leagueInfo';
+	import { heroVideos } from '$lib/utils/leagueInfo';
+	import { startIndex } from '$lib/clipOrder';
 	import ProjectionBoard from '$lib/PlayoffOdds/ProjectionBoard.svelte';
 	import { getAvatarFromTeamManagers, getTeamFromTeamManagers } from '$lib/utils/helperFunctions/universalFunctions';
 	import { goto } from '$app/navigation';
@@ -13,7 +14,9 @@
 	let HeroScene = $state(null);
 	let WeeklyRoast = $state(null);
 
+	let poster = $state(null);
 	onMount(async () => {
+		poster = heroVideos[startIndex(heroVideos)];
 		const roastMod = await import('$lib/WeeklyRoast/index.svelte');
 		WeeklyRoast = roastMod.default;
 	});
@@ -619,7 +622,7 @@
 		<LandingBoard />
 		<div class="introBand"><div class="heroInner">{@render intro()}</div></div>
 	{:else if waiting}
-		<div class="heroWrap heroWaiting" style:background-image="url(/clips/{titleGameClips[0]}.jpg)"></div>
+		<div class="heroWrap heroWaiting" style:background-image={poster && `linear-gradient(rgba(5, 7, 6, 0.45), rgba(5, 7, 6, 0.45)), url(/clips/${poster}.jpg)`}></div>
 	{:else}
 		<!-- ═══ CINEMATIC 3D HERO ═══ -->
 		<div class="heroWrap">
