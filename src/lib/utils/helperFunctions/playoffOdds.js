@@ -176,12 +176,13 @@ export const gameLeft = (game) => {
 	if (game?.phase === 'pre') return 1;
 	if (game?.phase !== 'live') return 0;
 	const quarter = String(game.quarter ?? '').toUpperCase();
-	if (quarter.includes('OT')) return 0;
+	const [min, sec] = String(game.clock || 'none').split(':').map(Number);
+	const minutes = Number.isFinite(min) ? min + (sec || 0) / 60 : null;
+	// Overtime is extra time, so points can still be scored until the game is over.
+	if (quarter.includes('OT')) return Math.min(10, minutes ?? 5) / 60;
 	const q = Number(quarter.match(/[1-4]/)?.[0]);
 	if (!q) return 0.5; // halftime, or in progress with no clock yet
-	const [min, sec] = String(game.clock ?? '').split(':').map(Number);
-	const inQuarter = Number.isFinite(min) ? Math.min(15, min + (sec || 0) / 60) : 7.5;
-	return ((4 - q) * 15 + inQuarter) / 60;
+	return ((4 - q) * 15 + Math.min(15, minutes ?? 7.5)) / 60;
 };
 
 /**
