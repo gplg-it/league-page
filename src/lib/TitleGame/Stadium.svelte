@@ -2,7 +2,7 @@
 	// The broadcast shot: night-game footage, both scores in frame, and the field below.
 	import { onDestroy } from 'svelte';
 	import ClipRotation from '$lib/ClipRotation.svelte';
-	import { titleGameClips, fieldGoalClip } from '$lib/utils/leagueInfo';
+	import { heroVideos, fieldGoalClip } from '$lib/utils/leagueInfo';
 	import Field from './Field.svelte';
 	import { teamInfo, statusText, leadText } from './teams';
 
@@ -30,7 +30,7 @@
 	onDestroy(() => clearTimeout(cutBack));
 
 	// Stock footage for the mood, not the real play: a field goal for kickers, otherwise the next clip in the list.
-	let replay = $derived(play ? [play.player.pos === 'K' ? fieldGoalClip : titleGameClips[play.id % titleGameClips.length]] : []);
+	let replay = $derived(play ? [play.player.pos === 'K' ? fieldGoalClip : heroVideos[play.id % heroVideos.length]] : []);
 
 	const sideNote = (s) => {
 		if (!s.live && !s.toPlay) return 'All starters done';
@@ -57,7 +57,7 @@
 {/snippet}
 
 <section class="stadium" aria-label={heading}>
-	<div class="shot" class:won={champion}><ClipRotation clips={titleGameClips} position="50% 30%" /></div>
+	<div class="shot" class:won={champion}><ClipRotation clips={heroVideos} position="50% 30%" /></div>
 	{#if play}<div class="shot replay"><ClipRotation clips={replay} position="50% 30%" /></div>{/if}
 
 	<header>
